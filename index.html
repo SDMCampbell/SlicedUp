@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>KIRU • Midnight Protocol</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#070914;color:#f6f9ff;user-select:none;overflow:hidden;font:16px 'Bahnschrift','Arial',sans-serif;touch-action:none;--red:#ff374e;--ice:#72faff;--gold:#ffbf56}
+body>canvas,main{position:absolute;inset:0;width:100%;height:100%}
+canvas{cursor:crosshair}
+main{pointer-events:none;transition:opacity .18s;--edge:clamp(18px,3.4vw,78px);text-shadow:0 2px 9px #030516}
+main.hidden{opacity:0}main.hidden button{pointer-events:none}
+header,footer{position:absolute;left:var(--edge);right:var(--edge);display:flex;align-items:center;justify-content:space-between}
+header{top:4vh;align-items:flex-start}
+footer{bottom:4vh}
+.flex,button{display:flex;align-items:center;gap:14px}
+.logo{width:clamp(108px,9.6vw,180px);height:auto;fill:white}
+#sector,.small,button{font:600 clamp(11px,.85vw,16px) 'Bahnschrift','Arial',sans-serif;letter-spacing:.12em;text-transform:uppercase}
+#sector{color:#ced7ee;display:flex;gap:10px;align-items:center}
+#sector b{color:#ff5160}
+.bar{height:22px;width:1px;background:#8191ab66;transform:skew(-15deg)}
+#progress{display:flex;gap:10px;align-items:center;margin-top:15px;padding-left:5px}
+.coin{width:11px;height:11px;transform:rotate(45deg);border:2px solid #ffda95;background:#ff9f13;box-shadow:0 0 9px #ffb21e}
+.coin.free{background:var(--ice);border-color:white;box-shadow:0 0 9px var(--ice)}
+.coin.broken{background:var(--red);border-color:var(--red);box-shadow:none}
+.small{color:#a8b3d0}
+#progress .small{margin-left:6px;font-size:11px}
+#tally{display:flex;align-items:baseline;gap:8px}
+#num,.rank{font:italic 900 clamp(34px,3.3vw,66px)/1 'Arial Narrow','Arial',sans-serif;letter-spacing:-.04em}
+#par{color:#a8b3d0;margin-top:5px;text-align:right;font-size:12px;letter-spacing:1px}
+#chain{opacity:0;text-align:right;color:#ffdaac;font-weight:600;font-style:italic;letter-spacing:.055em;transition:opacity .25s;margin-top:14px}
+button{color:white;pointer-events:auto;border:none;background:none;padding:0;cursor:pointer;justify-content:center;transition:.15s;gap:9px;white-space:nowrap}
+button:hover{color:var(--ice)}
+button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.logo{stroke:none}
+#watch,#finish,.solid{position:relative;border:1px solid #a1bde260;padding:13px 20px;border-radius:3px;background:#12192f99}
+#watch:hover,#finish:hover{background:#304263}
+#watch svg{width:13px;fill:currentColor}
+#finish,.solid{background:#db223e;border-color:#ff4f63}
+#finish:hover,.solid:hover{color:white;background:#ff3954}
+#tools{gap:20px}
+#tools button{width:28px;height:40px;color:#c8d3ea}
+#tools button:hover{color:white}
+#prompt{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;display:flex;align-items:center;gap:9px;font:500 clamp(14px,1.14vw,22px) 'Segoe UI',sans-serif;letter-spacing:.012em}
+#prompt svg{color:#eff6ff;margin-right:2px;width:21px;height:22px}
+#prompt .bar{margin:0 9px;height:15px}
+#prompt b{color:var(--ice);font-weight:600}
+#prompt em{font-weight:600;font-style:normal;color:var(--gold)}
+#prompt .bad{color:#ff6575}
+[hidden]{display:none!important}
+dialog{background:transparent;border:none;color:white;text-align:center;width:min(520px,96vw);padding:32px 14px;overflow:auto;max-height:95vh}
+dialog::backdrop{background:linear-gradient(100deg,#040716e8,#090a1dbc);backdrop-filter:blur(6px)}
+dialog .flex{justify-content:center;flex-wrap:wrap;margin-top:26px;gap:24px}
+h1{font:italic 900 clamp(42px,5vw,78px)/.97 'Arial Narrow','Arial';letter-spacing:-.045em;margin:14px 0 22px;text-transform:uppercase}
+p{line-height:1.65;color:#d3d9eb;font-family:'Segoe UI',sans-serif}
+strong{color:white}
+#eyebrow{color:#ff556a;letter-spacing:.22em}
+.rank{color:#ff515d}
+#summary{font-size:16px}#summary .flex{margin:0 0 18px}
+kbd{font:600 12px 'Segoe UI',sans-serif;border:1px solid #abc2ed77;padding:3px 6px;border-radius:3px}
+@media(max-width:940px){
+ #prompt{font-size:13px;gap:6px}#prompt .bar{margin:0 4px}#tools{gap:10px}#watch,#finish{padding:9px 12px}#sector{gap:6px}.flex{gap:10px}
+}
+@media(max-width:740px),(max-height:510px){
+ #prompt{bottom:44px}footer{bottom:1vh}header{top:3vh}#tools{gap:6px}#progress{margin-top:10px}#par,#progress .small{font-size:10px}
+}
+@media(max-height:510px) and (orientation:landscape){
+ #prompt{bottom:auto;font-size:11px}#prompt svg,.bar,#prompt .coin{display:none}#watch,#finish{font-size:10px;padding:7px}.logo{width:78px}#num{font-size:25px}#chain{margin-top:4px;font-size:12px}#tools{gap:3px}#tools button{width:23px}#tools svg{width:16px}
+}
+@media(orientation:portrait){
+ #prompt{bottom:72px;white-space:normal;text-align:center;width:95vw;justify-content:center;flex-wrap:wrap;font-size:13px}footer{bottom:4vh}header{top:5vh}.logo{width:88px}#sector{font-size:10px}#prompt svg{display:none}
+}
+.samples{display:flex;gap:15px;justify-content:center;margin-bottom:14px;color:var(--gold);font-size:13px}
+.samples canvas{display:block;position:static;width:min(23vw,110px);height:auto;cursor:auto;pointer-events:none}
+@media(max-height:580px){.samples canvas{width:68px}dialog{padding:10px}h1{font-size:31px}}
+</style>
+<canvas aria-label="Kiru. Cut a closed outline around each amber crystal inside the armor."></canvas>
+<main>
+<header>
+<section>
+<div class="flex">
+<svg class="logo" viewBox="0 0 160 36" aria-label="Kiru"><path fill="#ff304a" d="M0 36L15 4 25 0 9 30ZM12 36L27 6 37 0 22 30Z"/>
+<path d="M42 3H52L48 15 61 3H74L56 18 65 33H53L46 21 42 33H32ZM77 3H87L77 33H67ZM92 3H117L122 8 119 18 112 22 117 33H106L101 23H95L92 33H82ZM99 11L97 16H108L110 15 111 11ZM127 3H137L130 25H143L150 3H160L152 28 146 33H124L119 28Z" fill-rule="evenodd"/></svg>
+<i class="bar"></i><span id="sector"></span>
+</div>
+<div id="progress"></div>
+</section>
+<section><div id="tally"><span id="num">00</span><span class="small">Slashes</span></div><div id="par"></div><div id="chain"></div></section>
+</header>
+<footer>
+<button id="watch" title="Watch a run (P)"><svg viewBox="0 0 20 20"><path d="M4 2L17 10 4 18Z"/></svg>Demo</button>
+<button id="finish" hidden title="Sheathe (Space)">Sheathe <kbd>Space</kbd></button>
+<div id="prompt"></div>
+<div class="flex" id="tools">
+<button id="undo" title="Undo slash (Z)" aria-label="Undo slash" hidden><svg viewBox="0 0 24 24"><path d="M8 5l-6 6 6 6M2 11H14Q22 11 21 20"/></svg></button>
+<button id="reset" title="Restart (R)" aria-label="Restart"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/></svg></button>
+<button id="sound" title="Sound (M)" aria-label="Mute audio"><svg viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3Z"/><path id="waves" d="M16 9Q19 12 16 15M19 6Q25 12 19 18"/></svg></button>
+<button id="help" title="Pause and controls (Esc)" aria-label="Pause and controls"><svg viewBox="0 0 24 24"><path stroke-width="3.5" d="M7 4v16M17 4v16"/></svg></button>
+</div>
+</footer>
+</main>
+<dialog><div class="small" id="eyebrow"></div><h1></h1><div id="summary"></div><div class="flex" id="actions"></div></dialog>
+<script src="sound.js"></script>
+<script src="art.js"></script>
+<script src="geometry.js"></script>
+<script src="game.js"></script>
+<script src="sheath.js"></script>
+<script src="action.js"></script>
+</html>
