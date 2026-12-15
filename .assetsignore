@@ -1,0 +1,8 @@
+# Only upload the playable game and its history. The preview MP4 stays on GitHub.
+/*
+!/index.html
+!/Kiru.html
+!/Kiru-Classic.html
+!/Kiru-History.html
+!/*.js
+!/versions/

@@ -35,6 +35,10 @@ Open **History** from the pause menu or open [Kiru-History.html](Kiru-History.ht
 
 The [run report](run-report.md) covers the six cycles. The offline game works on its own. To include History, keep Kiru-History.html and the versions folder next to Kiru.html.
 
+## Cloudflare Workers
+
+Leave the build command empty. Use `npx wrangler deploy` as the deploy command from the repository root. The checked-in `wrangler.jsonc` and `.assetsignore` publish the game and playable history. The 60 fps preview stays on GitHub because it exceeds the Workers static asset size limit.
+
 ## Development
 
 Open index.html to run the source directly. Static hosting needs no build command. Run `node build.cjs` from this directory to regenerate Kiru.html and the history page. The original prototype is archived as Kiru-Classic.html.
