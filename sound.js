@@ -83,6 +83,24 @@ function rush(d,v,delay=0){
  noise(3500,119,.63,d*1.3,v*1.25,delay+d*.19,d*.11)
  noise(640,59,.74,d*1.65,v*1.78,delay+d*.15,d*.13)
 }
+function alienCall(i){
+ const f=[69,124,95,154,55,47][i]
+ for(let k of [1,1.047,2.02,3.06]){
+  soundTone(k*f*1.47,k*f*.55,1.52,.068/k,k*.013,.16,'triangle')
+ }
+ noise(f*7,f*1.2,3,1.42,.54,.02,.18)
+ noise(f*16,f*3,5,.94,.22,.08,.11)
+}
+function pulseSound(){
+ noise(2400,180,1.8,.64,.21,0,.08)
+ soundTone(260,54,1.2,.087,.018,.063,'triangle')
+ noise(340,2120,2,.61,.17,.072,.125)
+ for(const delay of [0,.16]){
+  let v=delay?.12:.19
+  soundTone(98,34,.49,v,delay,.017)
+  noise(230,70,.9,.32,v,delay,.012)
+ }
+}
 function drawSound(){
  noise(6200,1800,1,.29,.43);noise(1853,6555,1,.23,.25,.013,.08)
  steel(1650,.144,.049);noise(6550,600,.49,.18,.64,.164);thud(.14,.007)
@@ -99,7 +117,7 @@ function cutSound(n,bad,count){
 function slideSound(){
  if(!ac||muted)return
  let t=audioTime()
- airBus.gain.setTargetAtTime(.016,t,.066)
+ airBus.gain.setTargetAtTime(.004,t,.05)
  airBus.gain.setTargetAtTime(1,t+1.23,.29)
  noise(8800,1270,4,.59,.42,.01,.168)
  noise(3300,6800,1.4,.58,.18,0,.22)

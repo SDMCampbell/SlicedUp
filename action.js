@@ -1,4 +1,4 @@
-// Cut the frozen armor texture into convex bodies, retaining the cut boundaries.
+// Cut the frozen alien texture into convex bodies, retaining the cut boundaries.
 function clipSide(p,l,s){
  let out=[]
  for(let i=0;i<p.length;i++){
@@ -8,34 +8,48 @@ function clipSide(p,l,s){
  }
  return out
 }
+// Paint the heated seams once for all fragments. Masking the whole layer
+// avoids repeating every slash and organ for each individual piece.
+function cutTexture(){
+ const saved=c
+ const seams=surface(alien.width,alien.height)
+ c=alienLayer(seams)
+ for(let l of cuts){
+  let a=[...l.pos(-800),...l.pos(800)]
+  line(a,'#ff6a0e55',44);line(a,'#ff8e35',13);line(a,'#ffdf9b',8);line(a,'#fffadc',4)
+ }
+ const layers=surface(alien.width,alien.height)
+ c=alienLayer(layers)
+ drawAlien()
+ organs.forEach((_,i)=>drawOrgan(i,now))
+ c.globalCompositeOperation='source-atop'
+ c.drawImage(seams,-450,-705,900,735)
+ c=saved
+ return layers
+}
 function* explode(){
  // Use the exact regions tested during aim. Never add decorative fractures.
  cutouts=[]
- const saved=c
+ const texture=cutTexture()
+ yield
  for(let {poly:p,salvage} of carve.cells){
   let xs=p.map(a=>a[0]),ys=p.map(a=>a[1])
   let x=min(...xs),y=min(...ys),w=max(...xs)-x,h=max(...ys)-y
   if(w*h<1)continue
   const occupied=contactProfile(p,y,y+h)
   if(!occupied.length)continue
-  let tile=surface(w*1.4,h*1.4);c=tile.getContext('2d')
-  c.scale(1.4,1.4);c.translate(-x,-y);path(p.flat());c.clip()
-  drawArmor()
-  cores.forEach((_,i)=>crystal(i,now))
-  c.globalCompositeOperation='source-atop'
-  for(let l of cuts){
-   let a=[...l.pos(-800),...l.pos(800)]
-   line(a,'#ff6a0e55',44);line(a,'#ff8e35',13);line(a,'#ffdf9b',8);line(a,'#fffadc',4)
-  }
+  let tile=surface(w*1.4,h*1.4),g=tile.getContext('2d')
+  g.scale(1.4,1.4);g.translate(-x,-y)
+  g.beginPath();for(let [a,b] of p)g.lineTo(a,b)
+  g.clip();g.drawImage(texture,-450,-705,900,735)
   let u=occupied.reduce((a,b)=>a+b[0],0)/occupied.length,v=occupied.reduce((a,b)=>a+b[1],0)/occupied.length
   if(salvage!==undefined){
-   let [cx,cy]=cores[salvage]
+   let [cx,cy]=organs[salvage]
    cutouts.push({tile,w,h,dx:x-cx,dy:y-cy,x:cx,y:cy,poly:p.map(([a,b])=>[a-cx,b-cy]).flat(),id:salvage})
   }else chunks.push({tile,w,h,dx:x-u,dy:y-v,x:u,y:v,bounds:occupied.map(([a,b])=>[a-u,b-v]),
     vx:u*1.63+random()*220-110,vy:(v+320)*.71-114-random()*295,r:0,spin:(random()-.5)*7,rest:false,bounces:0})
-  c=saved;yield
+  yield
  }
- c=saved
 }
 function debris(dt,u){
  let d=dt*mix(.22,1.28,smooth((u-.27)/.79))
@@ -58,9 +72,13 @@ function debris(dt,u){
  }
 }
 function shock(x,y,r,col,d=.42){fx.push({x,y,r,col,t:now,d})}
-function burst(x,y,n,m=1){
+function burst(x,y,n,m=1,fluid){
  for(let i=0;i<n;i++){
   let a=random()*TAU,s=(80+random()*980)*m
+  if(fluid&&i%3===0){
+   chips.push({x,y,t:now,d:.52+random()*.54,vx:cos(a)*s*.58,vy:sin(a)*s*.42-188,r:2+random()*5,col:fluid})
+   continue
+  }
   chips.push({x,y,t:now,d:.19+random()*.61,vx:cos(a)*s,vy:sin(a)*s-99,length:.012+random()*.045,col:i%4===0?'#ff8447':i%3===0?'#fffce9':'#ffd179'})
  }
 }
@@ -87,6 +105,12 @@ function particles(){
   let v=now-p.t,f=1-v/p.d,s=v*(slow?.48:.88)*(1-.37*v)
   let x=p.x+p.vx*s,y=p.y+p.vy*s+630*s*s
   if(y>0)continue
+  if(p.r){
+   let r=p.r*f
+   oval(x,y,r*1.65,r,p.col,atan2(p.vy+1260*s,p.vx))
+   disk(x,y,r*.49,rim)
+   continue
+  }
   let a=p.length*f*1.35
   line([x,y,x-p.vx*a,y-(p.vy+1260*s)*a],alpha(p.col,f*1.7),1+f)
  }
@@ -112,23 +136,60 @@ function scars(){
   if(mode==='return'&&u>clickAt){
    line([...l.pos(-395),...l.pos(395)],'#ff1d41',2)
    if(l.burn!==undefined)beam(l,now-l.burn,true)
-  }else beam(l,age)
+  }else if(age<.23)beam(l,age)
+  else{
+   c.save();c.translate(...l.center);c.rotate(l.theta)
+   const heat=1-smooth((age-.23)/.48)
+   for(let [a,b] of l.spans){
+    const len=b-a
+    rect(a,-3,len,6,'#180e27')
+    glow(a+len*.5,0,len*.66,bio,.54,8+heat*11)
+    rect(a,-1.45,len,2.9,bio)
+    rect(a,-.8,len,1.6,rim)
+    const t=(now*.63+l.index*.21)%1
+    if(len>84)glow(mix(a,b,t),0,27,rim,sin(PI*t),4)
+   }
+   c.restore()
+  }
   for(let p of l.crosses){glow(...p,48,'#ffbbb5',.73);star(...p,11+39*(1-ease(age/.51)),rim,l.theta)}
  }
 }
 function drawAim(){
- let {a,b}=aim
+ const {a,b}=aim
+ let col=rim
  if(dist(a,b)>8){
-  let l=slashLine(a,b)
+  const l=slashLine(a,b)
   if(l.valid){
-   let candidate=partition(cuts.concat(l))
-   let col=candidate.broken.some(Boolean)?'#ff3749':candidate.ready?cyan:'#edfdff'
-   drawRegions(candidate,true)
-   line([...l.pos(-395),...l.pos(395)],alpha(col,.88),2.2)
+   const plan=partition(cuts.concat(l))
+   col=plan.broken.some(Boolean)?'#ff364d':plan.ready?cyan:'#fff3c9'
+   const edge=plan.broken.some(Boolean)?null:skim(l)
+   if(edge){
+    if(!plan.ready)col='#ffbc45'
+    const d=l.side(edge),x=edge[0]+l.dy*d,y=edge[1]-l.dx*d
+    glow(x,y,62,'#ff9c24',.9)
+    star(x,y,17+4*sin(now*14),'#fff8c0',l.theta)
+   }
+   drawRegions(plan,true)
    for(let i=0;i<targets.length;i++)if(touches(l,targets[i]))shape(targets[i].flat(),'#ff203aa8',red,4)
-  }
+   c.save();c.translate(...l.center);c.rotate(l.theta)
+   const run=(now*1.7%1)*680-340
+   glow(0,0,466,col,.28,9)
+   rect(-416,-1,832,2,alpha(col,.92))
+   for(let j=0;j<3;j++){
+    const x=run-j*11
+    line([x-5,-4,x,0,x-5,4],col,1.8)
+   }
+   glow(run,0,51,col,.89,8)
+   c.restore()
+  }else col='#ff7180'
  }
- line([...a,...b],rim,2);disk(...a,4,rim);ring(...b,19,'#ffffffba',2);disk(...b,3,rim)
+ line([...a,...b],col,2.3);disk(...a,4,col)
+ const r=compact()?23:17
+ for(let j=0;j<4;j++){
+  let angle=now*2.4+j*PI/2
+  ring(...b,r,col,2,angle,angle+1.05)
+ }
+ disk(...b,3,col)
 }
 // Sweep strip between the moving hand and the outer cutting edge. Each sample
 // follows the dash, so the crescent unwinds behind the character as they travel.
@@ -143,7 +204,7 @@ function sweep(l){
   c.globalAlpha=.38*fade*(.46+j/12);fighter(striking(l,t),now,true)
  }
  c.globalAlpha=fade
- let out=[],inside=[],edge=[],hair=[],tip
+ let out=[],inside=[],edge=[],hot=[],core=[],hair=[],tip
  for(let i=0;i<=74;i++){
   let q=i/74,t=mix(smooth((age-.19)/.49)*.79,v,q)
   let travel=smooth(t*1.7+.013)
@@ -154,13 +215,30 @@ function sweep(l){
   let point=(d,offset=0)=>[cx+cos(theta+offset)*d,cy+sin(theta+offset)*d]
   tip=point(radius)
   out.push(...tip);inside.unshift(...point(radius*(1-wide)))
-  edge.unshift(...point(radius*(1-.07*wide)))
+  edge.unshift(...point(radius*(1-.32*wide)))
+  hot.unshift(...point(radius*(1-.11*wide)))
+  core.unshift(...point(radius*(1-.031*wide)))
   hair.push(...point(radius+9+6*sin(t*7)))
  }
  let head=striking(l,min(.154,age))
- shape([...out,...inside],'#ed002ba3')
- shape([...out,...edge],'#ff334c')
- line(out,'#ff989e',2.2);line(hair,'#ff344a',1.4)
+ shape([...out,...inside],'#bd003548')
+ shape([...out,...edge],'#fe0026a8')
+ shape([...out,...hot],'#ff3152')
+ shape([...out,...core],'#ffd787')
+ line(out,'#fffbee',3.4);line(hair,'#ff2444',2.3)
+ c.save();c.translate(...l.center);c.rotate(l.theta)
+ for(let j=0;j<18;j++){
+  const x=(j*137%520)-260+age*310,z=(j%2?1:-1)*(8+age*(55+j*12))
+  shape([x,z,x-9,z+2,x-44-j*3,z*1.18],j%3?'#ff395d':'#ffeca1')
+ }
+ c.restore()
+ for(let j=0;j<32;j++){
+  const i=2*(8+j*31%62),x=out[i],y=out[i+1]
+  const tx=out[i+2]-x,ty=out[i+3]-y,len=max(1,hypot(tx,ty))
+  const k=(4+abs(sin(j*31.7))*27+age*72)*l.sign/len
+  const d=3+(j%4)*.55
+  shape([x-k*ty,y+k*tx,x-ty*k*.93-tx*d,y+tx*k*.93-ty*d,x-ty*k*1.19+.1*tx,y+tx*k*1.19+.1*ty],j%3?'#ff2245cf':'#fff4be')
+ }
  if(age<.25){line([head.x,head.y,...tip],alpha('#ffe2dc',1-smooth((age-.1)/.15)),3);star(head.x,head.y,54,rim,l.theta)}
  let angle=l.theta+l.sign*1.18
  let hx=l.b[0]+cos(angle)*79,hy=l.b[1]+sin(angle)*79
@@ -179,14 +257,40 @@ function atmosphere(){
  let parallax=cam.x-245,x=245+parallax*.84
  rect(-3750,-4600,7800,4600,'#030614')
  c.drawImage(sky,x-1500,-1200)
+ skyPulse(x)
  for(let j=0;j<3;j++)c.drawImage(city[j],x-1500-parallax*(.14+j*.18),-760)
+ for(let j=0;j<3;j++){
+  const t=clock*(19+j*6)
+  const x=750-j*254-t%1540,y=-242-j*48+14*sin(t*.046+j)
+  c.save();c.translate(x,y);c.scale(1-j*.17,1-j*.17)
+  const sweep=95*sin(t*.07+j)
+  shape([-4,3,5,3,-11+sweep,230,-109+sweep,230],grad(3,230,'#cbfaff37','#c7eeff00'))
+  shape([-31,0,-11,-10,8,-10,14,-5,36,-9,29,-3,11,2,6,6,-13,5],'#13132a')
+  rect(-16,-6,11,2,'#75ceec');rect(1,-5,6,1,'#e1ecfd')
+  glow(22,-6,17,'#f83161',.61+.39*sin(t*.6))
+  disk(22,-6,1.3,'#fb6591')
+  glow(-5,5,16,'#b0faff',.51)
+  c.restore()
+ }
  c.drawImage(haze,245-1500,-740)
  let factor=mode==='focus'?ease((now-focusAt)/.28):mode==='return'?1-smooth((now-finAt-clickAt+.13)/.15):0
  if(factor)rect(-1510,-1400,3400,1400,alpha('#05040d',factor*.68))
- let t=clock+now*.22
+ const suspended=mode==='focus'
+ let t=clock+(suspended?focusAt:now)*.22
  for(let i=0;i<165;i++){
   let y=-((i*177.49-t*(490+i%19)+100000)%880),x=i*103.3%2250-880+y*.27
   line([x,y,x-3.4,y-16],i%3?'#c3dcff23':'#d5e5ff11',1)
+ }
+ for(let i=0;i<84;i++){
+  const x=((i*79.36+t*43)%2085)-822,y=-((i*129.47+t*(161+i%12))%823)
+  const q=suspended?smooth((now-focusAt)/.184):0
+  if(suspended&&cuts.length){
+   const d=now-cutTime,l=cuts.at(-1)
+   const k=1-smooth(d/.24)
+   if(k>0)line([x,y,x+l.dx*k*117,y+l.dy*k*117],alpha(bio,k*.49),1.6)
+  }
+  oval(x,y,1.28,2+(1-q)*4,alpha(bio,.3+q*.5),-.26)
+  if(i%4===0)glow(x,y,13,bio,.64)
  }
  for(let j=0;j<48;j++){
   let x=(j*199.4+t*54)%1910-681,y=-((j*31.7+t*24)%500)
@@ -217,20 +321,60 @@ function ground(w,h,s){
 }
 function collected(u){
  for(let {tile,w,h,dx,dy,x,y,poly,id} of cutouts){
-  let lift=smooth((u-.19)/.93),v=smooth((u-1.36)/.69)
+  let lift=smooth((u-.19)/.93),peel=smooth((u-.94)/.42),v=smooth((u-1.36-id*.077)/(.69-id*.077))
+  if(result&&u>1.12&&u<2.24){
+   const t=(u-1.12)/1.12
+   const size=compact()?29:21
+   c.save()
+   c.globalAlpha=smooth(t/.12)*(1-smooth((t-.56)/.44))
+   c.translate(x,y-(id===2&&organs.length===3?-70:113)-32*ease(t))
+   const q=.8+.2*ease(t*6)+.15*sin(PI*clamp(t*5))
+   c.scale(q,q)
+   glow(0,-5,120,'#130820',1,43)
+   const text='+'+credits(specimen(id).price)
+   for(let [dx,dy] of [[-2,0],[2,0],[0,2],[0,-2]])label(text,dx,dy,size,'#160e22','center')
+   label(text,0,0,size,'#ffe390','center','italic 900')
+   c.restore()
+  }
   if(v===1)continue
+  let {light,tint}=specimen(id)
   y-=lift*43
-  function at(t){return [mix(x,home()-35,t),mix(y,-74,t)-sin(PI*t)*(164+id*69)]}
-  if(v)for(let j=1;j<14;j++){
-   let a=at(max(0,v-.022*j));glow(...a,57,'#ff9039',.59-j*.036);disk(...a,13-j*.91,'#ffe595')
+  function at(t){
+   const h=[201,89,298][id]
+   return [mix(x,home()-35,t),mix(y,-74,t)-sin(PI*t)*h]
+  }
+  if(v){
+   const ribbon=[]
+   for(let j=0;j<21;j++){
+    const k=j/20,a=at(max(0,v-k*.31))
+    if(j%3===0)glow(...a,64,tint,.65*(1-k),37)
+    ribbon.push(a)
+   }
+   for(let j=1;j<ribbon.length;j++){
+    const k=1-j/21,seg=[...ribbon[j-1],...ribbon[j]]
+    line(seg,alpha(tint,k*.91),18*k)
+    line(seg,alpha(light,k),8*k)
+    line(seg,alpha(rim,k*.84),2*k)
+    const [a,b]=ribbon[j]
+    disk(a,b+22*sin(j*2.24+u*22),2.5*k,light)
+   }
   }
   c.save();c.translate(...at(v));c.rotate((id%2?-1:1)*(.16*lift+v*TAU))
-  let size=(1+lift*.22)*(1-v*.92)
+  let size=(1+lift*.22+peel*.18)*(1-v*.92)
   c.scale(size,size)
-  glow(0,0,142,'#feb832',.6)
-  c.drawImage(tile,dx,dy,w,h)
-  shape(poly,null,'#ffce61',3)
-  shape(poly,null,'#fffef0',1.2)
+  glow(0,0,142,light,.6)
+  // Hold the actual carved piece until the seal fades, then shed its outer layer.
+  if(peel<1){
+   c.globalAlpha=1-peel
+   c.drawImage(tile,dx,dy,w,h)
+   shape(poly,null,'#ffce61',3)
+   shape(poly,null,'#fffef0',1.2)
+  }
+  if(peel>0){
+   c.globalAlpha=peel
+   c.translate(-organs[id][0],-organs[id][1])
+   drawOrgan(id,now)
+  }
   c.restore()
  }
 }
@@ -255,13 +399,31 @@ function render(){
  let u=now-finAt,post=u-breakAt,age=now-cutTime
  if(mode==='impact'){
   rect(-3500,-2200,7500,4400,'#050409')
-  c.save();c.translate(bot,0)
-  drawArmor();c.globalCompositeOperation='lighter';for(let i=0;i<4;i++)drawArmor();c.globalCompositeOperation='source-over'
-  for(let l of cuts)line([...l.pos(-1610),...l.pos(1610)],'#ffffff',20)
+  c.save();c.translate(offsetX,0)
+  c.save()
+  const u=smooth(post/.15)
+  c.translate(0,-310)
+  for(let j=0;j<116;j++){
+   c.rotate(2.399)
+   let x=220+sin(j*356)*87+65*u,y=10+j%27
+   shape([x,0,1800,y,1800,-y-.2],j%7?'#c3012b':'#fff3e4')
+  }
+  c.restore()
+  drawAlien()
+  for(let l of cuts){
+   c.save();c.translate(...l.center);c.rotate(l.theta)
+   shape([-1700,0,-22,-24,1600,0,0,24],'#fb1639')
+   rect(-1700,-6,3400,12,rim)
+   for(const [a,b] of l.spans)if(b-a>52){
+    star(a,0,55*(1-u),rim,.33)
+    star(b,0,64*(1-u),rim,.12)
+   }
+   c.restore()
+  }
   fighter(hero,now);stamp(post);c.restore()
  }else{
   atmosphere()
-  c.save();c.translate(bot,0)
+  c.save();c.translate(offsetX,0)
   if(mode==='fall'||mode==='done'){
    for(let b of chunks){
     c.save();c.translate(b.x,b.y);c.rotate(b.r);c.drawImage(b.tile,b.dx,b.dy,b.w,b.h);c.restore()
@@ -269,16 +431,21 @@ function render(){
    collected(post)
    if(post<.52)beam(cuts.at(-1),post,true)
   }else{
-   drawArmor()
-   cores.forEach((_,i)=>crystal(i,now))
+    c.save()
+    if(mode==='focus'&&cuts.length&&!aim&&age<.33){
+     const l=cuts.at(-1),pulse=smooth((age-.048)/.053)*(1-smooth((age-.11)/.207))
+     c.translate(l.dx*pulse*19,l.dy*pulse*19)
+    }
+   drawAlien()
+   organs.forEach((_,i)=>drawOrgan(i,now))
    scars()
+    c.restore()
    if(mode==='focus'&&(!aim||dist(aim.a,aim.b)<=8)&&now-cutTime>.09)drawRegions(carve)
   }
   if(mode==='focus'){
    speedLines(hero.x,hero.y,max(1-ease((now-focusAt)/.32),1-ease(age/.24)))
    if(!cuts.length){
-    label('居合',hero.x,hero.y-132,51,'#ff364a','center','normal')
-    glow(hero.x-37,hero.y-11,88,'#ed143e',.81)
+    drawPressure(now-focusAt)
    }
   }
   if(mode==='return'){
@@ -315,6 +482,13 @@ function render(){
  c.restore()
  rect(0,0,canvas.width,canvas.height,shade)
  if(flash>.025&&mode!=='impact')rect(0,0,canvas.width,canvas.height,alpha('#fff1e9',flash))
+ hud.classList.toggle('portraitShot',mode==='focus'&&cuts.length<2&&now-focusAt<1.47&&(!cuts.length||age<.25))
+ if(mode==='focus'&&cuts.length<2&&(!aim||!cuts.length)){
+  const t=now-focusAt
+  const fast=cuts.length&&cuts[0].time-focusAt<.18
+  gaze(fast?t+age:t,max(smooth((t-1.14)/.35),cuts.length?smooth((age-(fast?.072:0))/.19):0))
+ }
+ if(mode==='live')encounterTitle(now-started)
  if(mode==='return')closeUp(u)
  let letter=mode==='return'||mode==='impact'?1:mode==='fall'?1-smooth((post-1)/1.21):mode==='focus'?.4*ease((now-focusAt)/.27):0
  if(letter){
@@ -329,5 +503,82 @@ function frame(ms){
  if(!paused){advance(dt);render()}
  requestAnimationFrame(frame)
 }
+function prepareEffects(){
+ // Compile the clipped gradients and translucent layers at startup so their
+ // first use doesn't hitch during the close-up or the extraction.
+ const saved=c,buffer=surface(320,180)
+ c=buffer.getContext('2d')
+ c.scale(buffer.width/canvas.width,buffer.height/canvas.height)
+ closeUp(.84)
+ gaze(.28,.19)
+ c.setTransform(.24,0,0,.24,160,160)
+ c.globalAlpha=.5;c.rotate(.3)
+ drawOrgan(0,0);drawAlien()
+ c.getImageData(0,0,1,1)
+ c=saved
+}
 onresize=()=>{resize();render()}
-surroundings();resize();reset();requestAnimationFrame(frame)
+surroundings();resize();reset();prepareEffects();requestAnimationFrame(frame)
+function drawPressure(t){
+ const q=ease(t/.25),hand=hero.x-15*hero.face,y=hero.y+2
+ c.save();c.translate(hand,y)
+ c.globalAlpha=q
+ for(let i=0;i<55;i++){
+  let v=(t*(1.28+i%6*.1)+i*.61803)%1,k=1-v
+  let a=i*6.84+1.41*v,r=20+(150+i%7*23)*k*k
+  let x=r*cos(a),z=r*sin(a)*.6-42*k
+  if(z>-y+1)continue
+  line([x,z,(r+5+k*38)*cos(a-.096),(r+5+k*38)*sin(a-.096)*.6-42*k],alpha(i%4?'#ff304e':'#ffde8a',sin(v*PI)*.93),1.2+v)
+ }
+ glow(0,0,149,'#ff083a',.88,75)
+ glow(0,0,133,'#ff443e',.95,5)
+ const pulse=.5+.5*sin(t*19)
+ star(0,0,17+11*pulse,'#fff3b7',-.15)
+ if(!hero.air){
+  c.translate(0,-y-5);c.scale(1,.107)
+  for(let i=0;i<3;i++){
+   let v=(i/3+t*1.45)%1
+   ring(0,0,36+v*138,alpha('#ff4359',1-v),7,PI+.12,TAU-.12)
+  }
+ }
+ c.restore()
+}
+function skyPulse(x){
+ const t=clock+now*.15
+ c.save()
+ c.translate(x+380,-452)
+ const color=['#67ffde','#ff80d9','#afff68','#ac98ff','#59ddff','#ff5346'][stage]
+ glow(-79,31,830,color,.27,400)
+ for(let j=0;j<6;j++){
+  const v=j/6
+  c.beginPath();c.moveTo(-1720,72)
+  c.bezierCurveTo(-710,-430+100*v,-336,157+110*v+53*sin(t*.35+j*.4),830,-405+v*263)
+  c.bezierCurveTo(-156,-15,-770,-448+100*v,-1720,140)
+  c.fillStyle=alpha(color,.036+.013*cos(j+t));c.fill()
+ }
+ c.rotate(-.27-.075*stage+.034*sin(t*.37))
+ c.save();c.scale(1,.16)
+ for(let r of [265,272,283,308]){
+  ring(0,0,r,alpha(color,.66),r===272?13:3.6,PI+.88,TAU-.88)
+ }
+ c.restore()
+ if(stage===5){
+  disk(0,0,151,'#ef3522b5');glow(0,0,302,'#ff5117',.89)
+  disk(0,-10,144,grad(-150,148,'#150920','#210e31','#651233'))
+  ring(0,-10,144,'#ffad73',2)
+  glow(-15,136,191,'#ff591a',.93,71)
+ }else{
+  disk(0,0,151,alpha(color,.105))
+  ring(0,0,151,alpha(color,.58),2.6)
+ }
+ c.save();c.scale(1,.16)
+ for(let r of [265,272,283,308]){
+  ring(0,0,r,alpha(color,.62),r===272?13:3.6,0,PI)
+ }
+ c.restore()
+ for(let i=0;i<75;i++){
+  let a=(t*(.05+i%5*.009)+i*33.87)%PI,r=274+14*sin(i*12)
+  disk(r*cos(a),r*.16*sin(a),.5+i%3*.51,rim)
+ }
+ c.restore()
+}

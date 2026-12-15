@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kiru • Hunt history</title>
+<style>
+*{box-sizing:border-box}
+body{color:#ecf4ff;background:#080b16;margin:auto;max-width:1440px;font:16px Bahnschrift,Arial,sans-serif;padding:clamp(12px,3vw,42px)}
+header,nav,section,footer{display:flex;align-items:center;gap:12px}
+header,footer{justify-content:space-between}
+h1{font:italic 950 clamp(22px,3vw,44px)/1 Arial;margin:0;letter-spacing:-.055em}
+b{color:#ff4359}header span,small{letter-spacing:.13em;text-transform:uppercase;font-size:11px;color:#b6c6da}
+a,button,select{cursor:pointer;border:1px solid #45516b;background:#11192c;color:white;border-radius:4px;font:600 14px Bahnschrift,Arial;padding:11px;text-decoration:none}
+a:hover,button:hover,select:hover{border-color:#7bffed}
+:focus-visible{outline:3px solid #76ffe6;outline-offset:3px}
+button:disabled{opacity:.4;cursor:default}
+section{margin:24px 0;gap:clamp(18px,3vw,45px)}
+article{flex:1}
+figure{position:relative;margin:0;width:67%;aspect-ratio:1.6;background:#101828}
+img,iframe{position:absolute;width:100%;height:100%;border:0;inset:0;object-fit:contain}
+h2{font:italic 900 clamp(24px,3vw,44px)/1.02 Arial;text-transform:uppercase;letter-spacing:-.045em;margin:12px 0}
+p{color:#c9d6e8;line-height:1.55}
+#play{background:#e12742;border-color:#ff5566;padding:14px 20px}
+#links{display:flex;gap:8px;overflow:auto;padding:6px 4px 13px;scrollbar-color:#42526b #101524}
+#links button{padding:6px;height:84px;min-width:124px;position:relative;text-align:left;overflow:hidden}
+#links span{position:absolute;left:0;bottom:0;padding:5px 8px;width:100%;background:#060b18cc}
+#links [aria-current=true]{border:2px solid #77ffee;color:#77ffee}
+nav{margin-bottom:12px;justify-content:center}select{max-width:52vw}
+@media(max-width:830px){
+ section{flex-direction:column;align-items:stretch;margin:14px 0;gap:14px}
+ figure{width:100%;height:42vh;min-height:240px;aspect-ratio:auto}
+ header span{display:none}h2{font-size:22px;margin:5px 0}
+ p{font-size:14px;margin:7px 0}
+ nav{gap:5px}button,select,a,#play{font-size:13px;padding:10px 8px}
+ #links button{height:62px;min-width:96px}
+}
+</style>
+<header><h1><b>//</b>KIRU <span>Hunt history</span></h1><a href="Kiru.html" target="_top" id="best">Play best</a></header>
+<section>
+<figure><img id="shot" alt="Game preview"><iframe title="Playable hunt" hidden></iframe></figure>
+<article aria-live="polite"><small></small><h2></h2><p></p><button id="play">Try this version</button></article>
+</section>
+<nav aria-label="Browse milestones"><button id="prev">← Prev</button><select aria-label="All versions"></select><button id="next">Next →</button></nav>
+<div id="links" aria-label="Milestones"></div>
+<footer><small>Milestones</small><small>× Retired experiment</small></footer>
+<script>
+const data=/*HISTORY*/null,$=q=>document.querySelector(q),versions=data.versions,marks=versions.filter(v=>v.featured||v.version===data.current_best)
+const retired=q=>q.outcome==='discarded',frame=$('iframe')
+let n
+$('#best').textContent='Play best · v'+data.current_best
+for(const q of versions)$('select').add(new Option('v'+q.version+' · '+q.title+(retired(q)?' ×':''),q.version))
+for(const q of marks){
+ const b=document.createElement('button')
+ b.innerHTML='<img alt="" src="'+q.path.replace('index.html','desktop.jpg')+'"><span>v'+q.version+(retired(q)?' ×':'')+'</span>'
+ b.title=q.title;b.dataset.n=q.version;b.onclick=()=>choose(q.version)
+ $('#links').append(b)
+}
+function stop(){
+ frame.hidden=true;frame.removeAttribute('src');$('#play').textContent='Try this version'
+}
+function choose(i){
+ stop()
+ const q=versions[i]||versions[data.current_best];n=q.version
+ $('select').value=n
+ $('#shot').src=q.path.replace('index.html',innerWidth<720?q.version?'mobile.jpg':'desktop.jpg':'desktop.jpg')
+ $('small').textContent='v'+n+' / '+(retired(q)?'Retired experiment':n===data.current_best?'Current best':n?'Cycle '+q.cycle:'Original')
+ $('h2').textContent=q.title;$('p').textContent=q.note
+ $('#prev').disabled=n===0;$('#next').disabled=n===marks.at(-1).version
+ for(const b of $('#links').children){
+  const current=Number(b.dataset.n)===n
+  b.setAttribute('aria-current',current)
+  if(current)$('#links').scrollLeft=b.offsetLeft-$('#links').offsetLeft-70
+ }
+}
+$('#play').onclick=()=>{
+ if(!frame.hidden)return stop()
+ frame.hidden=false;frame.src=versions[n].path;$('#play').textContent='End preview'
+ frame.focus()
+}
+$('#prev').onclick=()=>choose(marks.filter(q=>q.version<n).at(-1).version)
+$('#next').onclick=()=>choose(marks.find(q=>q.version>n).version)
+$('select').onchange=e=>choose(+e.target.value)
+choose(location.hash?+location.hash.slice(1):data.current_best)
+</script>
+</html>

@@ -34,11 +34,38 @@ const solve=[
  assert.deepEqual(plan[0].sample,['open','broken','outside','free'])
  assert.equal(plan[2].shared,'shared')
  assert(plan.every(q=>q.states.every(s=>s==='free')))
+ const harvest=await p.evaluate(()=>{
+  reset(0);focus()
+  // The heart tapers at the bottom. Two parallel cuts through its bounding
+  // rectangle should give different outcomes at the actual contour.
+  const graze=k=>touches(slashLine(localPoint([0,k]),localPoint([k,0])),targets[0])
+  const trim=r=>{
+   cuts=[[[-r,-r],[r,-r]],[[r,-r],[r,r]],[[r,r],[-r,r]],[[-r,r],[-r,-r]]]
+    .map(([a,b])=>slashLine(localPoint(a),localPoint(b)))
+   assess()
+   return carve.ready?fitBonus():0
+  }
+  const sample=[graze(39),graze(58),trim(49),trim(74),baseScore()]
+  reset(0)
+  return sample
+ })
+ assert.deepEqual(harvest.slice(0,2),[true,false])
+ assert(harvest[2]>harvest[3]&&harvest[3]>0)
+ assert.equal(harvest[4],1800)
+ const demos=await p.evaluate(()=>levels.map((_,i)=>{
+  reset(i,true)
+  for(let j=0;j<180&&mode!=='return';j++)advance(1/30)
+  const passed=mode==='return'&&carve.ready
+  finish()
+  return [level().name,passed&&!demo&&stage===i&&!bestRun(i)]
+ }))
+ console.log('Demos',demos)
+ assert(demos.every(([,passed])=>passed))
  if(process.argv[2])return
  await p.evaluate(()=>reset(0))
  async function drag(pair){
   const [a,b]=await p.evaluate(pair=>pair.map(p=>{
-   let [x,y]=localPoint(p),dx=x+bot-cam.x,dy=y-cam.y
+   let [x,y]=localPoint(p),dx=x+offsetX-cam.x,dy=y-cam.y
    return [viewW/2+scale*cam.z*(dx*cos(cam.r)-dy*sin(cam.r)),viewH/2+scale*cam.z*(dx*sin(cam.r)+dy*cos(cam.r))]
   }),pair)
   await p.mouse.move(...a);await p.mouse.down();await p.mouse.move(...b,{steps:3});await p.mouse.up()
@@ -66,7 +93,10 @@ const solve=[
   if(i%2)await p.keyboard.press('Space')
   await p.waitForSelector('dialog[open]',{timeout:9000})
   console.log(await p.locator('h1').innerText())
-  assert(await p.evaluate(()=>result&&hero.sheath===1&&cutouts.length===cores.length&&cutouts.every(b=>Math.abs(area(carve.regions[b.id].poly)-area(Array.from({length:b.poly.length/2},(_,j)=>b.poly.slice(2*j,2*j+2))))<.01)))
+  assert(await p.evaluate(()=>score===baseScore()+fitBonus()+styleBonus()+efficiency()&&
+   score===bestRun(stage)&&document.querySelector('.earnings strong').textContent===credits(score)&&
+   document.querySelectorAll('.samples canvas').length===organs.length))
+  assert(await p.evaluate(()=>result&&hero.sheath===1&&cutouts.length===organs.length&&cutouts.every(b=>Math.abs(area(carve.regions[b.id].poly)-area(Array.from({length:b.poly.length/2},(_,j)=>b.poly.slice(2*j,2*j+2))))<.01)))
   if(!i){
    const grade=await p.locator('#summary').innerText()
    await p.getByText('Replay',{exact:true}).click()

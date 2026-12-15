@@ -1,21 +1,21 @@
 let stage=0,level=()=>levels[stage]
 const compact=()=>viewW/viewH<.98, home=()=>compact()?385:650
-let mode,now=0,started=0,clock=0,walk=0,step=0,bot=0,hero,cuts,cores,broken
+let mode,now=0,started=0,clock=0,walk=0,step=0,offsetX=0,hero,cuts,organs,broken
 let aim=null,focusAt,focusFrom,autoAt,finAt,result,score,chainAt,demo=false,demoAt,demoStep,demoMoves
 let cam={x:245,y:-278,z:1,r:0},paused=false,keys=new Set(),facing=1,fall=0,pace=0
 let fx=[],dusts=[],chips=[],chunks=[],trails=[],fragments,shake=0,flash=0,cutTime=0,breakAt=0,nextPulse=0
 const dialog=$('dialog'),hud=$('main')
 let review=null
-const normalTip=()=>cores.length===1?'Cut a closed shape around the <em>amber crystal</em>':'Cut a separate shape around each <em>amber crystal</em>'
+const normalTip=()=>organs.length===1?'Drag to slash around the <em>'+specimen(0).name.toLowerCase()+'</em>':'Cut a separate shape around <em>each organ</em>'
 const dist=(a,b)=>hypot(b[0]-a[0],b[1]-a[1])
 function reset(n=stage,playing=false){
  review=null
- stage=n%levels.length;demo=playing;demoAt=now;demoStep=0;mode='live';started=now;clock=0;walk=1;step=0;bot=-108
+ stage=n%levels.length;demo=playing;demoAt=now;demoStep=0;mode='live';started=now;clock=0;walk=1;step=0;offsetX=-108
  aim=null;autoAt=Infinity;focusAt=Infinity;cutTime=-10;chainAt=-10;
  hero={x:home(),y:-61,face:1,blade:2.88,sheath:1,low:0,run:0,air:0}
  keys.clear();fall=0;pace=0;facing=1
  cam={x:compact()?55:243,y:-278,z:1,r:0};shake=flash=score=0
- cuts=[];fx=[];dusts=[];chips=[];trails=[];chunks=[];fragments=null
+ cuts=[];fx=[];dusts=[];chips=[];trails=[];chunks=[];cutouts=[];fragments=null
  if(dialog.open)dialog.close()
  paused=false;hud.classList.remove('hidden')
  $('#sector').innerHTML='<b>'+pad(stage+1)+'</b>'+level().name
@@ -23,19 +23,27 @@ function reset(n=stage,playing=false){
  updateRig();assess();ui()
 }
 function updateRig(){
- paintMech(clock,walk,step)
- cores=level().cores.map(localPoint)
- targets=level().cores.map(([x,y,kind,r])=>gems[kind].map(([u,v])=>localPoint([x+u*r,y+v*r])))
+ paintAlien(clock,walk,step)
+ organs=level().organs.map(localPoint)
+ targets=level().organs.map(([x,y,kind,r],i)=>{
+  let k=r*organPulse(kind,clock,i)
+  return specimens[kind].shape.map(([u,v])=>localPoint([x+u*k,y+v*k]))
+ })
 }
 function ui(){
  let n=carve.regions.filter(q=>q.state==='free').length
- $('#progress').innerHTML=carve.regions.map(q=>'<i class="coin '+q.state+'"></i>').join('')+'<span class="small">'+n+' / '+cores.length+' CUT FREE</span>'
+ $('#progress').textContent=n+' / '+organs.length+(organs.length===1?' ORGAN':' ORGANS')+' FREE'
+ $('#bounty').innerHTML=carve.regions.map(({state},i)=>{
+  let {name,shape,light,tint,price}=specimen(i)
+  let text=state==='broken'?'Damaged':state==='free'?'✓ '+credits(price):credits(price)
+  return '<div class="spec '+state+'"><svg viewBox="-48 -48 96 96" aria-hidden="true"><polygon points="'+shape.join(' ')+'" fill="'+tint+'" stroke="'+light+'" stroke-width="4"/></svg><div>'+name+'<b>'+text+'</b></div></div>'
+ }).join('')
  $('#num').textContent=pad(cuts.length);$('#tally .small').textContent=cuts.length===1?'Slash':'Slashes'
  $('#finish').hidden=!cuts.length||demo
  $('#undo').hidden=!cuts.length||demo
  $('#watch').hidden=!!cuts.length&&!demo
  $('#watch').lastChild.textContent=demo?'Play':'Demo'
- $('#prompt').innerHTML=demo?'Demo · Click to play':broken.some(Boolean)?'<span class="bad">Crystal hit</span> · Undo the last slash':carve.ready?'<b>Cut free</b> · Sheathing…':cuts.length?advice(carve):normalTip()
+ $('#prompt').innerHTML=demo?'Demo · Click to play':broken.some(Boolean)?'<span class="bad">Organ hit</span> · Undo the last slash':carve.ready?'<b>Cut free</b> · Sheathing…':cuts.length?advice(carve):normalTip()
 }
 function note(value){
  chainAt=now;$('#chain').textContent=value;$('#chain').style.opacity='1'
@@ -60,23 +68,41 @@ function intersect(l,m){
  let p=l.pos(-m.side(l.center)/d)
  if(abs(p[0])<300&&p[1]>-585&&p[1]<-36)return p
 }
+function skim(l){
+ let near=null,gap=13
+ for(const poly of targets)for(const p of poly){
+  const d=abs(l.side(p))
+  if(d<gap){near=p;gap=d}
+ }
+ return near
+}
 function strike(a,b){
  if(dist(a,b)<15)return
  let l=slashLine(a,b)
- if(!l.valid){note('SWIPE ACROSS THE MACHINE');return}
+ if(!l.valid){note('SWIPE ACROSS THE ALIEN');return}
  if(cuts.length>=10){note('SHEATHE OR UNDO');return}
  let breach=targets.some(p=>touches(l,p))
- let near=!breach&&targets.some(p=>min(...p.map(v=>abs(l.side(v))))<13)
+ let near=!breach&&!!skim(l)
  let crosses=cuts.map(m=>intersect(l,m)).filter(Boolean)
  let fast=now-cutTime<.91
  if(cuts.some(m=>abs(m.side(l.center))<5&&abs(m.dx*l.dy-m.dy*l.dx)<.032)){note('ALREADY CUT');return}
  if(mode==='live')focus()
  const old=hero
  if(!cuts.length)drawSound()
+ // Retain only occupied spans for the cooled, persistent cut marks.
+ l.spans=[]
+ for(let k=-590,start=null;k<=590;k++){
+  const covered=k<590&&solid(l.pos(k))
+  if(covered&&start===null)start=k
+  if(!covered&&start!==null){
+   if(k-start>2)l.spans.push([start,k])
+   start=null
+  }
+ }
  l.gesture=[a,b]
  l.time=now;l.sign=cuts.length%3===2?1:-1;l.start=old;l.index=cuts.length;l.crosses=crosses
  l.bonus=breach?0:(fast?95:0)+(near?150:0)+min(3,crosses.length)*85
- l.title=breach?'CRYSTAL HIT':near?'CLOSE CUT':crosses.length?'CROSS CUT':fast?'QUICK DRAW':'CLEAN CUT'
+ l.title=breach?'ORGAN HIT':near?'CLOSE CUT':crosses.length?'CROSS CUT':fast?'QUICK DRAW':'CLEAN CUT'
  cuts.push(l);trails.push(l);cutTime=now;assess();ui()
  note(l.title+(l.bonus?'   +'+l.bonus:''))
  let end=l.b,face=l.dx>0?-1:1
@@ -86,7 +112,8 @@ function strike(a,b){
 }
 function focus(){
  focusAt=now;mode='focus';focusFrom={...hero};pace=0;fall=0
- snapshotArmor()
+ snapshotBody()
+ pulseSound()
 }
 function undo(){
  if(mode!=='focus'||demo)return
@@ -96,15 +123,24 @@ function undo(){
  trails=trails.filter(t=>t!==l);assess();ui();note('UNDO')
  soundTone(580,270,.14,.09)
 }
-const baseScore=()=>cores.length*1200
-const fitBonus=()=>round(carve.regions.reduce((s,q)=>s+(q.fit||0)*900,0))
+const baseScore=()=>organs.reduce((sum,_,i)=>sum+specimen(i).price,0)
+const fitBonus=()=>carve.regions.reduce((sum,q,i)=>sum+round((q.fit||0)*specimen(i).price*.5),0)
+const styleBonus=()=>cuts.reduce((s,l)=>s+l.bonus,0)
+const efficiency=()=>(level().par-cuts.length)*260
+const scoreKey=i=>'kiru:harvest:'+i
+function bestRun(i){
+ try{return +localStorage.getItem(scoreKey(i))||0}catch{return 0}
+}
+function campaignTotal(){
+ return levels.reduce((sum,_,i)=>sum+bestRun(i),0)
+}
 function sheathe(){
  if(mode!=='focus'||!cuts.length)return
  mode='return';finAt=now;aim=null;autoAt=Infinity;focusFrom={...hero}
  fragments=explode()
  hud.classList.add('hidden');nextPulse=0;breakAt=igniteAt+.08+min(1.1,cuts.length*.137)
  result=carve.ready
- score=max(0,baseScore()+fitBonus()+(level().par-cuts.length)*260+cuts.reduce((a,l)=>a+l.bonus,0))
+ score=result?max(0,baseScore()+fitBonus()+efficiency()+styleBonus()):0
  rush(.24,.26)
 }
 function landPose(u){
@@ -136,10 +172,14 @@ function advance(dt){
  let elapsed=now-started
  if(mode==='live'){
   clock+=dt;walk=1-smooth((elapsed-.66)/.51);step=min(elapsed,1.1)*TAU
-  bot=-108*(1-smooth(elapsed/1.14))
+  offsetX=-108*(1-smooth(elapsed/1.14))
   if((elapsed>=.49&&elapsed-dt<.49)||(elapsed>=.99&&elapsed-dt<.99)){
-   let x=elapsed<.9?103:-103
-   puff(x,-12,18);thud(.3);shake=4
+   if(elapsed<.9)alienCall(stage)
+   if(level().flying){
+    puff(0,-12,12,1.5);rush(.58,.12)
+   }else{
+    puff(elapsed<.9?103:-103,-12,18);thud(.3);shake=4
+   }
   }
   updateRig();controlHero(dt)
  }else if(mode==='focus'){
@@ -150,7 +190,13 @@ function advance(dt){
    hero.angle+=l.sign*.4*ease((age-.12)/.54)
    hero.blade+=l.sign*1.03*ease((age-.13)/.49)
    if(!aim&&now>autoAt)sheathe()
-  }else{hero.low=ease((now-focusAt)/.2);hero.y=focusFrom.y+hero.low*20;hero.sheath=1}
+  }else{
+   const wind=now-focusAt,load=ease(wind/.24)
+   hero.low=load*(1.27+.08*sin(wind*6))
+   hero.y=focusFrom.y+hero.low*20
+   hero.run=0;hero.coil=load
+   hero.angle=-.076*load;hero.sheath=1
+  }
  }else if(mode==='return'){
   let u=now-finAt
   hero=landPose(u)
@@ -174,12 +220,18 @@ function advance(dt){
   if(u>=breakAt){mode='impact';flash=1;shake=17;finalSound();while(fragments&&!fragments.next().done){}}
  }else if(mode==='impact'&&now-finAt>breakAt+.151){
   mode='fall';shake=16;flash=.32
-  for(let l of cuts)for(let i=0;i<5;i++){let p=l.pos(random()*395-197);burst(...p,13,1.6)}
+  for(let l of cuts)for(let i=0;i<5;i++){
+   let p=l.pos(random()*395-197)
+   if(solid(p))burst(...p,15,1.6,bio)
+  }
  }else if(mode==='fall'){
   let u=now-finAt-breakAt
   debris(dt,u)
   if(u>=1.36&&u-dt<1.36){
-   for(let {x,y} of cutouts){shock(x,y,140,'#ffbe43',.5);burst(x,y,47,1.2)}
+   for(let {x,y,id} of cutouts){
+    const col=specimen(id).light
+    shock(x,y-43,140,col,.5);burst(x,y-43,38,1.1,col)
+   }
    if(cutouts.length)collectSound();else thud(.44)
   }
   if(u>=2.05&&u-dt<2.05&&cutouts.length){burst(home()-33,-76,48,1);shock(home()-33,-76,130,'#ffce74');shake=4}
@@ -189,7 +241,10 @@ function advance(dt){
  for(let l of trails){
   if(!l.fired&&now-l.time>.077){
    l.fired=true;shake=10;flash=.105
-   for(let d of [-133,133])burst(...l.pos(d),14,.82)
+   for(let d of [-133,133]){
+    const p=l.pos(d)
+    if(solid(p))burst(...p,16,.82,bio)
+   }
    for(let p of l.crosses){burst(...p,10,.85);shock(...p,53,'#ffafbd',.27)}
    burst(...l.b,13,.85)
   }
@@ -203,7 +258,7 @@ function track(dt){
  let x=246,y=-278,z=1,r=0,k=4
  let age=now-cutTime,l=cuts.at(-1)
  if(mode==='live'){
-  x+=bot*.24+(hero.x-650)*.28;y+=min(0,hero.y+61)*.18
+  x+=offsetX*.24+(hero.x-650)*.28;y+=min(0,hero.y+61)*.18
   z=1+.016*sin(clock*.76)
  }else if(mode==='focus'){
   x=185;y=-280;r=.025;z=1.08
@@ -224,30 +279,35 @@ function track(dt){
  }
  if(compact()){
   z*=mode==='focus'&&cuts.length?1.09:1
-  x=mode==='focus'?x*.25:66+bot*.42+(hero.x-home())*.19
+  x=mode==='focus'?x*.25:66+offsetX*.42+(hero.x-home())*.19
  }
  const m=1-Math.exp(-dt*k)
  cam.x=mix(cam.x,x,m);cam.y=mix(cam.y,y,m);cam.z=mix(cam.z,z,m);cam.r=mix(cam.r,r,m)
 }
+// Demonstration gestures in the moving alien's local coordinates. They go
+// through the same aim, slash and partition tests as player input.
+const examples=[
+ [[[260,65],[-260,35]],[[-255,36],[255,-135]],[[89,-230],[27,233]],[[-36,218],[-88,-222]]],
+ [[[-175,112],[11,-234]],[[-98,-222],[95,139]],[[224,35],[-251,16]]],
+ [[[-224,195],[224,-195]],[[109,-220],[101,220]],[[231,201],[-231,-201]],[[-111,-218],[-100,221]]],
+ [[[236,7],[-236,-25]],[[-124,194],[-73,-208]],[[-226,-88],[229,-119]],[[108,-203],[82,197]],[[226,111],[-226,77]]],
+ [[[-38,222],[38,-222]],[[-232,-114],[232,-53]],[[135,-210],[91,206]],[[243,107],[-246,56]],[[-139,204],[-96,-219]]],
+ [[[252,2],[-252,2]],[[-113,219],[-127,-216]],[[-256,-101],[247,-89]],[[126,-214],[114,216]],[[218,90],[-228,100]],[[128,189],[-84,-197]]]
+]
 function playDemo(){
  let u=now-demoAt
  if(mode==='live'&&u>.74){
   focus()
-  demoMoves=[
-   [[260,65],[-260,35]],
-   [[-255,36],[255,-135]],
-   [[89,-230],[27,233]],
-   [[-36,218],[-88,-222]]
-  ].map(pair=>pair.map(localPoint))
+  demoMoves=examples[stage].map(pair=>pair.map(localPoint))
  }
  if(mode!=='focus')return
- let at=review ? .62+demoStep*.68 : [1.56,2.26,2.96,3.68][demoStep]
+ let at=review ? .62+demoStep*.68 : 1.56+demoStep*.7
  if(demoStep<demoMoves.length&&u>at-.165){
   let [a,b]=demoMoves[demoStep]
   aim={a,b:a.map((v,j)=>mix(v,b[j],smooth((u-at+.165)/.16)))}
   if(u>=at){aim=null;strike(a,b);demoStep++}
  }
- if(u>(review?demoMoves.length*.68+.49:4.29))sheathe()
+ if(u>(review?demoMoves.length*.68+.49:demoMoves.length*.7+1.49))sheathe()
 }
 // Keep the frozen rig and exact gestures. Compress only the pauses between cuts.
 function replay(){
@@ -272,31 +332,33 @@ function showPanel(tag,title,html,buttons){
 }
 function finish(){
  mode='done'
- if(demo){reset(0);return}
+ if(demo){reset();return}
  if(review){
   cuts=review.cuts;score=review.score;result=review.result
   cutouts=review.cutouts;carve=review.carve;broken=review.broken;review=null;aim=null
  }
- let best=0,last=stage===levels.length-1
- if(result)try{
-  let id='kiru:carve:'+stage
-  best=max(score,+localStorage.getItem(id));localStorage.setItem(id,best)
- }catch{}
- let grade=score>=baseScore()+360?'S':score>=baseScore()?'A':score>=baseScore()*.84?'B':'C'
+ let best=bestRun(stage),last=stage===levels.length-1
+ if(result&&score>best){
+  best=score
+  try{localStorage.setItem(scoreKey(stage),String(best))}catch{}
+ }
+ let grade=score>=baseScore()+630?'S':score>=baseScore()?'A':score>=baseScore()*.84?'B':'C'
+ const breakdown='<div class="earnings"><span class="rank">'+grade+'</span><div><strong>'+credits(score)+'</strong><small>Personal best '+credits(best)+'</small></div></div>'+
+  '<div class="prices"><span>Organs <b>'+credits(baseScore())+'</b></span><span>Precision <b>+'+fitBonus()+'</b></span><span>Style <b>+'+styleBonus()+'</b></span><span>'+cuts.length+' cuts / par '+level().par+' <b>'+(efficiency()>0?'+':'')+efficiency()+'</b></span></div>'
  showPanel(pad(stage+1)+'   /   '+level().name,
- result?(last?'All clear':cores.length>1?'Crystals secured':'Crystal secured'):broken.some(Boolean)?'Crystal fractured':'Incomplete cut',
- result?'<div class="flex"><span class="rank">'+grade+'</span><strong>'+score.toLocaleString()+' PTS</strong>  '+(best?' · Best '+best.toLocaleString():'')+'</div>'+cuts.length+' slashes &nbsp; / &nbsp; Par '+level().par+' &nbsp; / &nbsp; +'+cuts.reduce((s,l)=>s+l.bonus,0)+' style<br><br>+'+fitBonus()+' precision':
- '<p>'+advice(carve)+'</p>',
- result?[['Retry',()=>reset()],['Replay',replay],[last?'Play again':'Next target',()=>reset(stage+1)]]:[['Retry',()=>reset()]])
+ result?(last?'Hunt complete':'Harvest secured'):broken.some(Boolean)?'Organ damaged':'Incomplete cut',
+ result?breakdown+(last?'<p>Combined best payouts · '+credits(campaignTotal())+'</p>':''):'<p>'+advice(carve)+'</p>',
+ result?[['Retry',()=>reset()],['Replay',replay],[last?'Play again':'Next hunt',()=>reset(stage+1)]]:[['Retry',()=>reset()]])
  if(result)showCutouts()
 }
 function pause(){
  if(paused)return
  if(ac&&!offline)ac.suspend()
+ if(aim?.keyboard)ui()
  aim=null;keys.clear()
- showPanel('Kiru   /   Midnight Protocol','Paused',
- '<p><strong>Drag to slash.</strong> Your line extends across the machine. Use three or more cuts to enclose each amber crystal in its own piece. Keep every edge on the armor. A red slash would break a crystal.</p><p>A cyan outline means the piece is free. Sheathing starts automatically when all pieces are free. Cut closer for precision points or chain quick crossings for style.</p><p><strong>A / D</strong> Move &nbsp; <strong>W</strong> Jump &nbsp; <strong>Z</strong> Undo &nbsp; <strong>R</strong> Restart<br><strong>P</strong> Demo &nbsp; <strong>M</strong> Sound &nbsp; <strong>Esc</strong> Pause</p>',
- [['Restart',()=>reset()],['Resume',()=>{}]])
+ showPanel('Kiru   /   Alien Harvest','Paused',
+ '<p><strong>Drag to slash.</strong> Every cut extends across the alien. Enclose each organ with three or more cuts. Keep every edge inside its body. A red line warns that you would damage an organ.</p><p>Cyan outlines mark clean extractions. Free every organ to trigger the finisher and earn the bounty. Close cuts, fast chains and fewer slashes increase your payout.</p><p>Combined best payouts · <strong>'+credits(campaignTotal())+'</strong></p><p><strong>A / D</strong> Move &nbsp; <strong>W</strong> Jump &nbsp; <strong>Z</strong> Undo &nbsp; <strong>R</strong> Restart<br><strong>F</strong> Aim with arrows &nbsp; <strong>Enter</strong> Slash<br><strong>P</strong> Demo &nbsp; <strong>M</strong> Sound &nbsp; <strong>Esc</strong> Pause</p>',
+ [['Restart',()=>reset()],['History',()=>{window.top.location.href=(/\/versions\/v\d+\//.test(location.pathname)?'../../':'')+'Kiru-History.html'}],['Resume',()=>{}]])
 }
 function togglePause(){
  if(!paused)pause()
@@ -304,30 +366,31 @@ function togglePause(){
 }
 function pos(e){
  let x=(e.clientX-viewW/2)/(scale*cam.z),y=(e.clientY-viewH/2)/(scale*cam.z)
- return [x*cos(cam.r)+y*sin(cam.r)+cam.x-bot,y*cos(cam.r)-x*sin(cam.r)+cam.y]
+ return [x*cos(cam.r)+y*sin(cam.r)+cam.x-offsetX,y*cos(cam.r)-x*sin(cam.r)+cam.y]
 }
 canvas.onpointerdown=e=>{
  if(paused||!e.isPrimary)return
  enableAudio()
  if(review){finish();return}
- if(demo){reset(0);return}
+ if(demo){reset();return}
  if(e.button===2){sheathe();return}
  if(e.button||!['live','focus'].includes(mode))return
  canvas.setPointerCapture(e.pointerId)
  if(mode==='live')focus()
+ if(aim?.keyboard)ui()
  aim={a:pos(e),b:pos(e)}
 }
 canvas.oncontextmenu=e=>e.preventDefault()
-canvas.onpointermove=e=>{if(aim&&!demo&&!review&&e.isPrimary)aim.b=pos(e)}
+canvas.onpointermove=e=>{if(aim&&!aim.keyboard&&!demo&&!review&&e.isPrimary)aim.b=pos(e)}
 canvas.onpointerup=e=>{
- if(!aim||!e.isPrimary||demo||review||e.button)return
+ if(!aim||aim.keyboard||!e.isPrimary||demo||review||e.button)return
  let a=aim.a;aim=null
  if(dist(a,pos(e))<15&&!cuts.length){hero=focusFrom;mode='live';focusAt=Infinity;return}
  strike(a,pos(e))
 }
 canvas.onpointercancel=()=>{aim=null}
 dialog.oncancel=e=>{e.preventDefault();togglePause()}
-function toggleDemo(){enableAudio();reset(0,!demo)}
+function toggleDemo(){enableAudio();reset(stage,!demo)}
 $('#watch').onclick=toggleDemo
 $('#help').onclick=togglePause
 $('#finish').onclick=sheathe
@@ -339,16 +402,51 @@ document.addEventListener('visibilitychange',()=>{
  if(document.hidden)ac.suspend()
  else if(!paused||mode==='done')ac.resume()
 })
-onblur=()=>{keys.clear();if(!demo)aim=null}
+onblur=()=>{
+ keys.clear()
+ if(aim?.keyboard)ui()
+ if(!demo)aim=null
+}
+function aimKeys(e){
+ if(review||demo||!['live','focus'].includes(mode))return false
+ const key=e.code
+ if(key==='KeyF'&&!e.repeat){
+  if(aim&&!aim.keyboard)return false
+  if(aim){aim=null;ui();return true}
+  enableAudio()
+  if(mode==='live')focus()
+  aim={keyboard:true,angle:0,offset:52}
+ }else if(!aim?.keyboard)return false
+ else if(key==='Enter'){
+  if(!e.repeat){
+   const {a,b}=aim
+   aim=null;strike(a,b);ui()
+  }
+  return true
+ }else if(key==='Tab'){
+  aim=null;ui();return false
+ }else if(key.startsWith('Arrow')){
+  const dir=key==='ArrowLeft'||key==='ArrowUp'?-1:1
+  if(key==='ArrowLeft'||key==='ArrowRight')aim.angle+=dir*PI/(e.shiftKey?180:36)
+  else aim.offset=clamp(aim.offset+dir*(e.shiftKey?1:6),-235,235)
+ }else return false
+ const {angle:a,offset:d}=aim
+ const end=k=>localPoint([k*cos(a)-d*sin(a),k*sin(a)+d*cos(a)])
+ aim.a=end(-183);aim.b=end(183)
+ $('#prompt').textContent='← → Rotate   ·   ↑ ↓ Slide   ·   Shift Fine   ·   Enter Slash'
+ return true
+}
 onkeydown=e=>{
- if(paused||e.repeat)return
+ if(paused)return
+ if(aimKeys(e)){e.preventDefault();return}
+ if(e.repeat)return
  enableAudio()
  if(review&&e.code!=='KeyM'){
   if(e.code==='Escape'||e.code==='Space'){e.preventDefault();finish()}
   return
  }
  if(e.code==='Space'){e.preventDefault();sheathe()}
- if(e.code==='Escape')togglePause()
+ if(e.code==='Escape'){e.preventDefault();togglePause()}
  if(e.code==='KeyZ')undo()
  if(e.code==='KeyR')reset()
  if(e.code==='KeyP')toggleDemo()

@@ -1,5 +1,5 @@
 const {chromium}=require('playwright'),path=require('node:path'),fs=require('node:fs')
-const width=1600,height=900,fps=60,seconds=10,rate=48000
+const width=1600,height=900,fps=60,seconds=29,rate=48000
 // ISO BMFF, two contiguous tracks of fixed duration samples, no B-frames.
 const bytes=(...a)=>Buffer.from(a),zeros=n=>Buffer.alloc(n),str=s=>Buffer.from(s,'ascii')
 const u16=n=>bytes(n>>8,n),u32=n=>bytes(n>>24,n>>16,n>>8,n)
@@ -44,7 +44,9 @@ await p.goto(require('url').pathToFileURL(path.resolve('Kiru.html')).href)
 let {v,a,wav}=await p.evaluate(async({width,height,fps,seconds,rate,only})=>{
  offline=true
  enableAudio(new OfflineAudioContext(1,seconds*rate,rate))
- reset(0,true)
+ // Full extractions bookend four short encounters. Keep a continuous audio
+ // clock across the edits so impacts and the sheathing click stay in sync.
+ const starts=[0,9.6,11.6,13.6,15.6,17.6].map(t=>Math.round(t*fps))
  let seed=29
  Math.random=()=> (seed=seed*16807%2147483647)/2147483647
  let err
@@ -60,11 +62,15 @@ let {v,a,wav}=await p.evaluate(async({width,height,fps,seconds,rate,only})=>{
  const enc=new VideoEncoder(handler(v))
  enc.configure({codec:'avc1.4d002a',width,height,framerate:fps,latencyMode:'realtime',bitrate:12500000})
  for(let i=0;i<fps*seconds;i++){
-  if(i&&now<9.82)advance(1/fps)
+  const encounter=starts.indexOf(i)
+  if(encounter>=0)reset(encounter,true)
+  if(i)advance(1/fps)
   if(only)continue
   render()
+  const fade=smooth((i/fps-seconds+.45)/.44)
+  if(fade)rect(0,0,width,height,alpha('#040511',fade))
   let frame=new VideoFrame(canvas,{timestamp:Math.round(i*1e6/fps)})
-  enc.encode(frame,{keyFrame:i%(fps*2)===0});frame.close()
+  enc.encode(frame,{keyFrame:encounter>=0||i%(fps*2)===0});frame.close()
   if(enc.encodeQueueSize>4)await enc.flush()
   if(err)throw new Error(err)
  }

@@ -1,0 +1,26 @@
+{
+  "project": "KIRU / Alien Harvest",
+  "goal": "Create a spectacular precision slicing game for arcade players on phones and computers. Make each giant alien feel alive, build anticipation while the sword is sheathed and reward the exact shapes players carve.",
+  "settings": {
+    "rounds_per_cycle": 6,
+    "cycles_per_run": 6,
+    "viewports": [
+      "1280x800",
+      "390x844"
+    ],
+    "min_directions_per_cycle": 2
+  },
+  "run_number": 1,
+  "run_start_version": 0,
+  "target_version": 36,
+  "last_completed_version": 36,
+  "strongest_version": 36,
+  "in_progress_round": null,
+  "next_round_brief": "Start from v36. Keep the animated gaze clear of the targets, the sheathed hold, the click and the exact geometry of every cut. Test whether a species can react to a near miss without shifting the aim point, and whether players can follow three extractions at once on a small screen. Try an encounter in which a giant alien climbs into view from beneath the roof and wraps its limbs around the skyline.",
+  "last_cycle_review": "The quick glance, shader warm-up and arrival title made the opening feel deliberate at both swipe speeds. Further bright overlays would get in the way. Keyboard aiming gives players another way to place precision cuts. Explored performance and core-interaction and polish and layout.",
+  "unverified": [
+    "v1–v36 tested in Chrome with emulated mobile touch. Physical phones and other browser engines were outside this run."
+  ],
+  "next_run_starting_brief": "Start from v36. Keep the animated gaze clear of the targets, the sheathed hold, the click and the exact geometry of every cut. Test whether a species can react to a near miss without shifting the aim point, and whether players can follow three extractions at once on a small screen. Try an encounter in which a giant alien climbs into view from beneath the roof and wraps its limbs around the skyline.",
+  "updated": "2026-12-15T05:08:53.715Z"
+}

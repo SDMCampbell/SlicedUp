@@ -109,7 +109,11 @@ function closeUp(u){
   glow(-d,-14,64,'#73ceff',.8,18)
   star(-d,-14,17+18*smooth((u-.91)/.2),rim,.07)
  }else{
-  let power=1-smooth(t/.39)
+  const accent=1-smooth((t-.046)/.116)
+  rect(-1300,-520,2600,1040,alpha('#090315',accent*.87))
+  ring(0,0,13+ease(t/.19)*124,alpha('#ffe5b7',accent),3)
+  ring(0,0,31+ease(t/.22)*165,alpha('#ff3451',accent),1.3)
+  const power=1-smooth(t/.39)
   if(t<.036)rect(-1300,-500,2600,1000,'#fff5d24d')
   glow(0,0,318,'#ff4b1f',power)
   glow(0,0,970,'#ffd581',power,16)

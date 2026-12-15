@@ -128,194 +128,34 @@ function resize(){
  let g=screen2d.createRadialGradient(canvas.width*.5,canvas.height*.47,canvas.height*.25,canvas.width*.5,canvas.height*.48,hypot(canvas.width,canvas.height)*.55)
  g.addColorStop(0,'#03041400');g.addColorStop(.68,'#0205133b');g.addColorStop(1,'#010312be');shade=g
 }
-const enamel=()=>['#e7effc','#f1ddc2','#c4d4eb','#d9cced','#e9adb2','#909cbd'][stage]
-const ink='#11182c',joint='#28324c',white='#e7effc',rim='#ffffff',shadow='#7786a8',red='#fd3048',cyan='#50faff'
-function plate(x,y,w,h,bevel=9,color=white,side=shadow,depth=7){
- if(color===white)color=enamel()
- let b=min(bevel,w*.38,h*.32)
- let p=[x,y+b,x+b,y,x+w-b,y,x+w,y+b,x+w,y+h-b,x+w-b,y+h,x+b,y+h,x,y+h-b]
- shape(p,side,ink,2)
- shape([x,y+b,x+b,y,x+w-b,y,x+w-3,y+b,x+w-depth,y+h-b-depth,x+w-b-depth,y+h-depth,x+b,y+h-depth,x,y+h-b-depth],color)
- line([x+1,y+b,x+b,y+1,x+w-b,y+1],color===joint?'#5d6783':'#ffffffbf',2)
- shape([x+w-depth,y+b,x+w-b,y,x+b,y,x,y+b],rim+'21')
-}
-function pivot(x,y,r){
- disk(x,y,r+2,ink);disk(x,y,r,joint);ring(x,y,r-4,'#535e7b',2);disk(x,y,r*.6,ink);disk(x,y,r*.35,'#535f78')
- line([x-r*.22,y,x+r*.22,y],ink,2)
-}
-function grille(x,y,w,n,step=6){
- for(let j=0;j<n;j++){rect(x,y+j*step,w,step*.67,ink);rect(x,y+j*step,w,1,'#5c6a85')}
-}
-function jack(a,b,w){
- line([...a,...b],ink,w+6);line([...a,...b],'#64748d',w)
- line([...a,...b],'#becfe5',w*.5)
- let end=b.map((v,i)=>mix(a[i],v,.56))
- line([...a,...end],joint,w*1.6);line([...a,...end],'#374667',w)
-}
-function leg(foot,knee,hip,side){
- let [x,y]=foot,[u,v]=knee
- jack([hip[0]-24,hip[1]],foot,19)
- jack(hip,knee,48);jack(knee,foot,41)
- c.save();c.translate(x,y)
- plate(-49,-35,133,39,10,joint,ink)
- plate(-42,-48,80,35,9,'#bbc9e2')
- shape([32,-33,65,-31,80,-19,80,-13,42,-13],white,ink)
- for(let i=-37;i<70;i+=19)rect(i,-6,12,6,'#080e20')
- c.rotate(atan2(u-x,y-v))
- plate(-38,-125,77,80,12,white)
- shape([-34,-111,-16,-111,-16,-52,-34,-57],shadow)
- grille(9,-96,19,4)
- rect(-35,-75,68,6,stage%2?red:'#354465')
- c.restore()
- pivot(u,v,39);plate(u-24,v-25,59,56,12,'#adbdd9')
- c.save();c.translate(...hip);c.rotate(atan2(hip[0]-u,v-hip[1]))
- plate(-42,-38,87,82,12);plate(-26,11,65,39,6,joint,ink)
- rect(-36,-5,14,24,'#ce344e');c.restore()
- if(side<0){c.save();c.globalAlpha=.18;line([x,y-45,u,v,...hip],'#1c274c',45);c.restore()}
-}
-function gauntlet(side,t,variant){
- c.save();c.scale(side,1)
- let angle=sin(t*1.6+side)*.085+.08+(variant===1?.28:0)
- c.translate(159,-67);c.rotate(-angle)
- jack([0,0],[58,128],35);jack([44,-17],[86,104],20)
- pivot(56,109,41)
- plate(23,26,61,80,9,'#b3bed8')
- c.translate(61,100);c.rotate(.21+.12*sin(t*1.45+side*.7)+(variant===2?.38:0))
- plate(-57,10,109,146,15,joint,ink)
- for(let i=0;i<4;i++)plate(-45+i*23,140,22,30-i*2,5,'#444e69',ink,5)
- plate(-44,-4,107,126,12)
- plate(-6,6,77,108,11,'#c4d2ea')
- shape([-39,9,-26,3,-20,105,-35,111],shadow)
- rect(-42,68,103,13,variant===1?red:'#384360')
- grille(20,26,31,4)
- for(let i=0;i<3;i++)rect(12+i*12,94,6,4,'#646e87')
- if(stage>=3){
-  plate(31,-16,48,155,11,joint,ink)
-  rect(52,-5,5,103,red);glow(55,45,13,'#ff102f',.87,83)
- }
- else if(variant===2)plate(50,-20,36,145,9,joint)
- c.restore()
-}
-const mech=surface(1500,1450), density=2
-let rig
-function paintMech(t,walk,step){
- const old=c
- c=mech.getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,mech.width,mech.height)
- c.setTransform(density,0,0,density,750,1360)
- let variant=stage%3,bob=sin(t*2.15)*6+walk*13*cos(step*2),lean=sin(t*1.12)*.02+.029+walk*.066
- rig={x:6*sin(t*1.1),y:-313+bob,a:lean}
- for(let s of [-1,1]){
-  let p=step+(s<0?PI:0),d=walk*max(0,sin(p)),x=103*s+walk*(s>0?54-108*(1-smooth(step/PI)):-54+54*smooth((step-PI)/PI))
-  leg([x,-d*67-4],[x*.84+36+d*36,-116+bob*.5-d*34],[s*68,-200+bob],s)
- }
- c.translate(rig.x,rig.y);c.rotate(lean)
- plate(-111,55,227,92,16,joint,ink)
- plate(-107,83,206,54,8,'#adb8d3')
- for(let s of [-1,1]){
-  gauntlet(s,t,variant)
-  c.save();c.scale(s,1)
-  c.translate(111,-88);c.rotate(.16+variant*.14)
-  plate(-32,-122,72,149,13,joint,ink)
-  if(variant!==1){
-   plate(-26,-138,52,115,7,'#99a9c7')
-   grille(-17,-125,32,6);rect(-19,-84,38,8,red)
-   rect(-9,-179,6,44,ink);rect(-9,-179,6,8,red)
-  }else{
-   plate(-27,-128,107,149,12,'#b2bdd6')
-   grille(-18,-109,67,11,8);rect(-19,-118,75,6,red)
-  }
-  c.restore()
- }
- // Collar and tracking optic
- plate(-80,-175,154,84,13,joint,ink)
- c.save();c.translate(20+sin(t)*7,-174+sin(t*1.5)*4);c.rotate(.06+.045*sin(t*1.5))
- rect(-30,-114,5,82,joint);disk(-27,-113,3,red)
- if(stage>=3){
-  for(let s of [-1,1])shape([31*s,-45,70*s,-90,47*s,-31],stage===5?red:ink,ink,2)
- }
- if(variant===2)shape([-48,-12,-77,-109,-54,-100,-13,-28],white,ink,3)
- plate(-60,-54,125,95,14,white)
- plate(-65,-36,32,67,6,'#a8b6cf')
- shape([-27,-24,68,-24,67,4,52,12,-14,10],ink)
- plate(4,16,52,28,6,'#a0acc3')
- grille(10,23,30,2);rect(-55,-18,6,24,ink)
- rect(0,-15,63,9,red);rect(8,-13,49,4,'#ffedef')
- glow(34,-11,91,'#ff002e',.78,34);glow(38,-11,164,'#ff2140',.59,6);star(33,-11,12)
- c.restore()
- // Ceramic chest and shoulder shells
- plate(-140,-123,280,222,24,'#a1b1d0')
- plate(-104,-134,211,178,17,joint,ink)
- for(let s of [-1,1]){
-  c.save();c.scale(s,1)
-  plate(102,-135,104,102,16,joint,ink)
-  shape([91,-115,112,-156,195,-156,240,-123,249,-59,224,-38,127,-53],shadow,ink,3)
-  shape([92,-116,115,-155,193,-155,232,-125,233,-63,117,-76],enamel())
-  shape([196,-153,232,-125,235,-66,221,-67,215,-122],variant===2?red:'#9baed1')
-  line([112,-150,190,-153,221,-130],'#ffffff',3)
-  for(let i=0;i<3;i++)shape([122+11*i,-144,129+11*i,-144,124+11*i,-134,117+11*i,-134],red)
-  grille(195,-99,19,4,5)
-  pivot(116,-66,18)
-  shape([61,-104,134,-86,144,23,119,71,70,89,29,71,33,-66],enamel(),ink,2)
-  shape([134,-78,140,23,116,66,91,78,100,35,121,13],shadow)
-  line([53,-62,104,-48,112,-21],'#9ba8bd',2)
-  grille(84,27,22,3,5)
-  pivot(119,61,24);plate(77,81,86,61,9,white)
-  c.restore()
- }
- plate(-89,-137,187,54,11,white)
- rect(-82,-121,47,6,'#2b364c');rect(-82,-113,16,6,red)
- label('0'+(stage+1),48,-101,32,'#445172','left','900')
- grille(-35,-110,59,3,5)
- plate(-62,71,134,54,8,joint,ink);grille(-42,82,87,4)
- // Recessed metal surrounds. Only the amber polygon is fragile.
- for(let [x,y,kind,size] of level().cores){
-  let bezel=gems[kind].map(([u,v])=>[x+u*size,y+v*size]).flat()
-  c.lineJoin='round'
-  shape(bezel,ink,ink,37)
-  shape(bezel,ink,'#647391',29)
-  shape(bezel,ink,'#aab6cc',22)
-  shape(bezel,ink,ink,18)
- }
- c=old
-}
-function localPoint([x,y]){return [rig.x+x*cos(rig.a)-y*sin(rig.a),rig.y+x*sin(rig.a)+y*cos(rig.a)]}
-function drawArmor(){c.drawImage(mech,-375,-680,750,725)}
-function crystal(i,t){
- const [x,y]=cores[i],poly=targets[i],bad=broken[i]
- let col=bad?'#ff243d':'#ffa30d'
- glow(x,y,114,col,.64+.15*sin(t*4))
- // Every lit facet ends at precisely the edge tested against the slash.
- shape(poly.flat(),col)
- let inner=poly.map(([a,b])=>[mix(x,a,.52),mix(y,b,.52)])
- for(let j=0;j<poly.length;j++){
-  let k=(j+1)%poly.length
-  let paint=bad?'#fb3349':['#ffcd4a','#ff8711','#ffaf19','#ffdb61','#fff5bc'][j%5]
-  shape([...poly[j],...poly[k],...inner[k],...inner[j]],paint)
- }
- shape(inner.flat(),bad?'#ff8793':'#fff4b4')
- shape(poly.flat(),null,bad?red:'#fff0bb',1.5)
- star(x,y,10+4*sin(t*4),rim,.23)
- glow(x,y,96,col,.5,6)
- if(bad)line([x-8,y-12,x+3,y-3,x-4,y+5,x+9,y+13],ink,4)
-}
+const ink='#11182c',rim='#ffffff',red='#fd3048',cyan='#50faff'
 // A jointed silhouette. Angles are in world space so the tip follows the arc.
 function fighter(p,t,ghost=false){
  let {x,y,angle=0,face=1,blade=PI+.18,run=0,low=0,air=0,sheath=0}=p
  c.save();c.translate(x,y);c.scale(face,1);c.rotate(angle)
  let k=ghost?'#bc1738':'#090d20',r=ghost?'#ff5062':'#e8193b',hi=ghost?'#ff9199':'#ff5261'
+ const coil=p.coil||0
  let swing=sin(t*18)*run,b=sin(t*3)*2,shoulder=-8-low*21-air*12,sy=-35+b+low*11
+ if(!ghost){
+  glow(4,1,113,'#ec1e4b',.31,88)
+  for(let j=0;j<2;j++){
+   let end=59+12*j+13*sin(4*t+j),lift=7*sin(6*t+j)+14*air+12*coil
+   shape([-7,-14,24,-11,end*.8,10-lift,end+15,14-lift,end-4,21-lift,end+8,28-lift,34,24-lift*.44,8,18],j?'#a3092a':'#4f0b29','#0b081a',2)
+   line([14,8,end*.68,20-lift*.67,end+7,25-lift],j?'#ffb579':'#fa2942',1.45)
+  }
+ }
  // Trailing scarf strips
  for(let j=0;j<(ghost?1:2);j++){
-  let top=[],bottom=[]
+  let top=[],bottom=[],trim=[]
   for(let i=0;i<=25;i++){
-   let u=i/25,a=shoulder+u*(ghost?52:149-j*38+air*62),v=sy-3+sin(u*7-t*6+j)*u*12-28*u+u*j*36-22*air*u
-   top.push(a,v);bottom.unshift(a,v+(13-j*5)*(1-u**3)*(1+.18*cos(u*12+t*4)))
+   let u=i/25,a=shoulder+u*(ghost?52:171-j*38+air*62+36*coil),v=sy-3+sin(u*7-t*6+j)*u*12-28*u+u*j*36-22*air*u-coil*u*(42+26*cos(t*8-u*6+j))
+   trim.push(a,v+3*(1-u));top.push(a,v);bottom.unshift(a,v+(13-j*5)*(1-u**3)*(1+.18*cos(u*12+t*4)))
   }
-  shape(top.concat(bottom),j?'#b51235':r);if(!j)line(top,hi,1.5)
+  shape(top.concat(bottom),j?'#b51235':r);if(!j){line(top,hi,1.5);if(!ghost)line(trim,'#ffc494',.93)}
  }
  for(let j of [-1,1]){
-  let kx= j<0?-24-18*air:22+9*low,ky=22-14*low-21*air
-  let fx=j*(30+17*low)+swing*j*40,fy=61-low*21-26*air-max(0,cos(t*18)*j)*run*30
+  let kx= j<0?-24-18*air-21*coil:22+9*low,ky=22-14*low-21*air
+  let fx=j*(30+17*low+9*coil)+swing*j*40,fy=61-low*21-26*air-max(0,cos(t*18)*j)*run*30
   if(j>0)fy-=air*40
   kx+=swing*j*24
   line([0,-6,kx,ky,fx,fy-5],k,16)
@@ -330,11 +170,24 @@ function fighter(p,t,ghost=false){
  shape([shoulder-12,sy,shoulder-1,sy+5,3,1,-15,6],k);line([shoulder+10,sy,16,-11],hi,3)
  line([-15,0,19,-6],k,8);line([-13,-2,15,-7],'#f38b80',1.5)
  let hx=shoulder-3,hy=sy-17
+ if(coil){
+  c.save();c.translate(hx,hy)
+  glow(0,3,80,'#ff0f35',coil*.7,7)
+  line([-57,5,-6,2,24,2],alpha('#ff3f52',coil*.85),1.4)
+  c.restore()
+ }
  disk(hx,hy,14,k);line([hx-14,hy+3,hx-5,hy+2],rim,2.5);if(!ghost)glow(hx-11,hy+3,20,red,.64,3)
  shape([hx-36,hy-1,hx-4,hy-21,hx+38,hy-5,hx+23,hy+1,hx-8,hy-2],k)
  line([hx-36,hy-1,hx-4,hy-21,hx+38,hy-5],'#a3b4d3',1.5)
  line([hx-34,hy-1,hx+34,hy-5],hi,2)
  line([hx-11,hy+14,hx+15,hy+9],r,8)
+ if(!ghost){
+  line([hx-29,hy-5,hx-4,hy-21,hx+13,hy-14],'#ecf6ff',1.8)
+  line([hx-8,hy+11,hx+13,hy+7],'#ff9a76',1.7)
+  line([hx+15,hy+13,18,-9,33,-2],'#ffc393',1.6)
+  disk(9,-16,4.6,k);ring(9,-16,3.6,'#ffc587',1.2)
+  line([7,-14,11,-18],rim,1.2)
+ }
  let handX=mix(shoulder-25-air*7,-22,sheath),handY=mix(-9-9*air,5,sheath)
  line([shoulder+1,sy+8,shoulder-8,-14,handX,handY],k,11)
  line([shoulder,sy+6,shoulder-9,-16],hi,6)

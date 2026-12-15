@@ -1,29 +1,50 @@
-// All positions are local to the moving torso. The same polygons drive art and collision.
-const gems={
- diamond:[[0,-36],[36,0],[0,36],[-36,0]],
- prism:[[-32,-19],[0,-33],[32,-19],[32,19],[0,33],[-32,19]],
- shard:[[-32,-15],[18,-15],[33,0],[18,15],[-32,15],[-39,0]],
- star:Array.from({length:10},(_,j)=>[sin(j*PI/5)*(j%2?14:28),-cos(j*PI/5)*(j%2?14:28)])
+// The contour is sampled once and reused for the sprite, HUD, and collision.
+function contour(points){
+ const out=[],n=points.length
+ for(let i=0;i<n;i++){
+  let a=points[(i+n-1)%n],b=points[i],d=points[(i+1)%n],e=points[(i+2)%n]
+  for(let j=0;j<5;j++){
+   let t=j/5
+   out.push(b.map((v,k)=>v+.5*t*((d[k]-a[k])+t*((2*a[k]-5*v+4*d[k]-e[k])+t*(3*v-a[k]-3*d[k]+e[k])))))
+  }
+ }
+ return out
+}
+const specimens={
+ heart:{name:'Pulse heart',price:1800,light:'#ff9251',tint:'#ea3947',base:'#921740',
+  shape:contour([[-31,-4],[-27,-19],[-19,-24],[-20,-32],[-14,-35],[-9,-26],[-4,-26],[-4,-38],[5,-38],[7,-25],[15,-30],[21,-26],[17,-18],[29,-13],[31,-1],[25,18],[9,35],[-2,37],[-17,25]])},
+ brain:{name:'Dream cortex',price:3100,light:'#ff83d9',tint:'#dd3e9e',base:'#7f2073',
+  shape:contour([[-37,-2],[-32,-17],[-22,-21],[-15,-30],[0,-28],[10,-33],[24,-26],[29,-16],[37,-10],[37,5],[26,14],[24,24],[12,27],[3,24],[-2,34],[-10,32],[-12,20],[-26,19],[-29,10]])},
+ gland:{name:'Venom gland',price:2200,light:'#ffe63a',tint:'#ff9412',base:'#9c3d00',
+  shape:contour([[-31,-1],[-22,-18],[-7,-27],[9,-27],[24,-18],[32,0],[37,7],[33,12],[23,9],[12,21],[-10,27],[-28,22]])},
+ lung:{name:'Mist lung',price:2450,light:'#ff9982',tint:'#fa5054',base:'#931b48',
+  shape:contour([[-29,-3],[-15,-22],[-5,-26],[-5,-36],[4,-36],[7,-23],[17,-19],[29,0],[34,23],[26,28],[10,21],[3,10],[-3,18],[-12,25],[-32,30],[-35,20]])},
+ spindle:{name:'Silk gland',price:2800,light:'#ffda6d',tint:'#ff9732',base:'#ac3547',
+  shape:contour([[-41,2],[-39,-3],[-28,-6],[-20,-16],[-7,-18],[1,-14],[14,-19],[32,-12],[38,-2],[29,11],[12,19],[-3,14],[-18,17],[-29,8]])},
+ pearl:{name:'Gravity cyst',price:4600,light:'#ffee97',tint:'#ff8a18',base:'#ab2929',
+  shape:contour([[-26,4],[-34,-7],[-22,-23],[-13,-24],[0,-33],[16,-26],[21,-20],[31,-13],[29,2],[32,15],[15,28],[2,28],[-6,34],[-20,28],[-24,16],[-34,10]])}
 }
 const levels=[
- {name:'Atlas',par:3,cores:[[0,0,'diamond',1]]},
- {name:'Rampart',par:3,cores:[[-46,-26,'prism',1]]},
- {name:'Strider',par:4,cores:[[-61,0,'diamond',.68],[61,0,'diamond',.68]]},
- {name:'Helix',par:5,cores:[[-22,-60,'shard',1],[40,47,'star',1]]},
- {name:'Bastion',par:5,cores:[[-68,-32,'prism',.72],[61,27,'shard',.8]]},
- {name:'Onyx',par:6,cores:[[-77,-44,'diamond',.58],[77,-44,'star',.86],[0,56,'prism',.71]]}
+ {name:'Riftmaw',par:3,organs:[[0,0,'heart',1.04]]},
+ {name:'Bellwraith',par:3,flying:true,organs:[[-46,-26,'brain',.94]]},
+ {name:'Thornjaw',par:4,organs:[[-61,0,'gland',.84],[61,0,'lung',.76]]},
+ {name:'Veilwing',par:5,flying:true,organs:[[-22,-60,'spindle',1.08],[40,47,'heart',.9]]},
+ {name:'Abyssal',par:5,flying:true,organs:[[-68,-32,'lung',.94],[61,27,'brain',.94]]},
+ {name:'Eclipse',par:6,organs:[[-77,-44,'heart',.82],[77,-44,'pearl',.9],[0,56,'brain',.86]]}
 ]
-const armorBounds=[[-375,-680],[375,-680],[375,45],[-375,45]]
-const mask=surface(750,725).getContext('2d',{willReadFrequently:true})
+const specimen=i=>specimens[level().organs[i][2]]
+const credits=n=>n.toLocaleString('en-US')+' CR'
+const tissueBounds=[[-450,-705],[450,-705],[450,30],[-450,30]]
+const mask=surface(900,735).getContext('2d',{willReadFrequently:true})
 let silhouette,targets=[],carve,cutouts=[]
-function snapshotArmor(){
- mask.clearRect(0,0,750,725)
- mask.drawImage(mech,0,0,750,725)
- silhouette=mask.getImageData(0,0,750,725).data
+function snapshotBody(){
+ mask.clearRect(0,0,900,735)
+ mask.drawImage(alien,0,0,900,735)
+ silhouette=mask.getImageData(0,0,900,735).data
 }
 function solid([x,y]){
- let u=floor(x+375),v=floor(y+680)
- return u>=0&&v>=0&&u<750&&v<725&&silhouette[(v*750+u)*4+3]>96
+ let u=floor(x+450),v=floor(y+705)
+ return u>=0&&v>=0&&u<900&&v<735&&silhouette[(v*900+u)*4+3]>96
 }
 function area(p){
  let twice=0
@@ -37,7 +58,7 @@ function touches(l,p){
  let d=p.map(l.side)
  return min(...d)<=1e-6&&max(...d)>=-1e-6
 }
-function edgeOnArmor(a,b){
+function edgeOnBody(a,b){
  let n=Math.ceil(dist(a,b))
  for(let i=0;i<n;i++){
   let t=i/n
@@ -48,7 +69,7 @@ function edgeOnArmor(a,b){
 // Clip every piece against both half-planes. Intact targets follow their half.
 // A region still touching the initial rectangle has at least one unclosed edge.
 function partition(lines){
- let cells=[{poly:armorBounds,ids:cores.map((_,i)=>i)}]
+ let cells=[{poly:tissueBounds,ids:organs.map((_,i)=>i)}]
  let broken=targets.map(p=>lines.some(l=>touches(l,p)))
  for(let l of lines){
   let next=[]
@@ -56,20 +77,20 @@ function partition(lines){
    for(let sign of [1,-1]){
     let poly=clipSide(cell.poly,l,sign)
     if(poly.length<3||area(poly)<1e-5)continue
-    let ids=cell.ids.filter(i=>!broken[i]&&sign*l.side(cores[i])>0)
+    let ids=cell.ids.filter(i=>!broken[i]&&sign*l.side(organs[i])>0)
     next.push({poly,ids})
    }
   }
   cells=next
  }
- let regions=cores.map((p,i)=>{
+ let regions=organs.map((p,i)=>{
   if(broken[i])return {state:'broken'}
   let cell=cells.find(q=>q.ids.includes(i))
   if(!cell)return {state:'open'}
   let poly=cell.poly
-  let open=poly.some(([x,y])=>abs(x)>374.999||y<=-679.999||y>=44.999)
+  let open=poly.some(([x,y])=>abs(x)>449.999||y<=-704.999||y>=29.999)
   let state=open?'open':cell.ids.length>1?'shared':
-   poly.every((a,k)=>edgeOnArmor(a,poly[(k+1)%poly.length]))?'free':'outside'
+   poly.every((a,k)=>edgeOnBody(a,poly[(k+1)%poly.length]))?'free':'outside'
   if(state==='free')cell.salvage=i
   return {state,poly,fit:area(targets[i])/area(poly)}
  })
@@ -81,20 +102,17 @@ function assess(){
  autoAt=carve.ready?now+1.34:Infinity
 }
 function advice(plan){
- if(plan.broken.some(Boolean))return 'A cut crosses the amber crystal. Undo that slash.'
- if(plan.regions.some(q=>q.state==='shared'))return 'Separate the crystals into individual pieces.'
- if(plan.regions.some(q=>q.state==='outside'))return 'Trim the red outline to fit inside the armor.'
- return 'Cross your cuts to enclose each crystal.'
+ if(plan.broken.some(Boolean))return 'One of the organs was damaged. Keep your cuts outside its glowing edge.'
+ if(plan.regions.some(q=>q.state==='shared'))return 'Separate the organs into individual pieces.'
+ if(plan.regions.some(q=>q.state==='outside'))return 'Trim the red outline to fit inside the alien.'
+ return 'Cross your cuts to enclose each organ.'
 }
 function drawRegions(plan,preview=false){
  let drawn=new Set()
  for(let {poly,state} of plan.regions){
   if(!poly||drawn.has(poly))continue
   drawn.add(poly)
-  if(state==='open'){
-   if(cuts.length||preview)shape(poly.flat(),'#ffc6510c')
-   continue
-  }
+  if(state==='open')continue
   let col=state==='free'?cyan:state==='outside'?'#ff5564':'#ffc452'
   c.save()
   if(preview)c.setLineDash([7,4])
@@ -129,13 +147,15 @@ function contactProfile(poly,top,bottom){
 function showCutouts(){
  let tray=document.createElement('div')
  tray.className='samples'
- for(let {w,h,tile,id} of cutouts){
+ for(let {w,h,tile,id} of cutouts.slice().sort((a,b)=>a.id-b.id)){
   const swatch=surface(220,176),g=swatch.getContext('2d')
   let z=min(200/w,156/h)
   g.shadowColor='#ffac41';g.shadowBlur=11
   g.drawImage(tile,(220-w*z)/2,(176-h*z)/2,w*z,h*z)
   let item=document.createElement('div')
-  item.append(swatch,round(carve.regions[id].fit*100)+'% crystal')
+  let name=document.createElement('strong')
+  name.textContent=specimen(id).name
+  item.append(swatch,name,credits(specimen(id).price))
   tray.append(item)
  }
  $('#summary').prepend(tray)
