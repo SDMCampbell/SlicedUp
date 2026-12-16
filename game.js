@@ -6,13 +6,51 @@ let cam={x:245,y:-278,z:1,r:0},paused=false,keys=new Set(),facing=1,fall=0,pace=
 let fx=[],dusts=[],chips=[],chunks=[],trails=[],fragments,shake=0,flash=0,cutTime=0,breakAt=0,nextPulse=0
 const dialog=$('dialog'),hud=$('main')
 let review=null
+// now drives input, scoring and audio. sceneTime advances only the picture.
+let sceneTime=0
+const chainSeconds=4,finishSeconds=1.34
+function shotAge(age){
+ // Integrate a smooth fall from full speed to zero. The first 340 ms
+ // include the complete 122 ms crossing, recoil and much of the follow-through.
+ if(age<=.34)return age
+ const t=clamp((age-.34)/.48)
+ return .34+.48*(t-t**3+.5*t**4)
+}
+// Keep cycling across retries. Demos start in a known pose and replay
+// reproduces the finishes the player actually saw.
+const poses=[1,3,2,4,0]
+let nextFinish=null
+function chooseFinish(index){
+ if(review)return review.cuts[index].variant
+ if(demo)return poses[(stage+index)%poses.length]
+ if(nextFinish===null)nextFinish=stage
+ const variant=poses[nextFinish]
+ nextFinish=(nextFinish+1)%poses.length
+ return variant
+}
+function resetDeadline(){
+ autoAt=cuts.length&&!demo&&!review?now+(carve.ready?finishSeconds:chainSeconds):Infinity
+}
+const timer=$('#deadline'),timerText=timer.querySelector('span'),timerValue=timer.querySelector('b')
+function updateCountdown(){
+ const visible=mode==='focus'&&Number.isFinite(autoAt)&&!review
+ if(timer.hidden===visible)timer.hidden=!visible
+ if(!visible)return
+ const left=max(0,autoAt-now),seconds=(Math.ceil(left*10-1e-7)/10).toFixed(1)+'s'
+ if(timerValue.textContent!==seconds)timerValue.textContent=seconds
+ const label=aim?'Timer paused':'Auto sheathe'
+ if(timerText.textContent!==label)timerText.textContent=label
+ timer.classList.toggle('urgent',left<=1)
+ timer.classList.toggle('held',!!aim)
+ timer.style.setProperty('--remaining',clamp(left/(carve.ready?finishSeconds:chainSeconds)))
+}
 const normalTip=()=>organs.length===1?'Drag to slash around the <em>'+specimen(0).name.toLowerCase()+'</em>':'Cut a separate shape around <em>each organ</em>'
 const dist=(a,b)=>hypot(b[0]-a[0],b[1]-a[1])
 function reset(n=stage,playing=false){
- review=null
+ review=null;sceneTime=now;roofWind()
  stage=n%levels.length;demo=playing;demoAt=now;demoStep=0;mode='live';started=now;clock=0;walk=1;step=0;offsetX=-108
  aim=null;autoAt=Infinity;focusAt=Infinity;cutTime=-10;chainAt=-10;
- hero={x:home(),y:-61,face:1,blade:2.88,sheath:1,low:0,run:0,air:0}
+ hero={x:home(),y:-61,face:1,sheath:1,low:0,run:0,air:0}
  keys.clear();fall=0;pace=0;facing=1
  cam={x:compact()?55:243,y:-278,z:1,r:0};shake=flash=score=0
  cuts=[];fx=[];dusts=[];chips=[];trails=[];chunks=[];cutouts=[];fragments=null
@@ -31,6 +69,7 @@ function updateRig(){
  })
 }
 function ui(){
+ updateCountdown()
  let n=carve.regions.filter(q=>q.state==='free').length
  $('#progress').textContent=n+' / '+organs.length+(organs.length===1?' ORGAN':' ORGANS')+' FREE'
  $('#bounty').innerHTML=carve.regions.map(({state},i)=>{
@@ -100,13 +139,13 @@ function strike(a,b){
   }
  }
  l.gesture=[a,b]
- l.time=now;l.sign=cuts.length%3===2?1:-1;l.start=old;l.index=cuts.length;l.crosses=crosses
+ l.time=sceneTime;l.releasedAt=now;l.sign=cuts.length%3===2?1:-1;l.start=old;l.index=cuts.length;l.crosses=crosses
+ l.variant=chooseFinish(l.index)
  l.bonus=breach?0:(fast?95:0)+(near?150:0)+min(3,crosses.length)*85
  l.title=breach?'ORGAN HIT':near?'CLOSE CUT':crosses.length?'CROSS CUT':fast?'QUICK DRAW':'CLEAN CUT'
- cuts.push(l);trails.push(l);cutTime=now;assess();ui()
+ cuts.push(l);trails.push(l);cutTime=now;assess();resetDeadline();ui()
  note(l.title+(l.bonus?'   +'+l.bonus:''))
- let end=l.b,face=l.dx>0?-1:1
- hero={x:end[0],y:end[1],face,blade:l.theta+l.sign*1.1,air:1,angle:.46*l.sign}
+ hero=striking(l,0)
  cutSound(cuts.length,breach,near)
  puff(old.x,old.y,10,1)
 }
@@ -119,8 +158,12 @@ function undo(){
  if(mode!=='focus'||demo)return
  aim=null
  if(!cuts.length)return reset()
- let l=cuts.pop();hero=l.start;cutTime=cuts.at(-1)?.time??-10
- trails=trails.filter(t=>t!==l);assess();ui();note('UNDO')
+ const l=cuts.pop(),previous=cuts.at(-1)
+ if(previous)sceneTime=max(sceneTime,previous.time+shotAge(now-previous.releasedAt))
+ else roofWind()
+ hero=previous?striking(previous,sceneTime-previous.time):l.start
+ cutTime=previous?.releasedAt??-10
+ trails=trails.filter(t=>t!==l);assess();resetDeadline();ui();note('UNDO')
  soundTone(580,270,.14,.09)
 }
 const baseScore=()=>organs.reduce((sum,_,i)=>sum+specimen(i).price,0)
@@ -141,33 +184,32 @@ function sheathe(){
  hud.classList.add('hidden');nextPulse=0;breakAt=igniteAt+.08+min(1.1,cuts.length*.137)
  result=carve.ready
  score=result?max(0,baseScore()+fitBonus()+efficiency()+styleBonus()):0
- rush(.24,.26)
-}
-function landPose(u){
- let v=smooth(u/.34),p=focusFrom,h=sin(v*PI)
- let x=mix(p.x,home()-86,v)+68*ease((u-.31)/.34),y=mix(p.y,-61,v)-min(137,max(14,600+p.y))*h
- let crouch=smooth((u-.28)/.09)*(1-smooth((u-.39)/.35))
- return {x,y:y+20*crouch,face:1,angle:h*TAU,air:h,low:crouch,blade:2.85+v*TAU+1.09*h,sheath:1-gapAt(u)/366}
-}
-function striking(l,age){
- let s=clamp(age/.05),v=1-(1-clamp((age-.033)/.089))**2,q=smooth(age/.17),f=l.dx>0?-1:1
- let x=mix(mix(l.start.x,l.a[0],ease(s)),l.b[0],v),y=mix(mix(l.start.y,l.a[1],ease(s)),l.b[1],v)
- return {x,y,face:f,angle:l.sign*(.36+sin(q*PI)*1.15),air:1,blade:l.theta+l.sign*mix(-3.7,1.17,q)}
+ roofWind();rush(.24,.26)
 }
 function controlHero(dt){
  let r=(keys.has('KeyD')||keys.has('ArrowRight')?1:0)-(keys.has('KeyA')||keys.has('ArrowLeft')?1:0)
  if(demo)r=now-demoAt>.29&&now-demoAt<(compact() ? .41 : .74)?-1:0
+ const x=hero.x
  if(r)facing=-r
  pace=mix(pace,r,1-Math.exp(-dt*19))
- hero.x=clamp(hero.x+pace*dt*495,-369,compact()?412:862)
- fall+=dt*1950;hero.y+=fall*dt
- if(hero.y>=-61){if(fall>500){puff(hero.x,-8,12);thud(.19)}hero.y=-61;fall=0}
- hero.face=facing;hero.run=abs(pace);hero.air=clamp((-61-hero.y)/90)
- hero.low=abs(pace)*.52;hero.angle=-.19*abs(pace);hero.blade=2.91+.15*sin(clock*2)+hero.run*.35
+ hero.x=clamp(x+pace*dt*495,-369,compact()?412:862)
+ hero.gait=((hero.gait||0)+abs(hero.x-x)/180)%1
+ hero.run=abs(pace)
+ fall+=dt*1950
+ let h=(hero.height||0)-fall*dt
+ if(h<=0){if(fall>500){puff(hero.x,-8,12);thud(.19)}h=fall=0}
+ hero.height=h;hero.face=facing;hero.air=clamp(h/90)
+ hero.low=hero.run*(.34-.17*cos(TAU*(hero.gait-.2)*2))*(1-hero.air)
+ hero.y=-61-h+hero.low*20
+ hero.angle=-.19*hero.run
  if(hero.run>.45&&!hero.air&&random()<dt*22)puff(hero.x,-8,2,.54)
 }
 function advance(dt){
  if(paused)return
+ const stroke=mode==='focus'&&cuts.at(-1)
+ const age=stroke?now-stroke.releasedAt:0
+ const stepTime=stroke?shotAge(age+dt)-shotAge(age):dt
+ sceneTime+=stepTime
  now+=dt
  let elapsed=now-started
  if(mode==='live'){
@@ -178,29 +220,26 @@ function advance(dt){
    if(level().flying){
     puff(0,-12,12,1.5);rush(.58,.12)
    }else{
-    puff(elapsed<.9?103:-103,-12,18);thud(.3);shake=4
+    puff((elapsed<.9?133:-133)-offsetX,-12,18);thud(.3);shake=4
    }
   }
   updateRig();controlHero(dt)
  }else if(mode==='focus'){
   if(cuts.length){
-   let age=now-cutTime,l=cuts.at(-1)
-   hero=striking(l,age)
-   hero.y+=sin(max(0,age-.2)*3)*6-12*sin(ease((age-.12)/.57)*PI)
-   hero.angle+=l.sign*.4*ease((age-.12)/.54)
-   hero.blade+=l.sign*1.03*ease((age-.13)/.49)
-   if(!aim&&now>autoAt)sheathe()
+   hero=striking(stroke,sceneTime-stroke.time)
+   if(aim)autoAt+=dt
+   else if(now>=autoAt)sheathe()
   }else{
    const wind=now-focusAt,load=ease(wind/.24)
-   hero.low=load*(1.27+.08*sin(wind*6))
-   hero.y=focusFrom.y+hero.low*20
-   hero.run=0;hero.coil=load
-   hero.angle=-.076*load;hero.sheath=1
+   hero.low=mix(focusFrom.low||0,1.27+.08*sin(wind*6),load)
+   hero.y=focusFrom.y+(hero.low-(focusFrom.low||0))*20
+   hero.run=(focusFrom.run||0)*(1-load);hero.coil=load
+   hero.angle=mix(focusFrom.angle||0,-.076,load);hero.sheath=1
   }
  }else if(mode==='return'){
   let u=now-finAt
   hero=landPose(u)
-  if(u>=.34&&u-dt<.34){puff(home()-86,-10,22,1.2);thud(.35);shock(home()-86,-25,124,'#fff4ef');shake=5}
+  if(u>=.34&&u-dt<.34){puff(hero.x,-10,22,1.2);thud(.35);shock(hero.x,-25,124,'#fff4ef');shake=5}
   if(u>=.53&&u-dt<.53)slideSound()
   if(u>=clickAt&&u-dt<clickAt){
    snapSound();shake=12;flash=.25
@@ -239,24 +278,22 @@ function advance(dt){
  }
  if(demo||review)playDemo()
  for(let l of trails){
-  if(!l.fired&&now-l.time>.077){
-   l.fired=true;shake=10;flash=.105
-   for(let d of [-133,133]){
-    const p=l.pos(d)
-    if(solid(p))burst(...p,16,.82,bio)
-   }
+  if(!l.fired&&sceneTime-l.time>=dash.hit){
+   l.fired=true;flash=.105
+   strikeSparks(l)
    for(let p of l.crosses){burst(...p,10,.85);shock(...p,53,'#ffafbd',.27)}
-   burst(...l.b,13,.85)
   }
  }
- trails=trails.filter(l=>now-l.time<.8)
+ trails=trails.filter(l=>sceneTime-l.time<.8)
  if(now-chainAt>1.23)$('#chain').style.opacity='0'
- if(!aim)track(dt)
- shake*=Math.exp(-dt*17);flash*=Math.exp(-dt*20)
+ if(aim)updateAimCamera(dt)
+ else if(stepTime>0)track(stepTime)
+ shake*=Math.exp(-stepTime*17);flash*=Math.exp(-stepTime*20)
+ updateCountdown()
 }
 function track(dt){
  let x=246,y=-278,z=1,r=0,k=4
- let age=now-cutTime,l=cuts.at(-1)
+ let l=cuts.at(-1),age=l?sceneTime-l.time:Infinity
  if(mode==='live'){
   x+=offsetX*.24+(hero.x-650)*.28;y+=min(0,hero.y+61)*.18
   z=1+.016*sin(clock*.76)
@@ -315,7 +352,7 @@ function replay(){
  demoMoves=cuts.map(l=>l.gesture)
  demoStep=0;demoAt=now
  cuts=[];trails=[];chips=[];fx=[];chunks=[];dusts=[];cutTime=-10
- hero={x:home(),y:-61,face:1,blade:2.88,sheath:1}
+ hero={x:home(),y:-61,face:1,sheath:1}
  cam={x:compact()?55:243,y:-278,z:1,r:0}
  focus();assess();ui()
 }
@@ -357,16 +394,12 @@ function pause(){
  if(aim?.keyboard)ui()
  aim=null;keys.clear()
  showPanel('Kiru   /   Alien Harvest','Paused',
- '<p><strong>Drag to slash.</strong> Every cut extends across the alien. Enclose each organ with three or more cuts. Keep every edge inside its body. A red line warns that you would damage an organ.</p><p>Cyan outlines mark clean extractions. Free every organ to trigger the finisher and earn the bounty. Close cuts, fast chains and fewer slashes increase your payout.</p><p>Combined best payouts · <strong>'+credits(campaignTotal())+'</strong></p><p><strong>A / D</strong> Move &nbsp; <strong>W</strong> Jump &nbsp; <strong>Z</strong> Undo &nbsp; <strong>R</strong> Restart<br><strong>F</strong> Aim with arrows &nbsp; <strong>Enter</strong> Slash<br><strong>P</strong> Demo &nbsp; <strong>M</strong> Sound &nbsp; <strong>Esc</strong> Pause</p>',
+ '<p><strong>Drag to slash.</strong> Enclose each organ with at least three cuts. Keep every edge inside the alien. Red warns of damage. Cyan means the organ is free.</p><p>Time stops after each slash. Start the next cut within <strong>'+chainSeconds+' seconds</strong> or the samurai will sheathe. Aiming pauses the countdown. Freeing every organ starts the finisher sooner.</p><p>Combined best payouts · <strong>'+credits(campaignTotal())+'</strong></p><p><strong>A / D</strong> Move &nbsp; <strong>W</strong> Jump &nbsp; <strong>Z</strong> Undo &nbsp; <strong>R</strong> Restart<br><strong>F</strong> Aim with arrows &nbsp; <strong>Enter</strong> Slash<br><strong>P</strong> Demo &nbsp; <strong>M</strong> Sound &nbsp; <strong>Esc</strong> Pause</p>',
  [['Restart',()=>reset()],['History',()=>{window.top.location.href=(/\/versions\/v\d+\//.test(location.pathname)?'../../':'')+'Kiru-History.html'}],['Resume',()=>{}]])
 }
 function togglePause(){
  if(!paused)pause()
  else if(mode!=='done'){if(ac&&!offline)ac.resume();dialog.close();paused=false}
-}
-function pos(e){
- let x=(e.clientX-viewW/2)/(scale*cam.z),y=(e.clientY-viewH/2)/(scale*cam.z)
- return [x*cos(cam.r)+y*sin(cam.r)+cam.x-offsetX,y*cos(cam.r)-x*sin(cam.r)+cam.y]
 }
 canvas.onpointerdown=e=>{
  if(paused||!e.isPrimary)return
@@ -378,14 +411,14 @@ canvas.onpointerdown=e=>{
  canvas.setPointerCapture(e.pointerId)
  if(mode==='live')focus()
  if(aim?.keyboard)ui()
- aim={a:pos(e),b:pos(e)}
+ aim=pointerAim(e)
 }
 canvas.oncontextmenu=e=>e.preventDefault()
 canvas.onpointermove=e=>{if(aim&&!aim.keyboard&&!demo&&!review&&e.isPrimary)aim.b=pos(e)}
 canvas.onpointerup=e=>{
  if(!aim||aim.keyboard||!e.isPrimary||demo||review||e.button)return
  let a=aim.a;aim=null
- if(dist(a,pos(e))<15&&!cuts.length){hero=focusFrom;mode='live';focusAt=Infinity;return}
+ if(dist(a,pos(e))<15&&!cuts.length){hero=focusFrom;started+=now-focusAt;mode='live';focusAt=Infinity;return}
  strike(a,pos(e))
 }
 canvas.onpointercancel=()=>{aim=null}

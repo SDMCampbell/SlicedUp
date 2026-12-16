@@ -106,7 +106,16 @@ function drawSound(){
  steel(1650,.144,.049);noise(6550,600,.49,.18,.64,.164);thud(.14,.007)
  soundTone(82,33,2.1,.18,.038,.03);noise(3400,6200,4,.07,.22,.15)
 }
+// Let the transient ring out as the world falls quiet.
+function roofWind(freeze=false){
+ if(!airBus)return
+ const t=audioTime()
+ airBus.gain.cancelScheduledValues(t)
+ airBus.gain.setTargetAtTime(1,t,.025)
+ if(freeze)airBus.gain.setTargetAtTime(.015,t+.17,.087)
+}
 function cutSound(n,bad,count){
+ roofWind(true)
  let f=bad?505:[1070,1190,1355,1510,1240][(n-1)%5]
  rush(.26,.66);steel(f,.094,.073);thud(.58,.086);noise(1120,255,.44,.43,.82,.082,.013);noise(4900,901,1,.82,.32,.098,.026)
  noise(9300,1253,.68,.27,.56,.061);noise(4000,7100,.56,.13,.33,.01,.037)

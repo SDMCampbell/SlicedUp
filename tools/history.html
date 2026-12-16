@@ -17,6 +17,10 @@ button:disabled{opacity:.4;cursor:default}
 section{margin:24px 0;gap:clamp(18px,3vw,45px)}
 article{flex:1}
 figure{position:relative;margin:0;width:67%;aspect-ratio:1.6;background:#101828}
+#cover{position:absolute;inset:0;display:grid;place-content:center;background:linear-gradient(128deg,#0a1024 20%,#321434 45%,#fb274a 45.15%,#9c102e 46%,#16112a 46.15%,#080c19 75%);font:italic 950 clamp(56px,10vw,152px)/1 Arial;letter-spacing:-.07em;text-shadow:0 4px 32px #040619}
+#cover[hidden]{display:none}
+#links button.note{background:linear-gradient(120deg,#9d1635,#211a36 52%,#0d1428)}
+#links button.note::before{content:"//";font:italic 900 33px Arial;color:#ff4d68}
 img,iframe{position:absolute;width:100%;height:100%;border:0;inset:0;object-fit:contain}
 h2{font:italic 900 clamp(24px,3vw,44px)/1.02 Arial;text-transform:uppercase;letter-spacing:-.045em;margin:12px 0}
 p{color:#c9d6e8;line-height:1.55}
@@ -37,7 +41,7 @@ nav{margin-bottom:12px;justify-content:center}select{max-width:52vw}
 </style>
 <header><h1><b>//</b>KIRU <span>Hunt history</span></h1><a href="Kiru.html" target="_top" id="best">Play best</a></header>
 <section>
-<figure><img id="shot" alt="Game preview"><iframe title="Playable hunt" hidden></iframe></figure>
+<figure><div id="cover" hidden></div><img id="shot" alt="Game preview"><iframe title="Playable hunt" hidden></iframe></figure>
 <article aria-live="polite"><small></small><h2></h2><p></p><button id="play">Try this version</button></article>
 </section>
 <nav aria-label="Browse milestones"><button id="prev">← Prev</button><select aria-label="All versions"></select><button id="next">Next →</button></nav>
@@ -51,19 +55,25 @@ $('#best').textContent='Play best · v'+data.current_best
 for(const q of versions)$('select').add(new Option('v'+q.version+' · '+q.title+(retired(q)?' ×':''),q.version))
 for(const q of marks){
  const b=document.createElement('button')
- b.innerHTML='<img alt="" src="'+q.path.replace('index.html','desktop.jpg')+'"><span>v'+q.version+(retired(q)?' ×':'')+'</span>'
+ if(!q.path)b.className='note'
+ b.innerHTML=(q.path?'<img alt="" src="'+q.path.replace('index.html','desktop.jpg')+'">':'')+'<span>v'+q.version+(retired(q)?' ×':'')+'</span>'
  b.title=q.title;b.dataset.n=q.version;b.onclick=()=>choose(q.version)
  $('#links').append(b)
 }
 function stop(){
- frame.hidden=true;frame.removeAttribute('src');$('#play').textContent='Try this version'
+ frame.hidden=true;frame.removeAttribute('srcdoc');frame.removeAttribute('src')
+ $('#play').textContent=n===data.current_best?'Play current build':'Try this version'
 }
 function choose(i){
- stop()
  const q=versions[i]||versions[data.current_best];n=q.version
+ stop()
  $('select').value=n
- $('#shot').src=q.path.replace('index.html',innerWidth<720?q.version?'mobile.jpg':'desktop.jpg':'desktop.jpg')
- $('small').textContent='v'+n+' / '+(retired(q)?'Retired experiment':n===data.current_best?'Current best':n?'Cycle '+q.cycle:'Original')
+ $('#shot').hidden=!q.path
+ $('#cover').hidden=!!q.path
+ $('#cover').textContent='v'+n
+ $('#play').hidden=!q.path&&n!==data.current_best
+ if(q.path)$('#shot').src=q.path.replace('index.html',innerWidth<720&&n?'mobile.jpg':'desktop.jpg')
+ $('small').textContent='v'+n+' / '+(retired(q)?'Retired experiment':n===data.current_best?'Current build':!q.path?'Notes':q.cycle?'Cycle '+q.cycle:n?'Archive':'Original')
  $('h2').textContent=q.title;$('p').textContent=q.note
  $('#prev').disabled=n===0;$('#next').disabled=n===marks.at(-1).version
  for(const b of $('#links').children){
@@ -74,7 +84,11 @@ function choose(i){
 }
 $('#play').onclick=()=>{
  if(!frame.hidden)return stop()
- frame.hidden=false;frame.src=versions[n].path;$('#play').textContent='End preview'
+ const v=versions[n]
+ frame.hidden=false
+ if(v.preview)frame.srcdoc=v.preview.map(i=>data.blocks[i]).join('<script>')
+ else frame.src=v.path||'Kiru.html'
+ $('#play').textContent='End preview'
  frame.focus()
 }
 $('#prev').onclick=()=>choose(marks.filter(q=>q.version<n).at(-1).version)

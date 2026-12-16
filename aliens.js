@@ -42,6 +42,7 @@ function horn(x,y,w,h,a,bone=false){
 function eye(x,y,size,a,t,w=1){
  c.save();c.translate(x,y);c.rotate(a)
  let blink=1-.95*pow(max(0,cos(t*1.58+.08*sin(y))),142)
+ if(recoil)blink*=1-.87*max(0,recoil.kick(.036))
  c.scale(size*w,size)
  curve('M-39 -7 Q-16 -19 4 -18 Q27 -15 39 -4 Q8 28 -19 12Z',depth,crest,2)
  c.scale(1,blink)
@@ -63,14 +64,18 @@ function eye(x,y,size,a,t,w=1){
 }
 // Tapered appendages are cubic curves with a moving tip and a delayed wave.
 function tendril(a,b,d,e,width,t,accent=false){
- const row=[],under=[],stripe=[]
+ const row=[],under=[],stripe=[],points=[]
  for(let j=0;j<=32;j++){
-  let u=j/32,v=1-u
-  function at(k){
-   return a[k]*v**3+3*b[k]*v*v*u+3*d[k]*v*u*u+e[k]*u**3
-  }
-  let x=at(0)+16*u*sin(6*u-t),y=at(1)+21*u*cos(5*u-t)
-  let angle=atan2((b[1]-a[1])*v*v+2*(d[1]-b[1])*v*u+(e[1]-d[1])*u*u,(b[0]-a[0])*v*v+2*(d[0]-b[0])*v*u+(e[0]-d[0])*u*u)
+  const u=j/32,v=1-u
+  const at=k=>a[k]*v**3+3*b[k]*v*v*u+3*d[k]*v*u*u+e[k]*u**3
+  const wave=recoil?recoil.kick(.024+.134*u)*u:0
+  const drag=level().flying?walk*22*u*u:0
+  points.push([at(0)+18*u*u*sin(6*u-t)-wave*18,
+   at(1)+23*u*u*cos(5*u-t)+wave*(24*(recoil?.dy||0)-18)+drag*sin(step-u*2)])
+ }
+ for(let j=0;j<=32;j++){
+  const v=1-j/32,[x,y]=points[j],left=points[max(0,j-1)],right=points[min(32,j+1)]
+  const angle=atan2(right[1]-left[1],right[0]-left[0])
   let r=width*pow(v,.74)+.55,nx=r*sin(angle),ny=-r*cos(angle)
   row.push(x+nx,y+ny);under.unshift(x-nx,y-ny);stripe.push(x+nx*.6,y+ny*.6)
  }
@@ -98,7 +103,8 @@ function talon(x,y,w,a){
 }
 function haunch(x,y,side,t,lift){
  c.save();c.translate(x,y);c.scale(side,1)
- c.rotate(.06*sin(t*2+side)+lift*.11)
+ c.rotate(.03*sin(t*2+side)+lift*.17)
+ c.transform(1,0,(x-rig.x-side*133)/217,1-(rig.y+317)*.003,0,0)
  curve('M-84 -201 Q-23 -244 38 -185 Q77 -153 56 -107 L28 -70 Q22 -44 46 -27 L64 -13 -46 -9 Q-63 -43 -50 -87 Q-90 -140 -84 -201',dark,depth,6)
  curve('M-44 -92 Q-39 -153 48 -171 L72 -184 Q67 -104 24 -79 L-11 -84 -27 -47Z',scaleMid,depth,4)
  curve('M-37 -104 Q6 -163 66 -174 Q41 -143 40 -127 L20 -114 25 -133Z',crest)
@@ -113,8 +119,11 @@ function haunch(x,y,side,t,lift){
  c.restore()
 }
 function forelimb(t,side){
- c.translate(174,-84)
- c.rotate(.075*sin(t*1.7+side*2)-.08)
+ const k=lag=>recoil?recoil.kick(lag+.028*(1+side*recoil.dx)):0
+ const swing=lag=>walk*side*sin(step-lag)
+ const force=recoil?side*recoil.dx+.32*recoil.dy:0
+ c.translate(174+6*inhale(t-.12),-84-7*inhale(t-.12))
+ c.rotate(.075*sin(t*1.7+side*2)-.08+.092*swing(.18)-force*.104*k(.012))
  curve('M-62 -10 Q-11 -106 71 -72 Q117 -55 108 21 L95 90 18 133 -31 34Z',dark,depth,5)
  curve('M16 45 Q74 4 92 -25 Q79 43 42 78 L33 111Z',scaleMid)
  horn(28,-43,65,127,.16)
@@ -124,7 +133,7 @@ function forelimb(t,side){
  curve('M-65 -40 Q-8 -107 65 -115 L-17 -63 17 -71Z',edge)
  curve('M-20 -44 Q45 -87 84 -50 L34 -50 6 -40 30 -32 -5 -25Z',scaleMid)
  for(let j=0;j<5;j++)lightSpot(-15+j*19,-20-j*7+j*j*1.8,5.6-j*.63)
- c.translate(58,87);c.rotate(.17*sin(t*2+side)+.11)
+ c.translate(58,87);c.rotate(.17*sin(t*2+side)+.11+.1*swing(.56)-force*.136*k(.051))
  curve('M-40 -24 Q-4 -51 60 -11 Q95 89 38 173 L-47 160 Q-71 127 -64 54Z',dark,depth,5)
  curve('M-52 12 C-36 -60 30 -36 71 -13 C106 8 61 136 39 165 Q-44 182 -57 137 Q-74 81 -52 12Z',grad(-18,179,crest,scaleMid,dark),depth,4)
  for(let j=0;j<4;j++){
@@ -135,7 +144,7 @@ function forelimb(t,side){
   c.restore()
  }
  for(let j=0;j<3;j++)horn(54-j*3,23+j*50,28,78-j*6,.48+j*.06)
- c.translate(-3,172);c.rotate(-.08)
+ c.translate(-3,172);c.rotate(-.08+force*.28*k(.094))
  curve('M-50 19 L-68 -6 -45 -38 Q-15 -57 43 -26 L53 12 26 34 -5 17Z',dark,depth,5)
  for(let i=0;i<4;i++){
   c.save();c.translate(-55+i*31,5+sin(i)*15);c.rotate(.65-i*.24+.12*sin(t*3+i))
@@ -152,12 +161,12 @@ function feelers(t,side){
  }
 }
 function riftHead(t){
- c.save();c.translate(44+9*sin(t),-184+sin(t*1.83)*7);c.rotate(.085+.045*sin(t*1.9))
+ c.save();c.translate(44+9*sin(t),-184+sin(t*1.83)*7-6*inhale(t-.24));c.rotate(.085+.045*sin(t*1.9))
  // Crown, nape and swept-back spines
  for(let j=0;j<5;j++)horn(-111+j*23,-6-j*13,49+j*5,126-j*5,-1.77+j*.098)
  curve('M-151 61 Q-178 -29 -88 -92 Q-17 -137 81 -81 L162 -26 133 17 50 11 -49 92Z',dark,depth,5)
  curve('M-112 47 Q-50 -51 81 -64 L155 -26 121 18 49 11Z',scaleMid)
- const roar=pow(.5+.5*sin(t*2.46-2.2),3)
+ const roar=pow(.5+.5*sin(t*2.46-2.2),3)+(recoil?.54*recoil.kick(.058):0)
  c.save();c.translate(-25,23);c.rotate(.045+.28*roar)
  curve('M-31 -64 C-10 10 60 -95 146 -33 Q114 24 174 34 Q26 104 -31 -64Z',grad(-41,58,depth,'#280e37','#97384f','#f37376'),depth,3)
  curve('M4 4 Q36 -31 101 -18 Q69 32 134 38 C49 61 53 0 4 4Z','#4f1837')
@@ -207,6 +216,16 @@ function riftHead(t){
  c.restore()
 }
 function torso(t){
+ const breath=inhale(t)
+ c.save()
+ c.translate(0,56);c.scale(1+.034*breath,1+.025*breath);c.translate(0,-56)
+ ribs(t)
+ c.restore()
+}
+function inhale(t){
+ return .5+.5*sin(t*(1.36+stage*.08)-.54)
+}
+function ribs(t){
  c.save()
  let breath=1+.02*sin(t*2)
  c.scale(breath,1)
@@ -273,30 +292,63 @@ function alienLayer(layer){
  g.setTransform(1.6,0,0,1.6,720,1128)
  return g
 }
+// Motion on contact is drawn separately from the captured carving surface.
+const recoilLayer=surface(alien.width,alien.height)
+let recoil=null
+function drawReaction(){
+ let l
+ for(let i=cuts.length-1;i>=0;i--){
+  if(sceneTime>=cuts[i].time+dash.hit){l=cuts[i];break}
+ }
+ const dt=l?sceneTime-l.time-dash.hit:-1
+ if(dt<=0||dt>=.47||!(mode==='focus'||mode==='return'))return drawAlien()
+ const kick=(delay=0)=>{
+  const age=max(0,dt-delay)
+  return 1.82*sin(19*age)*Math.exp(-8.7*age)*(1-smooth((dt-.31)/.16))
+ }
+ const {dx,dy}=l
+ recoil={dx,dy,kick}
+ paintAlien(clock,walk,step)
+ recoil=null
+ c.drawImage(recoilLayer,-450,-705,900,735)
+}
 function paintAlien(t,walk,step){
- const old=c
- c=alienLayer(alien)
+ const old=c,saved=rig
+ c=alienLayer(recoil?recoilLayer:alien)
  c.clearRect(-450,-705,900,735)
  c.lineJoin='round';c.lineCap='round'
  ;[depth,dark,scaleMid,crest,edge,bio]=palettes[stage]
  const {flying}=level()
- const bob=sin(t*1.87)*(flying?16:6)+walk*9*cos(step*2)
- rig={x:9*sin(t*1.28),y:-317+bob,a:sin(t*1.35)*.034+walk*.034}
+ const sway=flying?0:walk*sin(step)
+ const drop=at=>{
+  const u=max(0,step/TAU-at)
+  return 19*sin(u*20)*Math.exp(-u*10)*walk
+ }
+ const float=stage===1?14*sin(t*2.1-.67):stage===3?-12*sin(t*3.6-.75):17*sin(t*1.39)
+ const bob=flying?float+walk*(11-19*cos(step-.45)):6*sin(t*1.87)+(
+    -11*sway*sway+drop(.465)+drop(.965))
+ rig={x:9*sin(t*1.28)-sway*17,y:-317+bob,a:sin(t*1.35)*.034-sway*.057+(flying?walk*.053*sin(step-.18):0)}
  if(!flying){
   for(let s of [-1,1]){
-   const l=walk*max(0,sin(step+(s<0?PI:0)))
-   const x=s*133+walk*(s>0?50-100*(1-smooth(step/PI)):-50+50*smooth((step-PI)/PI))
-   haunch(x,-5-l*64,s,t,l)
+   const foot=footfall(s,step/TAU)
+   haunch(foot.x-offsetX,-5-foot.lift*60,s,t,foot.lift)
   }
  }
  c.translate(rig.x,rig.y);c.rotate(rig.a)
+ if(recoil){
+  const {dx,dy,kick}=recoil,p=kick()
+  c.translate(dx*6*p,(4+dy*6)*p)
+  c.rotate(.032*dx*p)
+  c.scale(1+.018*p,1-.028*p)
+ }
  if(stage===0){
   both(side=>{feelers(t,side);forelimb(t,side)})
-  torso(t);riftHead(t)
+  torso(t);flinch(riftHead,t)
  }else{
   otherAlien(t)
  }
  dapple()
+ if(recoil)rig=saved
  c=old
 }
 function localPoint([x,y]){return [rig.x+x*cos(rig.a)-y*sin(rig.a),rig.y+x*sin(rig.a)+y*cos(rig.a)]}
@@ -349,6 +401,10 @@ function drawOrgan(i,t){
 
 function bell(t){
  c.save();c.translate(0,-109+5*cos(t*2))
+ if(recoil){
+  const fold=recoil.kick(.062)
+  c.scale(1-.095*fold,1+.065*fold)
+ }
  c.scale(1+.084*sin(t*2.1),1-.082*sin(t*2.1))
  curve('M-277 23 C-260 -41 -204 -46 -159 -111 C-88 -230 61 -270 156 -130 Q184 -83 224 -67 Q278 -32 280 38 Q222 -31 169 60 Q102 -19 42 30 L0 6 -31 34 Q-99 -9 -171 54 Q-212 -26 -277 23Z',grad(-220,36,edge,crest,scaleMid,dark),depth,6)
  both(side=>{
@@ -406,11 +462,11 @@ function seaArm(t,side){
 }
 function insectArm(t,side){
  let a=t*1.8+side*2
- c.rotate(.08*sin(a))
+ c.rotate(.08*sin(a)+.079*side*walk*sin(step-.31)-(recoil?.08*side*recoil.dx*recoil.kick(.025):0))
  curve('M109 -92 Q247 -157 282 12 L299 105 251 132 Q207 12 146 18Z',dark,depth,5)
  curve('M144 -83 Q211 -117 257 -27 L248 -74 278 -26 251 44 213 -14 171 9Z',scaleMid,depth,5)
  curve('M144 -67 Q207 -110 252 -23 L191 -56Z',crest)
- c.translate(264,91);c.rotate(.11*sin(a+1))
+ c.translate(264,91);c.rotate(.11*sin(a+1)+(recoil?.24*recoil.kick(.061):0))
  curve('M-20 25 Q-48 -5 -13 -92 L36 -209 Q48 -136 84 -82 L45 5 Q23 52 -20 25Z',scaleMid,depth,5)
  curve('M-7 16 L47 -140 53 -82 19 -12Z',crest)
  curve('M37 -34 Q136 -206 -30 -379 Q49 -265 6 -216 L-1 -249 -2 -193 -25 -155 -18 -124 -45 -94Z',grad(-355,-66,edge,crest,scaleMid,dark),depth,4)
@@ -441,6 +497,11 @@ function scarab(t){
  c.restore()
 }
 function mothWings(t,side){
+ if(recoil){
+  const fold=recoil.kick(.045+.03*side*recoil.dx)
+  c.scale(1-fold*(.14-.075*side*recoil.dx),1-.045*fold)
+  c.rotate(.04*fold)
+ }
  c.scale(.833+.149*sin(t*3.6+side*.1),1+.04*cos(t*3.6))
  c.rotate(.058*cos(t*3.6))
  curve('M34 -43 C130 -269 240 -300 414 -315 C348 -218 437 -176 379 -81 L399 -57 Q355 14 295 18 Q383 88 329 161 L348 214 Q296 233 268 174 Q267 223 280 272 Q152 191 67 22Z',dark,depth,6)
@@ -539,19 +600,19 @@ function otherAlien(t){
  switch(stage){
   case 1:
    both(side=>{skirt(t,side);feelers(t,side)})
-   torso(t);bell(t)
+   torso(t);flinch(bell,t)
    break
   case 2:
    both(side=>{feelers(t,side);insectArm(t,side)})
-   torso(t);scarab(t)
+   torso(t);flinch(scarab,t)
    break
   case 3:
    both(side=>{mothWings(t,side);skirt(t,side)})
-   torso(t);mothHead(t)
+   torso(t);flinch(mothHead,t)
    break
   case 4:
    both(side=>{seaArm(t,side);skirt(t,side)})
-   torso(t);deepHead(t)
+   torso(t);flinch(deepHead,t)
    break
   case 5:
    both(side=>{
@@ -559,7 +620,7 @@ function otherAlien(t){
     c.save();c.translate(41,5);c.rotate(-.49);c.scale(.91,.91);forelimb(t,side);c.restore()
     c.save();c.translate(-19,65);c.scale(.94,.94);forelimb(t+2,side);c.restore()
    })
-   torso(t);duskHead(t)
+   torso(t);flinch(duskHead,t)
  }
 }
 // Tile the skin in body space. The alpha mask still comes from the original limbs.
@@ -583,4 +644,18 @@ function dapple(){
  c.save();c.globalCompositeOperation='source-atop';c.globalAlpha=.57
  c.scale(.68,.68);rect(-800,-700,1600,1400,skinTile)
  c.restore()
+}
+function flinch(head,t){
+ if(!recoil)return head(t)
+ const {dx,dy,kick}=recoil,p=kick(.04)
+ c.save()
+ c.translate(dx*p*12,-96+(dy*12-6)*p)
+ c.rotate(dx*p*.086);c.translate(0,96)
+ head(t);c.restore()
+}
+// The rooftop is stationary in world space. Cancel the entrance translation
+// until the supporting foot leaves the ground.
+function footfall(side,elapsed){
+ const u=clamp((elapsed-(side>0?.06:.56))/.43)
+ return {x:side*133-108*(1-smooth(u)),lift:16*(u*(1-u))**2}
 }

@@ -1,4 +1,4 @@
-# Only upload the playable game and its history. The preview MP4 stays on GitHub.
+# Only upload the playable game and its history. Preview videos stay local.
 /*
 !/index.html
 !/Kiru.html

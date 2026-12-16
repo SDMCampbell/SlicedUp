@@ -1,6 +1,43 @@
+# KIRU / Alien Harvest — v73 follow-up
+
+[Quick draw](versions/v73/index.html) restores the original input response and 122 ms dash. The sword stays partly sheathed during the attack. The joint animation, enemy reactions and final click remain. Run `node tools/compare.cjs` to compare v72 and v73 locally.
+
+## Agile Loops run 2
+
+**Completed v37 through v72** in six cycles of six rounds. [v72, Weight of the swing](versions/v72/index.html), was the default at the end of the run. Run `node tools/compare.cjs --run2` for the same three cuts at full speed, a quarter-speed replay and a close-up of the samurai. Run `node tools/record.cjs` to preview the current build with sound.
+
+**The biggest gain came from the continuous approach in [v37](Kiru-History.html#37).** On a long left-to-right swipe sampled at 60 Hz, the largest single step fell from 716.7 to 102.6 stage units on desktop, and from 537.3 to 92.2 in portrait. The new version uses more time to reach a distant starting point. On that desktop swipe, the contact cue moved from 77 ms to 377 ms after release. Shorter approaches take less time.
+
+**[v40](Kiru-History.html#40) took the slowdown too far.** The same contact took more than half a second, leaving little recovery time before the next demo cut. The final version keeps the shorter approach and carries movement into the next swing.
+
+## Cycle highlights
+
+7. The samurai follows a curved approach into the cut. The camera, sound and contact effects follow the crossing.
+8. Elbows and knees bend toward animated hand and foot positions. The head steadies while the torso turns, and the scarf follows with a delay.
+9. The slash trail follows the moving wrist. The samurai makes one return leap, gathers his legs and absorbs the landing.
+10. A separate layer animates the enemy's chest, jaw, arms, wings and tendrils in sequence. The original cutting mask and target outlines stay fixed.
+11. The land giants plant each foot and shift their weight. The three flying enemies have distinct lift and recovery rhythms.
+12. The stride follows distance traveled. A short swipe carries the running pose into the draw. Rapid cuts share momentum, and the shoulders twist through contact.
+
+## Verification
+
+- Compared each experiment with the strongest prior build in Chrome at 1280 × 800 and 390 × 844. Tested mouse, emulated touch, keyboard focus, demo, pause, release and undo or return.
+- Completed all six hunts, including payouts, exact cutout checks, replay and touch retry. Verified the body texture, organ coordinates and scoring mask stay fixed through reactions on all six species.
+- Entered three gestures before first contact and requested an early finish at simulated 30, 60 and 120 Hz. All three contacts fired before the return. The sheath stayed open until the closing beat.
+- Opened all 73 entries in [History](Kiru-History.html) at both sizes, including 51 featured milestones. Tested direct selection, forward and back navigation, stationary press on the new builds, playback and return to v72. The gallery guards against an empty stroke list in v38 through v54. The original archives still contain that bug if opened directly.
+- In one headless Chrome demo at 1600 × 900, the 95th percentile frame interval in focus was 10.1 ms. The longest interval was 30 ms during the final impact. Performance varies by hardware. Both MP4s decoded at 1600 × 900 and were rendered at 60 fps. The comparison uses a fixed camera and is silent.
+
+**Verification limits.** Mobile input was emulated. Physical phones and other browser engines remain untested. This run stayed local.
+
+## Starting brief for the next run
+
+Start from v72. Preserve the sheathed hold, wrist-led slash, frozen scoring surface and accented click. Check whether the samurai stays easy to follow on portrait screens during quick reversals and whether the six species can telegraph a hit without covering targets. Try a sequence where the alien tracks the approach with its eyes and braces different limbs according to the incoming angle.
+
+---
+
 # KIRU / Alien Harvest — Agile Loops run 1
 
-**Completed v1 through v36** in six cycles of six rounds. [v36, First sight](Kiru.html), is the default. The [playable timeline](Kiru-History.html) includes the original build, all 36 experiments, and 28 featured milestones.
+**Completed v1 through v36** in six cycles of six rounds. [v36, First sight](versions/v36/index.html), was the default at the end of this run. The [playable timeline](Kiru-History.html) then included the original build, all 36 experiments, and 28 featured milestones.
 
 **The strongest change was the animated gaze in v15.** As the player holds a cut, the hunter drops into a crouch and opens one eye. The panel sits above the alien in portrait and to the right in landscape. The quick-draw variant in v32 keeps that beat visible on short swipes. Both screen sizes passed checks for a closed sheath during the hold and immediate release into a real slash.
 

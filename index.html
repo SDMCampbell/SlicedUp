@@ -52,6 +52,14 @@ svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke
 #prompt b{color:var(--ice);font-weight:600}
 #prompt em{font-weight:600;font-style:normal;color:var(--gold)}
 #prompt .bad{color:#ff6575}
+#deadline{position:absolute;bottom:calc(100% + 12px);left:0;width:155px;display:flex;align-items:baseline;justify-content:space-between;gap:7px;color:#ffdfac;padding:0 1px 8px;font:700 10px Bahnschrift,Arial;letter-spacing:.13em;text-transform:uppercase;filter:drop-shadow(0 1px 3px #030410)}
+#deadline b{font:italic 900 17px/1 Arial;font-variant-numeric:tabular-nums;letter-spacing:-.02em;text-transform:none}
+#deadline::before,#deadline::after{content:"";position:absolute;inset:auto 0 0;height:3px;background:#c7daff47;transform:skewX(-24deg)}
+#deadline::after{background:currentColor;box-shadow:0 0 6px currentColor;transform-origin:left;transform:skewX(-24deg) scaleX(var(--remaining,1))}
+#deadline.urgent{color:#ff5665}
+#deadline.held{color:var(--ice)}
+@media(max-width:740px) and (orientation:landscape){#deadline{width:126px;font-size:9px;bottom:calc(100% + 6px)}#deadline b{font-size:14px}}
+@media(orientation:portrait){#deadline{bottom:126px;left:50%;transform:translateX(-50%);width:min(210px,62vw)}}
 [hidden]{display:none!important}
 dialog{background:transparent;border:none;color:white;text-align:center;width:min(520px,96vw);padding:32px 14px;overflow:auto;max-height:95vh}
 dialog::backdrop{background:linear-gradient(100deg,#040716e8,#090a1dbc);backdrop-filter:blur(6px)}
@@ -138,6 +146,7 @@ kbd{font:600 12px 'Segoe UI',sans-serif;border:1px solid #abc2ed77;padding:3px 6
 <section><div id="tally"><span id="num">00</span><span class="small">Slashes</span></div><div id="par"></div><div id="chain"></div></section>
 </header>
 <footer>
+<div id="deadline" role="timer" hidden><span>Auto sheathe</span><b></b></div>
 <button id="watch" title="Watch a run (P)"><svg viewBox="0 0 20 20"><path d="M4 2L17 10 4 18Z"/></svg>Demo</button>
 <button id="finish" hidden title="Sheathe (Space)">Sheathe <kbd>Space</kbd></button>
 <div id="prompt"></div>
@@ -154,6 +163,8 @@ kbd{font:600 12px 'Segoe UI',sans-serif;border:1px solid #abc2ed77;padding:3px 6
 <script src="art.js"></script>
 <script src="geometry.js"></script>
 <script src="aliens.js"></script>
+<script src="motion.js"></script>
+<script src="camera.js"></script>
 <script src="game.js"></script>
 <script src="sheath.js"></script>
 <script src="focus.js"></script>

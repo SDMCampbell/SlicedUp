@@ -21,7 +21,7 @@ function cutTexture(){
  const layers=surface(alien.width,alien.height)
  c=alienLayer(layers)
  drawAlien()
- organs.forEach((_,i)=>drawOrgan(i,now))
+ organs.forEach((_,i)=>drawOrgan(i,sceneTime))
  c.globalCompositeOperation='source-atop'
  c.drawImage(seams,-450,-705,900,735)
  c=saved
@@ -71,38 +71,38 @@ function debris(dt,u){
   }
  }
 }
-function shock(x,y,r,col,d=.42){fx.push({x,y,r,col,t:now,d})}
+function shock(x,y,r,col,d=.42){fx.push({x,y,r,col,t:sceneTime,d})}
 function burst(x,y,n,m=1,fluid){
+ const speed=mode==='focus'||mode==='impact'?.48:.88
  for(let i=0;i<n;i++){
   let a=random()*TAU,s=(80+random()*980)*m
   if(fluid&&i%3===0){
-   chips.push({x,y,t:now,d:.52+random()*.54,vx:cos(a)*s*.58,vy:sin(a)*s*.42-188,r:2+random()*5,col:fluid})
+   chips.push({x,y,speed,t:sceneTime,d:.52+random()*.54,vx:cos(a)*s*.58,vy:sin(a)*s*.42-188,r:2+random()*5,col:fluid})
    continue
   }
-  chips.push({x,y,t:now,d:.19+random()*.61,vx:cos(a)*s,vy:sin(a)*s-99,length:.012+random()*.045,col:i%4===0?'#ff8447':i%3===0?'#fffce9':'#ffd179'})
+  chips.push({x,y,speed,t:sceneTime,d:.19+random()*.61,vx:cos(a)*s,vy:sin(a)*s-99,length:.012+random()*.045,col:i%4===0?'#ff8447':i%3===0?'#fffce9':'#ffd179'})
  }
 }
 function puff(x,y,n,m=1){
- for(let i=0;i<n;i++)dusts.push({t:now,d:.39+random()*.71,x,y,vx:(random()-.5)*481*m,vy:-random()*80*m,r:(16+random()*46)*m})
+ for(let i=0;i<n;i++)dusts.push({t:sceneTime,d:.39+random()*.71,x,y,vx:(random()-.5)*481*m,vy:-random()*80*m,r:(16+random()*46)*m})
 }
 function particles(){
- let slow=mode==='focus'||mode==='impact'
- dusts=dusts.filter(p=>now-p.t<p.d)
+ dusts=dusts.filter(p=>sceneTime-p.t<p.d)
  for(let p of dusts){
-  let v=(now-p.t)/p.d,x=p.x+p.vx*(1-(1-v)**3)*.38,y=p.y+p.vy*v,a=p.r*(.29+v)
+  let v=(sceneTime-p.t)/p.d,x=p.x+p.vx*(1-(1-v)**3)*.38,y=p.y+p.vy*v,a=p.r*(.29+v)
   glow(x,y,a*1.9,'#c4d3fd',.3*(1-v),a*1.4)
   disk(x,y,a*.72,alpha('#c7d4f9',.23*(1-v)**2))
  }
- fx=fx.filter(p=>now-p.t<p.d)
+ fx=fx.filter(p=>sceneTime-p.t<p.d)
  for(let p of fx){
-  let v=(now-p.t)/p.d,r=p.r*(1-(1-v)**2)
+  let v=(sceneTime-p.t)/p.d,r=p.r*(1-(1-v)**2)
   ring(p.x,p.y,r,alpha(p.col,1-v),1+6*(1-v)**3)
   ring(p.x,p.y,r*.97,alpha('#fffafa',1-v),2)
   ring(p.x,p.y,r*.99,alpha(p.col,(1-v)*.26),13)
  }
- chips=chips.filter(p=>now-p.t<p.d)
+ chips=chips.filter(p=>sceneTime-p.t<p.d)
  for(let p of chips){
-  let v=now-p.t,f=1-v/p.d,s=v*(slow?.48:.88)*(1-.37*v)
+  let v=sceneTime-p.t,f=1-v/p.d,s=v*p.speed*(1-.37*v)
   let x=p.x+p.vx*s,y=p.y+p.vy*s+630*s*s
   if(y>0)continue
   if(p.r){
@@ -114,6 +114,47 @@ function particles(){
   let a=p.length*f*1.35
   line([x,y,x-p.vx*a,y-(p.vy+1260*s)*a],alpha(p.col,f*1.7),1+f)
  }
+}
+// Project the actual crossing onto the cut, then constrain the flare to
+// occupied spans. A gap between an arm and the chest stays dark.
+function contactAt(l,age){
+ const p=striking(l,age)
+ const head=(p.x-l.center[0])*l.dx+(p.y-l.center[1])*l.dy
+ let along,nearest=Infinity
+ for(const [a,b] of l.spans){
+  const d=clamp(head,a,b-1)
+  if(abs(d-head)<nearest){nearest=abs(d-head);along=d}
+ }
+ return {head,along}
+}
+function strikeSparks(l){
+ if(!l.spans.length)return
+ const {along}=contactAt(l,dash.hit)
+ const [x,y]=l.pos(along)
+ burst(x,y,14,.79,bio)
+ burst(...l.pos(l.spans[0][0]),9,.63,bio)
+ // A fast spray follows the swipe. A few longer-lived flecks hang in the air.
+ for(let i=0;i<22;i++){
+  const a=l.theta+(random()-.5)*1.36+(i%5===0?PI:0)
+  const v=280+random()*1150
+  chips.push({x,y,speed:.54,t:l.time+dash.hit,d:.27+random()*.71,
+   vx:cos(a)*v,vy:sin(a)*v-103,length:.027+random()*.036,
+   col:i%3===0?bio:i%2?'#ffcc85':'#fff8df'})
+ }
+}
+function contactLight(l,age,along){
+ if(along===undefined)return
+ const fade=smooth((age-dash.entry)/.025)*(1-smooth((age-.09)/.12))
+ if(!fade)return
+ const pulse=1-smooth(abs(age-dash.hit)/.05)
+ c.save();c.translate(...l.pos(along));c.rotate(l.theta);c.globalAlpha=fade
+ glow(0,0,175,bio,.87,70)
+ glow(0,0,210,'#ff3c58',1,21)
+ const w=3+6*pulse
+ shape([-207,0,-8,-w,66,0,1,w],'#ffd699')
+ shape([-148,0,-4,-w*.54,56,0,0,w*.54],rim)
+ star(0,0,36+61*pulse,rim,l.sign*.29)
+ c.restore()
 }
 function beam(l,age,fire=false){
  let a=fire?-1770:-368,b=fire?1770:368,fade=fire?1-smooth(age/.56):1-smooth(age/.37)
@@ -131,8 +172,15 @@ function beam(l,age,fire=false){
 function scars(){
  let u=now-finAt
  for(let l of cuts){
-  let age=now-l.time
+  const age=sceneTime-l.time
   if(age<.045)continue
+  const contact=age<.21?contactAt(l,min(age,dash.entry+dash.cross)):null
+  const clipping=age<dash.entry+dash.cross
+  if(clipping){
+   c.save();c.translate(...l.center);c.rotate(l.theta)
+   c.beginPath();c.rect(-980,-1050,contact.head+995,2100);c.clip()
+   c.rotate(-l.theta);c.translate(-l.center[0],-l.center[1])
+  }
   if(mode==='return'&&u>clickAt){
    line([...l.pos(-395),...l.pos(395)],'#ff1d41',2)
    if(l.burn!==undefined)beam(l,now-l.burn,true)
@@ -146,12 +194,14 @@ function scars(){
     glow(a+len*.5,0,len*.66,bio,.54,8+heat*11)
     rect(a,-1.45,len,2.9,bio)
     rect(a,-.8,len,1.6,rim)
-    const t=(now*.63+l.index*.21)%1
+    const t=(sceneTime*.63+l.index*.21)%1
     if(len>84)glow(mix(a,b,t),0,27,rim,sin(PI*t),4)
    }
    c.restore()
   }
   for(let p of l.crosses){glow(...p,48,'#ffbbb5',.73);star(...p,11+39*(1-ease(age/.51)),rim,l.theta)}
+  if(clipping)c.restore()
+  if(contact)contactLight(l,age,contact.along)
  }
 }
 function drawAim(){
@@ -167,12 +217,12 @@ function drawAim(){
     if(!plan.ready)col='#ffbc45'
     const d=l.side(edge),x=edge[0]+l.dy*d,y=edge[1]-l.dx*d
     glow(x,y,62,'#ff9c24',.9)
-    star(x,y,17+4*sin(now*14),'#fff8c0',l.theta)
+    star(x,y,17+4*sin(sceneTime*14),'#fff8c0',l.theta)
    }
    drawRegions(plan,true)
    for(let i=0;i<targets.length;i++)if(touches(l,targets[i]))shape(targets[i].flat(),'#ff203aa8',red,4)
    c.save();c.translate(...l.center);c.rotate(l.theta)
-   const run=(now*1.7%1)*680-340
+   const run=(sceneTime*1.7%1)*680-340
    glow(0,0,466,col,.28,9)
    rect(-416,-1,832,2,alpha(col,.92))
    for(let j=0;j<3;j++){
@@ -186,22 +236,26 @@ function drawAim(){
  line([...a,...b],col,2.3);disk(...a,4,col)
  const r=compact()?23:17
  for(let j=0;j<4;j++){
-  let angle=now*2.4+j*PI/2
+  let angle=sceneTime*2.4+j*PI/2
   ring(...b,r,col,2,angle,angle+1.05)
  }
  disk(...b,3,col)
 }
-// Sweep strip between the moving hand and the outer cutting edge. Each sample
-// follows the dash, so the crescent unwinds behind the character as they travel.
+// The light trail sweeps independently of the sheathed sword.
 function sweep(l){
- let age=now-l.time
+ const age=sceneTime-l.time
  if(age>.69)return
- let fade=1-smooth((age-.105)/.51),v=smooth(age/.173)
- c.save();c.globalAlpha=fade
- for(let j=0;j<=7;j++){
-  let t=.026+j*.012
-  if(age<t)continue
-  c.globalAlpha=.38*fade*(.46+j/12);fighter(striking(l,t),now,true)
+ const fade=1-smooth((age-.105)/.51),v=smooth(age/.173)
+ c.save()
+ const lead=striking(l,age)
+ for(let j=4;j>=1;j--){
+  const lag=j*.013
+  if(lag>=age)continue
+  const p=striking(l,age-lag)
+  const intensity=clamp(hypot(p.x-lead.x,p.y-lead.y)/67)
+  if(intensity<.035)continue
+  c.globalAlpha=(.39-.066*j)*intensity
+  fighter(p,sceneTime-lag,true)
  }
  c.globalAlpha=fade
  let out=[],inside=[],edge=[],hot=[],core=[],hair=[],tip
@@ -220,7 +274,6 @@ function sweep(l){
   core.unshift(...point(radius*(1-.031*wide)))
   hair.push(...point(radius+9+6*sin(t*7)))
  }
- let head=striking(l,min(.154,age))
  shape([...out,...inside],'#bd003548')
  shape([...out,...edge],'#fe0026a8')
  shape([...out,...hot],'#ff3152')
@@ -239,10 +292,11 @@ function sweep(l){
   const d=3+(j%4)*.55
   shape([x-k*ty,y+k*tx,x-ty*k*.93-tx*d,y+tx*k*.93-ty*d,x-ty*k*1.19+.1*tx,y+tx*k*1.19+.1*ty],j%3?'#ff2245cf':'#fff4be')
  }
- if(age<.25){line([head.x,head.y,...tip],alpha('#ffe2dc',1-smooth((age-.1)/.15)),3);star(head.x,head.y,54,rim,l.theta)}
- let angle=l.theta+l.sign*1.18
- let hx=l.b[0]+cos(angle)*79,hy=l.b[1]+sin(angle)*79
- if(age>.12){glow(hx,hy,73,'#ff203e',.74);star(hx,hy,33,rim,angle)}
+ const strength=1-smooth((age-.12)/.13)
+ if(strength>0){
+  glow(...tip,82,'#ff233a',strength*.93)
+  star(...tip,52*strength,rim,l.theta)
+ }
  c.restore()
 }
 function speedLines(x,y,k){
@@ -275,8 +329,8 @@ function atmosphere(){
  c.drawImage(haze,245-1500,-740)
  let factor=mode==='focus'?ease((now-focusAt)/.28):mode==='return'?1-smooth((now-finAt-clickAt+.13)/.15):0
  if(factor)rect(-1510,-1400,3400,1400,alpha('#05040d',factor*.68))
- const suspended=mode==='focus'
- let t=clock+(suspended?focusAt:now)*.22
+ const suspended=mode==='focus',stroke=cuts.at(-1)
+ let t=clock+sceneTime*.22
  for(let i=0;i<165;i++){
   let y=-((i*177.49-t*(490+i%19)+100000)%880),x=i*103.3%2250-880+y*.27
   line([x,y,x-3.4,y-16],i%3?'#c3dcff23':'#d5e5ff11',1)
@@ -284,8 +338,8 @@ function atmosphere(){
  for(let i=0;i<84;i++){
   const x=((i*79.36+t*43)%2085)-822,y=-((i*129.47+t*(161+i%12))%823)
   const q=suspended?smooth((now-focusAt)/.184):0
-  if(suspended&&cuts.length){
-   const d=now-cutTime,l=cuts.at(-1)
+  if(suspended&&stroke){
+   const l=stroke,d=sceneTime-l.time
    const k=1-smooth(d/.24)
    if(k>0)line([x,y,x+l.dx*k*117,y+l.dy*k*117],alpha(bio,k*.49),1.6)
   }
@@ -315,7 +369,7 @@ function ground(w,h,s){
   rect(x,y,rng()*120,1+rng()*1.4,i%2?'#060a1a65':'#a2adf028')
  }
  for(let j=0;j<60;j++){
-  let q=(now*.92+j*.133)%1
+  let q=(sceneTime*.92+j*.133)%1
   c.beginPath();c.ellipse(rng()*1834-684,rng()*136,21*q,3*q,0,0,TAU);c.lineWidth=.9;c.strokeStyle=alpha('#94a5cc',.32*(1-q));c.stroke()
  }
 }
@@ -373,7 +427,7 @@ function collected(u){
   if(peel>0){
    c.globalAlpha=peel
    c.translate(-organs[id][0],-organs[id][1])
-   drawOrgan(id,now)
+   drawOrgan(id,sceneTime)
   }
   c.restore()
  }
@@ -392,11 +446,19 @@ function stamp(u){
  c.fillText('斬',-5,67)
  c.restore()
 }
+// Retain the last exposure when the scene stops. The countdown lives in the
+// HUD, so even rain, reflections and afterimages can stay pixel-still.
+let heldFrame=null
 function render(){
+ const current=cuts.at(-1)
+ if(mode==='focus'&&current&&!aim&&now-current.releasedAt>=.82){
+  if(heldFrame?.stroke===current&&heldFrame.world===world)return
+  heldFrame={stroke:current,world}
+ }else heldFrame=null
  const w=world.width,h=world.height,s=ratio*scale*cam.z
  c=world.getContext('2d',{alpha:false})
  c.setTransform(s,0,0,s,w/2-cam.x*s,h/2-cam.y*s)
- let u=now-finAt,post=u-breakAt,age=now-cutTime
+ let u=now-finAt,post=u-breakAt,age=current?sceneTime-current.time:Infinity
  if(mode==='impact'){
   rect(-3500,-2200,7500,4400,'#050409')
   c.save();c.translate(offsetX,0)
@@ -420,7 +482,7 @@ function render(){
    }
    c.restore()
   }
-  fighter(hero,now);stamp(post);c.restore()
+  fighter(hero,sceneTime);stamp(post);c.restore()
  }else{
   atmosphere()
   c.save();c.translate(offsetX,0)
@@ -431,16 +493,10 @@ function render(){
    collected(post)
    if(post<.52)beam(cuts.at(-1),post,true)
   }else{
-    c.save()
-    if(mode==='focus'&&cuts.length&&!aim&&age<.33){
-     const l=cuts.at(-1),pulse=smooth((age-.048)/.053)*(1-smooth((age-.11)/.207))
-     c.translate(l.dx*pulse*19,l.dy*pulse*19)
-    }
-   drawAlien()
-   organs.forEach((_,i)=>drawOrgan(i,now))
+   drawReaction()
+   organs.forEach((_,i)=>drawOrgan(i,sceneTime))
    scars()
-    c.restore()
-   if(mode==='focus'&&(!aim||dist(aim.a,aim.b)<=8)&&now-cutTime>.09)drawRegions(carve)
+   if(mode==='focus'&&current&&(!aim||dist(aim.a,aim.b)<=8)&&age>.09)drawRegions(carve)
   }
   if(mode==='focus'){
    speedLines(hero.x,hero.y,max(1-ease((now-focusAt)/.32),1-ease(age/.24)))
@@ -450,13 +506,16 @@ function render(){
   }
   if(mode==='return'){
    if(u<.34){
-    for(let i=1;i<8;i++){
-     c.globalAlpha=(1-i/8)*.48
-     fighter(landPose(max(0,u-.021*i)),now,true)
+    const wake=[]
+    for(let i=8;i>=0;i--){
+     const lag=min(u,i*.009),p=landPose(u-lag)
+     wake.push(p.x,p.y-9)
+     if(i%2||!i)continue
+     c.globalAlpha=(1-i/10)*.32*sin(u/.34*PI)
+     fighter(p,sceneTime-lag,true)
     }
     c.globalAlpha=1
-    let from=landPose(max(0,u-.149))
-    line([from.x,from.y,hero.x,hero.y],red,6)
+    line(wake,alpha(red,.64*sin(u/.34*PI)),3.5)
    }
    if(u>clickAt&&u<clickAt+.62){
     let q=sin((u-clickAt)/.62*PI)
@@ -465,7 +524,7 @@ function render(){
    if(u>clickAt+.38)speedLines(home()-30,-61,1-ease((u-clickAt-.38)/.34))
   }
   for(let l of trails)sweep(l)
-  fighter(hero,now)
+  fighter(hero,sceneTime)
   particles()
   if(mode==='fall')stamp(post)
   if(aim)drawAim()
@@ -476,7 +535,7 @@ function render(){
  c.setTransform(1,0,0,1,0,0)
  rect(0,0,canvas.width,canvas.height,'#040716')
  c.save()
- c.translate(canvas.width/2+sin(now*196)*shake*ratio,canvas.height/2+cos(now*247)*shake*ratio*.73)
+ c.translate(...cameraOrigin())
  c.rotate(cam.r)
  c.drawImage(world,-w/2,-h/2)
  c.restore()
@@ -485,7 +544,7 @@ function render(){
  hud.classList.toggle('portraitShot',mode==='focus'&&cuts.length<2&&now-focusAt<1.47&&(!cuts.length||age<.25))
  if(mode==='focus'&&cuts.length<2&&(!aim||!cuts.length)){
   const t=now-focusAt
-  const fast=cuts.length&&cuts[0].time-focusAt<.18
+  const fast=cuts.length&&cuts[0].releasedAt-focusAt<.18
   gaze(fast?t+age:t,max(smooth((t-1.14)/.35),cuts.length?smooth((age-(fast?.072:0))/.19):0))
  }
  if(mode==='live')encounterTitle(now-started)
@@ -544,7 +603,7 @@ function drawPressure(t){
  c.restore()
 }
 function skyPulse(x){
- const t=clock+now*.15
+ const t=clock+sceneTime*.15
  c.save()
  c.translate(x+380,-452)
  const color=['#67ffde','#ff80d9','#afff68','#ac98ff','#59ddff','#ff5346'][stage]

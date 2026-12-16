@@ -3,6 +3,7 @@ const {chromium}=require('playwright'),fs=require('node:fs'),assert=require('nod
 const href=f=>require('node:url').pathToFileURL(require('node:path').resolve(f)).href
 const history=require('../versions/timeline.json')
 const list=history.versions.filter(v=>v.featured||v.version===history.current_best)
+const cases=process.argv.includes('--all')?history.versions:list
 async function verify(browser,viewport){
  const phone=viewport.width<600
  const p=await browser.newPage({viewport,hasTouch:phone})
@@ -24,14 +25,20 @@ async function verify(browser,viewport){
  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
  assert.equal(await p.locator('select option').count(),history.versions.length)
  await p.selectOption('select','0')
- for(let i=0;i<list.length;i++){
-  const v=list[i]
-  if(i)await p.click('#next')
+ for(let i=0;i<cases.length;i++){
+  const v=cases[i]
+  if(i&&list.includes(v))await p.click('#next')
+  else if(i)await p.selectOption('select',String(v.version))
   assert.equal(await p.inputValue('select'),String(v.version))
   assert.equal(await p.locator('h2').innerText().then(t=>t.toUpperCase()),v.title.toUpperCase())
-  await p.locator('#shot').evaluate(img=>img.decode())
+  if(v.path)await p.locator('#shot').evaluate(img=>img.decode())
+  else if(v.version!==history.current_best){
+   assert(await p.locator('#play').isHidden())
+   continue
+  }
   await p.locator('#play').focus()
-  const loading=p.waitForEvent('framenavigated',{predicate:f=>f.url()===href(v.path),timeout:5000})
+  const url=v.version>=38&&v.version<=54?'about:srcdoc':href(v.path||'Kiru.html')
+  const loading=p.waitForEvent('framenavigated',{predicate:f=>f.url()===url,timeout:5000})
   await press('Enter')
   const frame=await loading
   assert(frame,'Open '+v.version)
@@ -40,7 +47,9 @@ async function verify(browser,viewport){
   await frame.evaluate(n=>{reset(n);tick(1.7)},stage)
   const bounds=await p.locator('iframe').boundingBox()
   const x=bounds.x+bounds.width*.31,y=bounds.y+bounds.height*.47
-  await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(x+bounds.width*.21,y+12)
+  await p.mouse.move(x,y);await p.mouse.down()
+  if(v.version>=37)await frame.evaluate(()=>tick(.08))
+  await p.mouse.move(x+bounds.width*.21,y+12)
   assert(await frame.evaluate(()=>{tick(.34);return mode==='focus'&&!!aim&&hero.sheath===1}),'Hold '+v.version)
   await p.mouse.up()
   assert(await frame.evaluate(()=>{tick(.135);return cuts.length===1}),'Swipe '+v.version)
@@ -54,7 +63,7 @@ async function verify(browser,viewport){
    await press('Escape')
   }
   await press('p')
-  assert(await frame.evaluate(()=>{tick(1.8);return demo&&cuts.length===1}),'Demo '+v.version)
+  assert(await frame.evaluate(()=>{tick(1);tick(.8);return demo&&cuts.length===1}),'Demo '+v.version)
   if(['results','demo'].includes(v.tested?.scene)){
    assert(await frame.evaluate(scene=>{
     tick(7.6)
@@ -77,14 +86,17 @@ async function verify(browser,viewport){
  await p.waitForURL(href('Kiru-History.html'))
  assert.deepEqual(errors,[])
  await p.close()
- console.log(viewport.width,list.length,'milestones passed')
+ console.log(viewport.width,cases.length,'versions passed')
 }
 ;(async()=>{
  for(const v of history.versions){
+  if(!v.path){assert(v.note?.length>0);continue}
   assert(fs.existsSync(v.path))
   for(const img of ['mobile','desktop'])assert(fs.statSync(v.path.replace('index.html',img+'.jpg')).size>5000)
  }
- assert(fs.readFileSync('Kiru.html').equals(fs.readFileSync(history.versions[history.current_best].path)))
+ const current=history.versions[history.current_best]
+ if(current.path)assert(fs.readFileSync('Kiru.html').equals(fs.readFileSync(current.path)))
+ else assert(fs.existsSync('Kiru.html'))
  const browser=await chromium.launch({channel:'chrome',headless:true})
  try{
   await Promise.all([{width:1280,height:800},{width:390,height:844}].map(size=>verify(browser,size)))

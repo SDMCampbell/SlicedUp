@@ -1,5 +1,5 @@
 {
-  "current_best": 36,
+  "current_best": 74,
   "versions": [
     {
       "version": 0,
@@ -1090,6 +1090,2527 @@
         },
         "checks": "Mouse drag, touch swipe, sheathed hold, release, undo, Tab focus, Enter demo, pause, Escape, reset, clean console."
       }
+    },
+    {
+      "version": 37,
+      "cycle": 7,
+      "title": "A continuous dash",
+      "direction": "core-interaction",
+      "hypothesis": "See a continuous arc even when the gesture begins across the arena.",
+      "protect": "Straight cut geometry",
+      "opportunity": "The hero reaches the far side in three frames.",
+      "outcome": "kept",
+      "featured": true,
+      "note": "A curved approach feeds directly into the slash. The longer the approach, the more time it gets.",
+      "path": "versions/v37/index.html",
+      "date": "2026-12-15",
+      "tested": {
+        "against": 36,
+        "scene": "slash",
+        "frame": 9,
+        "stage": 1,
+        "desktop": {
+          "pixels": 482264,
+          "mean": 26.147,
+          "old": {
+            "maxStep": 716.7,
+            "first": 716.7,
+            "last": 0,
+            "maxTurn": 0.348,
+            "span": 1615,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.077
+          },
+          "now": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 0,
+            "maxTurn": 0.089,
+            "span": 1733,
+            "air": 0.6250432286241839,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          }
+        },
+        "mobile": {
+          "pixels": 118007,
+          "mean": 21.4224,
+          "old": {
+            "maxStep": 537.3,
+            "first": 537.3,
+            "last": 0,
+            "maxTurn": 0.348,
+            "span": 1379,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.077
+          },
+          "now": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 0,
+            "maxTurn": 0.089,
+            "span": 1483,
+            "air": 0.7666703053906181,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          }
+        },
+        "checks": "Chrome mouse and touch, Tab focus, Enter, demo, pause, release, fixed organ contours, finite pose samples and console."
+      }
+    },
+    {
+      "version": 38,
+      "cycle": 7,
+      "title": "Contact clock",
+      "direction": "polish",
+      "hypothesis": "See the line ignite as the hero crosses it.",
+      "protect": "A quick response to release",
+      "opportunity": "Sparks and wounds lead the motion.",
+      "outcome": "kept",
+      "featured": true,
+      "note": "Shine, sparks, sound and recoil now share the midpoint of the moving stroke.",
+      "path": "versions/v38/index.html",
+      "date": "2026-12-15",
+      "tested": {
+        "against": 37,
+        "scene": "slash",
+        "frame": 14,
+        "stage": 1,
+        "desktop": {
+          "pixels": 582091,
+          "mean": 35.209,
+          "old": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 0,
+            "maxTurn": 0.089,
+            "span": 1733,
+            "air": 0.9765092766114833,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          },
+          "now": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 0,
+            "maxTurn": 0.089,
+            "span": 1733,
+            "air": 0.9765092766114833,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          }
+        },
+        "mobile": {
+          "pixels": 117897,
+          "mean": 20.6017,
+          "old": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 0,
+            "maxTurn": 0.089,
+            "span": 1483,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          },
+          "now": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 0,
+            "maxTurn": 0.089,
+            "span": 1483,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          }
+        },
+        "checks": "Chrome mouse and touch, Tab focus, Enter, demo, pause, release, fixed organ contours, finite pose samples and console."
+      }
+    },
+    {
+      "version": 39,
+      "cycle": 7,
+      "title": "Follow-through",
+      "direction": "visual-style",
+      "hypothesis": "Watch the exit unwind into a still pose.",
+      "protect": "One unbroken path",
+      "opportunity": "The actor locks in the air after the cut.",
+      "outcome": "kept",
+      "featured": false,
+      "note": "Momentum carries the body past the line. The shoulder settles first and the hand finishes its arc a little later.",
+      "path": "versions/v39/index.html",
+      "date": "2026-12-15",
+      "tested": {
+        "against": 38,
+        "scene": "slash",
+        "frame": 34,
+        "stage": 1,
+        "desktop": {
+          "pixels": 205585,
+          "mean": 7.2731,
+          "old": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 0,
+            "maxTurn": 0.089,
+            "span": 1733,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          },
+          "now": {
+            "maxStep": 102.6,
+            "first": 17.1,
+            "last": 1.26,
+            "maxTurn": 0.093,
+            "span": 1747,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          }
+        },
+        "mobile": {
+          "pixels": 33014,
+          "mean": 3.0907,
+          "old": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 0,
+            "maxTurn": 0.089,
+            "span": 1483,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          },
+          "now": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.091,
+            "span": 1499,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          }
+        },
+        "checks": "Chrome mouse and touch, Tab focus, Enter, demo, pause, release, fixed organ contours, finite pose samples and console."
+      }
+    },
+    {
+      "version": 40,
+      "cycle": 7,
+      "title": "Long suspension",
+      "direction": "core-interaction",
+      "hypothesis": "Stay in motion longer and still recover inside the demo cadence.",
+      "protect": "Fast chained cuts",
+      "opportunity": "A longer stroke might help the eye.",
+      "outcome": "discarded",
+      "featured": true,
+      "note": "A long suspension put contact beyond half a second on the far swipe. That left too little time to recover between demo cuts.",
+      "path": "versions/v40/index.html",
+      "date": "2026-12-15",
+      "tested": {
+        "against": 39,
+        "scene": "slash",
+        "frame": 24,
+        "stage": 1,
+        "desktop": {
+          "pixels": 959009,
+          "mean": 49.3416,
+          "old": {
+            "maxStep": 102.6,
+            "first": 17.1,
+            "last": 1.26,
+            "maxTurn": 0.093,
+            "span": 1747,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          },
+          "now": {
+            "maxStep": 58.9,
+            "first": 12.2,
+            "last": 46.08,
+            "maxTurn": 0.064,
+            "span": 1426,
+            "air": 0.9633397255659949,
+            "drawn": true,
+            "contact": 0.6286938597972322
+          }
+        },
+        "mobile": {
+          "pixels": 292680,
+          "mean": 28.738,
+          "old": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.091,
+            "span": 1499,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          },
+          "now": {
+            "maxStep": 46.4,
+            "first": 12,
+            "last": 45.74,
+            "maxTurn": 0.064,
+            "span": 1210,
+            "air": 0.9762811845040088,
+            "drawn": true,
+            "contact": 0.6171102962890491
+          }
+        },
+        "checks": "Chrome mouse and touch, Tab focus, Enter, demo, pause, release, fixed organ contours, finite pose samples and console."
+      }
+    },
+    {
+      "version": 41,
+      "cycle": 7,
+      "title": "Track the crossing",
+      "direction": "layout",
+      "hypothesis": "Hold the torso and the exit in frame through a diagonal swipe.",
+      "protect": "Visible depth on impact",
+      "opportunity": "The camera chases the hero at the start then loses him.",
+      "outcome": "kept",
+      "featured": true,
+      "note": "The camera eases toward the line before following the exit and zooms on contact.",
+      "path": "versions/v41/index.html",
+      "date": "2026-12-15",
+      "tested": {
+        "against": 39,
+        "scene": "slash",
+        "frame": 21,
+        "stage": 1,
+        "desktop": {
+          "pixels": 685632,
+          "mean": 39.6646,
+          "old": {
+            "maxStep": 102.6,
+            "first": 17.1,
+            "last": 1.26,
+            "maxTurn": 0.093,
+            "span": 1747,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          },
+          "now": {
+            "maxStep": 102.6,
+            "first": 17.1,
+            "last": 1.26,
+            "maxTurn": 0.093,
+            "span": 1747,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          }
+        },
+        "mobile": {
+          "pixels": 154747,
+          "mean": 22.9146,
+          "old": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.091,
+            "span": 1499,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          },
+          "now": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.091,
+            "span": 1499,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          }
+        },
+        "checks": "Chrome mouse and touch, Tab focus, Enter, demo, pause, release, fixed organ contours, finite pose samples and console."
+      }
+    },
+    {
+      "version": 42,
+      "cycle": 7,
+      "title": "Linked dashes",
+      "direction": "core-interaction",
+      "hypothesis": "See the first cut finish before the next one takes over.",
+      "protect": "A swipe registers immediately",
+      "opportunity": "Closely spaced swipes cut the previous animation short.",
+      "outcome": "kept",
+      "featured": true,
+      "note": "Fast swipes register immediately and share a short transition. A very fast finisher waits for the last stroke to clear.",
+      "path": "versions/v42/index.html",
+      "date": "2026-12-15",
+      "tested": {
+        "against": 41,
+        "scene": "chain",
+        "frame": 9,
+        "stage": 1,
+        "desktop": {
+          "pixels": 701501,
+          "mean": 41.3201,
+          "old": {
+            "maxStep": 102.6,
+            "first": 17.1,
+            "last": 1.26,
+            "maxTurn": 0.093,
+            "span": 1747,
+            "air": 0.8013619358817301,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          },
+          "now": {
+            "maxStep": 102.6,
+            "first": 17.1,
+            "last": 1.26,
+            "maxTurn": 0.093,
+            "span": 1747,
+            "air": 0.8013619358817301,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          }
+        },
+        "mobile": {
+          "pixels": 128467,
+          "mean": 20.954,
+          "old": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.091,
+            "span": 1499,
+            "air": 0.9305473408870042,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          },
+          "now": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.091,
+            "span": 1499,
+            "air": 0.9305473408870042,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          }
+        },
+        "checks": "Chrome mouse and touch, Tab focus, Enter, demo, pause, release, fixed organ contours, finite pose samples and console."
+      }
+    },
+    {
+      "version": 43,
+      "cycle": 8,
+      "title": "Turn through the hips",
+      "direction": "core-interaction",
+      "hypothesis": "Watch the shoulders turn across the approach.",
+      "protect": "Visible intent on release",
+      "opportunity": "Direction flips in a single frame.",
+      "outcome": "kept",
+      "featured": true,
+      "note": "A pivot turns the body toward the exit. The hand follows the shortest route from the previous pose.",
+      "path": "versions/v43/index.html",
+      "date": "2026-12-15",
+      "tested": {
+        "against": 42,
+        "scene": "slash",
+        "frame": 11,
+        "stage": 1,
+        "desktop": {
+          "pixels": 12303,
+          "mean": 1.3657,
+          "old": {
+            "maxStep": 102.6,
+            "first": 17.1,
+            "last": 1.26,
+            "maxTurn": 0.093,
+            "span": 1747,
+            "air": 0.8013619358817301,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          },
+          "now": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.069,
+            "span": 1751,
+            "air": 0.8013619358817301,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          }
+        },
+        "mobile": {
+          "pixels": 2575,
+          "mean": 0.6305,
+          "old": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.091,
+            "span": 1499,
+            "air": 0.9305473408870042,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          },
+          "now": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1504,
+            "air": 0.9305473408870042,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          }
+        },
+        "checks": "Chrome mouse and touch, Tab focus, Enter, demo, pause, release, fixed organ contours, finite pose samples and console."
+      }
+    },
+    {
+      "version": 44,
+      "cycle": 8,
+      "title": "Knees and ankles",
+      "direction": "visual-style",
+      "hypothesis": "See a bent leading knee and trailing leg lengthen past the peak.",
+      "protect": "Stable hip path",
+      "opportunity": "Boots barely change shape between poses.",
+      "outcome": "kept",
+      "featured": true,
+      "note": "The feet have their own paths. Bend at the knees follows the distance from the hip to the ankle.",
+      "path": "versions/v44/index.html",
+      "date": "2026-12-15",
+      "tested": {
+        "against": 43,
+        "scene": "slash",
+        "frame": 21,
+        "stage": 1,
+        "desktop": {
+          "pixels": 11403,
+          "mean": 0.4583,
+          "old": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.069,
+            "span": 1751,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          },
+          "now": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.069,
+            "span": 1751,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          }
+        },
+        "mobile": {
+          "pixels": 4423,
+          "mean": 0.4347,
+          "old": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1504,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          },
+          "now": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1504,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          }
+        },
+        "checks": "Chrome mouse and touch, Tab focus, Enter, demo, pause, release, fixed organ contours, finite pose samples and console."
+      }
+    },
+    {
+      "version": 45,
+      "cycle": 8,
+      "title": "Shoulder to wrist",
+      "direction": "core-interaction",
+      "hypothesis": "Watch the shoulder lead the arm through a swing and the other arm counterbalance.",
+      "protect": "Closed sheath in the stance",
+      "opportunity": "The sword pivots about a stationary hand.",
+      "outcome": "kept",
+      "featured": true,
+      "note": "Linked elbows, sleeves and wrists extend through the moving arc. The free arm trails behind the chest.",
+      "path": "versions/v45/index.html",
+      "date": "2026-12-15",
+      "tested": {
+        "against": 44,
+        "scene": "slash",
+        "frame": 24,
+        "stage": 1,
+        "desktop": {
+          "pixels": 27539,
+          "mean": 1.314,
+          "old": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.069,
+            "span": 1751,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          },
+          "now": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.069,
+            "span": 1751,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          }
+        },
+        "mobile": {
+          "pixels": 8976,
+          "mean": 1.2008,
+          "old": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1504,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          },
+          "now": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1504,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          }
+        },
+        "checks": "Chrome mouse and touch, Tab focus, Enter, demo, pause, release, fixed organ contours, finite pose samples and console."
+      }
+    },
+    {
+      "version": 46,
+      "cycle": 8,
+      "title": "Hold the gaze",
+      "direction": "polish",
+      "hypothesis": "Keep the eyes on the line as the shoulders roll.",
+      "protect": "Recognizable straw hat",
+      "opportunity": "The entire head is welded to the torso.",
+      "outcome": "kept",
+      "featured": false,
+      "note": "The hat settles a beat after the head and the face stays level through the fastest part of the cut.",
+      "path": "versions/v46/index.html",
+      "date": "2026-12-15",
+      "tested": {
+        "against": 45,
+        "scene": "slash",
+        "frame": 23,
+        "stage": 1,
+        "desktop": {
+          "pixels": 5029,
+          "mean": 0.2132,
+          "old": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.069,
+            "span": 1751,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          },
+          "now": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.069,
+            "span": 1751,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          }
+        },
+        "mobile": {
+          "pixels": 1779,
+          "mean": 0.1597,
+          "old": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1504,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          },
+          "now": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1504,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          }
+        },
+        "checks": "Chrome mouse and touch, Tab focus, Enter, demo, pause, release, fixed organ contours, finite pose samples and console."
+      }
+    },
+    {
+      "version": 47,
+      "cycle": 8,
+      "title": "Fabric with inertia",
+      "direction": "visual-style",
+      "hypothesis": "See a direction change ripple from the neck toward the tip.",
+      "protect": "The two red scarf tails",
+      "opportunity": "The scarf mirrors instantly during a reversal.",
+      "outcome": "kept",
+      "featured": true,
+      "note": "The scarf follows recent travel, with a separate delay for every fold. Its tips catch up after the turn.",
+      "path": "versions/v47/index.html",
+      "date": "2026-12-15",
+      "tested": {
+        "against": 46,
+        "scene": "chain",
+        "frame": 15,
+        "stage": 1,
+        "desktop": {
+          "pixels": 11525,
+          "mean": 0.5014,
+          "old": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.069,
+            "span": 1751,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          },
+          "now": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.069,
+            "span": 1751,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          }
+        },
+        "mobile": {
+          "pixels": 3055,
+          "mean": 0.3796,
+          "old": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1504,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          },
+          "now": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1504,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          }
+        },
+        "checks": "Chrome mouse and touch, Tab focus, Enter, demo, pause, release, fixed organ contours, finite pose samples and console."
+      }
+    },
+    {
+      "version": 48,
+      "cycle": 8,
+      "title": "Wind back",
+      "direction": "polish",
+      "hypothesis": "Track the same hand as it recoils, winds up and changes direction.",
+      "protect": "The scarf lag and crouch",
+      "opportunity": "The arm snaps back to the first pose at the next stroke.",
+      "outcome": "kept",
+      "featured": false,
+      "note": "The hand and shoulder carry their last pose into the next attack. The coat flares on the turn.",
+      "path": "versions/v48/index.html",
+      "date": "2026-12-15",
+      "tested": {
+        "against": 47,
+        "scene": "chain",
+        "frame": 3,
+        "stage": 1,
+        "desktop": {
+          "pixels": 21295,
+          "mean": 0.8867,
+          "old": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.069,
+            "span": 1751,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          },
+          "now": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.069,
+            "span": 1751,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          }
+        },
+        "mobile": {
+          "pixels": 4672,
+          "mean": 0.5394,
+          "old": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1504,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          },
+          "now": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1504,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          }
+        },
+        "checks": "Chrome mouse and touch, Tab focus, Enter, demo, pause, release, fixed organ contours, finite pose samples and console."
+      }
+    },
+    {
+      "version": 49,
+      "cycle": 9,
+      "title": "One moving edge",
+      "direction": "visual-style",
+      "hypothesis": "Keep the leading edge attached to the hand throughout a moving slash.",
+      "protect": "The broad red crescent",
+      "opportunity": "A separate animated ribbon runs ahead of the hand.",
+      "outcome": "kept",
+      "featured": true,
+      "note": "The luminous arc is traced from the same shoulder, wrist and angle samples that draw the hunter.",
+      "path": "versions/v49/index.html",
+      "date": "2026-12-15",
+      "tested": {
+        "against": 48,
+        "scene": "slash",
+        "frame": 26,
+        "stage": 1,
+        "desktop": {
+          "pixels": 285866,
+          "mean": 22.5079,
+          "old": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.069,
+            "span": 1751,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          },
+          "now": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.069,
+            "span": 1751,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          }
+        },
+        "mobile": {
+          "pixels": 54460,
+          "mean": 12.5405,
+          "old": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1504,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          },
+          "now": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1504,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          }
+        },
+        "checks": "Chrome mouse and touch, Tab focus, Enter, demo, pause, release, fixed organ contours, finite pose samples and console."
+      }
+    },
+    {
+      "version": 50,
+      "cycle": 9,
+      "title": "Fading exposures",
+      "direction": "polish",
+      "hypothesis": "See afterimages glide along the actual path with a small delay.",
+      "protect": "The bright red trail",
+      "opportunity": "The ghost images are frozen stamps along the full stroke.",
+      "outcome": "kept",
+      "featured": true,
+      "note": "Four short exposures travel behind the samurai. They fade as he slows down.",
+      "path": "versions/v50/index.html",
+      "date": "2026-12-15",
+      "tested": {
+        "against": 49,
+        "scene": "slash",
+        "frame": 16,
+        "stage": 1,
+        "desktop": {
+          "pixels": 14104,
+          "mean": 0.5374,
+          "old": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.069,
+            "span": 1751,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          },
+          "now": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.069,
+            "span": 1751,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          }
+        },
+        "mobile": {
+          "pixels": 2876,
+          "mean": 0.4365,
+          "old": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1504,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          },
+          "now": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1504,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          }
+        },
+        "checks": "Chrome mouse and touch, Tab focus, Enter, demo, pause, release, fixed organ contours, finite pose samples and console."
+      }
+    },
+    {
+      "version": 51,
+      "cycle": 9,
+      "title": "Draw the wound",
+      "direction": "core-interaction",
+      "hypothesis": "See the line open from the entry side to the exit.",
+      "protect": "Exact line intersections",
+      "opportunity": "A whole seam appears at once.",
+      "outcome": "kept",
+      "featured": true,
+      "note": "A short wave traces the stroke in order. Junctions light up as the wave reaches them.",
+      "path": "versions/v51/index.html",
+      "date": "2026-12-15",
+      "tested": {
+        "against": 50,
+        "scene": "slash",
+        "frame": 22,
+        "stage": 1,
+        "desktop": {
+          "pixels": 25280,
+          "mean": 1.5252,
+          "old": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.069,
+            "span": 1751,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          },
+          "now": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.069,
+            "span": 1751,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          }
+        },
+        "mobile": {
+          "pixels": 5366,
+          "mean": 0.5822,
+          "old": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1504,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          },
+          "now": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1504,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          }
+        },
+        "checks": "Chrome mouse and touch, Tab focus, Enter, demo, pause, release, fixed organ contours, finite pose samples and console."
+      }
+    },
+    {
+      "version": 52,
+      "cycle": 9,
+      "title": "Homebound",
+      "direction": "core-interaction",
+      "hypothesis": "See a continuous return jump with a stable head.",
+      "protect": "Timed landing and close-up",
+      "opportunity": "The return spin completes a full turn then immediately reverses.",
+      "outcome": "kept",
+      "featured": true,
+      "note": "The last pose launches into a single arc home. The hunter turns once and brings his feet underneath him.",
+      "path": "versions/v52/index.html",
+      "date": "2026-12-15",
+      "tested": {
+        "against": 51,
+        "scene": "return",
+        "frame": 11,
+        "stage": 1,
+        "desktop": {
+          "pixels": 34545,
+          "mean": 2.1617,
+          "old": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.069,
+            "span": 1751,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          },
+          "now": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.069,
+            "span": 1751,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          }
+        },
+        "mobile": {
+          "pixels": 5623,
+          "mean": 1.0948,
+          "old": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1504,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          },
+          "now": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1504,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          }
+        },
+        "checks": "Chrome mouse and touch, Tab focus, Enter, demo, pause, release, fixed organ contours, finite pose samples and console."
+      }
+    },
+    {
+      "version": 53,
+      "cycle": 9,
+      "title": "Absorb the landing",
+      "direction": "polish",
+      "hypothesis": "Feel the knees compress after the boots make contact.",
+      "protect": "Contact at the original audio cue",
+      "opportunity": "The feet stall and then slide after landing.",
+      "outcome": "kept",
+      "featured": true,
+      "note": "The hips sink just after touchdown, rebound and settle. A short skid carries the last of the forward speed.",
+      "path": "versions/v53/index.html",
+      "date": "2026-12-15",
+      "tested": {
+        "against": 52,
+        "scene": "return",
+        "frame": 27,
+        "stage": 1,
+        "desktop": {
+          "pixels": 26838,
+          "mean": 1.5101,
+          "old": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.069,
+            "span": 1751,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          },
+          "now": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.069,
+            "span": 1751,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          }
+        },
+        "mobile": {
+          "pixels": 26844,
+          "mean": 2.5452,
+          "old": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1504,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          },
+          "now": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1504,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          }
+        },
+        "checks": "Chrome mouse and touch, Tab focus, Enter, demo, pause, release, fixed organ contours, finite pose samples and console."
+      }
+    },
+    {
+      "version": 54,
+      "cycle": 9,
+      "title": "A soft landing trail",
+      "direction": "visual-style",
+      "hypothesis": "Follow a continuous trailing line through the last leap.",
+      "protect": "The landing reads against the city",
+      "opportunity": "A straight streak cuts across the curved return path.",
+      "outcome": "kept",
+      "featured": false,
+      "note": "The last afterimages follow the return arc and disappear before the feet settle.",
+      "path": "versions/v54/index.html",
+      "date": "2026-12-15",
+      "tested": {
+        "against": 53,
+        "scene": "return",
+        "frame": 14,
+        "stage": 1,
+        "desktop": {
+          "pixels": 22368,
+          "mean": 1.3149,
+          "old": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.069,
+            "span": 1751,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          },
+          "now": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.069,
+            "span": 1751,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          }
+        },
+        "mobile": {
+          "pixels": 3939,
+          "mean": 0.6065,
+          "old": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1504,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          },
+          "now": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1504,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          }
+        },
+        "checks": "Chrome mouse and touch, Tab focus, Enter, demo, pause, release, fixed organ contours, finite pose samples and console."
+      }
+    },
+    {
+      "version": 55,
+      "cycle": 10,
+      "title": "Weight behind the hit",
+      "direction": "core-interaction",
+      "hypothesis": "Let the chest recoil over stationary legs while the scoring surface stays frozen.",
+      "protect": "The body outline used for cutting must stay locked.",
+      "opportunity": "The entire alien slides across the floor, organs and all.",
+      "outcome": "kept",
+      "featured": true,
+      "note": "A separate reaction pose absorbs contact without disturbing the cut geometry. A motionless first press is safe too.",
+      "path": "versions/v55/index.html",
+      "date": "2026-12-15",
+      "tested": {
+        "against": 54,
+        "scene": "slash",
+        "frame": 27,
+        "stage": 1,
+        "desktop": {
+          "pixels": 272849,
+          "mean": 15.0216,
+          "old": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.069,
+            "span": 1751,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          },
+          "now": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.069,
+            "span": 1751,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          }
+        },
+        "mobile": {
+          "pixels": 68085,
+          "mean": 10.5975,
+          "old": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1504,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          },
+          "now": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1504,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          }
+        },
+        "checks": "Chrome mouse and touch, Tab focus, Enter, demo, pause, release, fixed organ contours, finite pose samples and console."
+      }
+    },
+    {
+      "version": 56,
+      "cycle": 10,
+      "title": "Delayed flinch",
+      "direction": "core-interaction",
+      "hypothesis": "Lead with the sternum and let the heavy head follow.",
+      "protect": "Keep the belly and feet near their locked positions.",
+      "opportunity": "Every facial feature bobs with the same transform.",
+      "outcome": "kept",
+      "featured": false,
+      "note": "Each head recoils from its own neck, then swings back across the resting pose.",
+      "path": "versions/v56/index.html",
+      "date": "2026-12-15",
+      "tested": {
+        "against": 55,
+        "scene": "slash",
+        "frame": 29,
+        "stage": 1,
+        "desktop": {
+          "pixels": 63970,
+          "mean": 4.5161,
+          "old": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.069,
+            "span": 1751,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          },
+          "now": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.069,
+            "span": 1751,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          }
+        },
+        "mobile": {
+          "pixels": 14878,
+          "mean": 3.0093,
+          "old": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1504,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          },
+          "now": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1504,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          }
+        },
+        "checks": "Chrome mouse and touch, Tab focus, Enter, demo, pause, release, fixed organ contours, finite pose samples and console."
+      }
+    },
+    {
+      "version": 57,
+      "cycle": 10,
+      "title": "Loose elbows",
+      "direction": "core-interaction",
+      "hypothesis": "Make the far shoulder react later, with the joints following in order.",
+      "protect": "Keep the delayed head turn.",
+      "opportunity": "Shoulders and wrists still move as one.",
+      "outcome": "kept",
+      "featured": true,
+      "note": "Forearms and fingers follow the shoulder with a delay that depends on swipe direction.",
+      "path": "versions/v57/index.html",
+      "date": "2026-12-15",
+      "tested": {
+        "against": 56,
+        "scene": "slash",
+        "frame": 32,
+        "stage": 1,
+        "desktop": {
+          "pixels": 69578,
+          "mean": 3.4309,
+          "old": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.069,
+            "span": 1751,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          },
+          "now": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.069,
+            "span": 1751,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          }
+        },
+        "mobile": {
+          "pixels": 16241,
+          "mean": 2.0682,
+          "old": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1504,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          },
+          "now": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1504,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          }
+        },
+        "checks": "Chrome mouse and touch, Tab focus, Enter, demo, pause, release, fixed organ contours, finite pose samples and console."
+      }
+    },
+    {
+      "version": 58,
+      "cycle": 10,
+      "title": "Wing reflex",
+      "direction": "visual-style",
+      "hypothesis": "Have the wing fold on the incoming side, with a softer contraction in the jellyfish.",
+      "protect": "Keep large silhouettes clear of the center.",
+      "opportunity": "Wings and the bell ignore the impact.",
+      "outcome": "kept",
+      "featured": false,
+      "note": "Veilwing folds the near wing first. The bell contracts and rebounds.",
+      "path": "versions/v58/index.html",
+      "date": "2026-12-15",
+      "tested": {
+        "against": 57,
+        "scene": "slash",
+        "frame": 29,
+        "stage": 4,
+        "desktop": {
+          "pixels": 118894,
+          "mean": 6.8751,
+          "old": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.069,
+            "span": 1751,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.37692181240606265
+          },
+          "now": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.069,
+            "span": 1751,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.37692181240606265
+          }
+        },
+        "mobile": {
+          "pixels": 32073,
+          "mean": 5.0879,
+          "old": {
+            "maxStep": 92.1,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1504,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.33864970378054543
+          },
+          "now": {
+            "maxStep": 92.1,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1504,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.33864970378054543
+          }
+        },
+        "checks": "Chrome mouse and touch, Tab focus, Enter, demo, pause, release, fixed organ contours, finite pose samples and console."
+      }
+    },
+    {
+      "version": 59,
+      "cycle": 10,
+      "title": "Traveling shock",
+      "direction": "visual-style",
+      "hypothesis": "Pass the impulse down the length of each soft appendage.",
+      "protect": "Keep wing asymmetry and the delayed jaw.",
+      "opportunity": "The ends of each tentacle remain fixed against the torso.",
+      "outcome": "kept",
+      "featured": true,
+      "note": "A single ripple travels from the attached end out to the tips.",
+      "path": "versions/v59/index.html",
+      "date": "2026-12-15",
+      "tested": {
+        "against": 58,
+        "scene": "slash",
+        "frame": 34,
+        "stage": 5,
+        "desktop": {
+          "pixels": 104681,
+          "mean": 4.7415,
+          "old": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.069,
+            "span": 1751,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.37692181240606265
+          },
+          "now": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.069,
+            "span": 1751,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.37692181240606265
+          }
+        },
+        "mobile": {
+          "pixels": 22697,
+          "mean": 2.8871,
+          "old": {
+            "maxStep": 92.1,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1504,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.33864970378054543
+          },
+          "now": {
+            "maxStep": 92.1,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1504,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.33864970378054543
+          }
+        },
+        "checks": "Chrome mouse and touch, Tab focus, Enter, demo, pause, release, fixed organ contours, finite pose samples and console."
+      }
+    },
+    {
+      "version": 60,
+      "cycle": 10,
+      "title": "Reflex blink",
+      "direction": "polish",
+      "hypothesis": "Give the face a quick squint and a gradual reopening.",
+      "protect": "Keep the eye markings readable.",
+      "opportunity": "The eyes look painted on at contact.",
+      "outcome": "kept",
+      "featured": false,
+      "note": "The alien flinches for a few frames, then its eyes open wide as the impact fades.",
+      "path": "versions/v60/index.html",
+      "date": "2026-12-15",
+      "tested": {
+        "against": 59,
+        "scene": "slash",
+        "frame": 28,
+        "stage": 6,
+        "desktop": {
+          "pixels": 7242,
+          "mean": 0.5782,
+          "old": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.069,
+            "span": 1751,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          },
+          "now": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.069,
+            "span": 1751,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          }
+        },
+        "mobile": {
+          "pixels": 1732,
+          "mean": 0.3817,
+          "old": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1504,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          },
+          "now": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1504,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          }
+        },
+        "checks": "Chrome mouse and touch, Tab focus, Enter, demo, pause, release, fixed organ contours, finite pose samples and console."
+      }
+    },
+    {
+      "version": 61,
+      "cycle": 11,
+      "title": "Planted giant",
+      "direction": "core-interaction",
+      "hypothesis": "Pin each foot to a world coordinate until it lifts.",
+      "protect": "Keep the heavy double step and its impact sounds.",
+      "opportunity": "Both feet drift under the moving pelvis.",
+      "outcome": "kept",
+      "featured": true,
+      "note": "Each giant takes two independent steps with a planted support foot. Dust comes from the foot that landed.",
+      "path": "versions/v61/index.html",
+      "date": "2026-12-15",
+      "tested": {
+        "against": 60,
+        "scene": "entry",
+        "frame": 20,
+        "stage": 3,
+        "desktop": {
+          "pixels": 49058,
+          "mean": 2.3963,
+          "old": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.069,
+            "span": 1751,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          },
+          "now": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.069,
+            "span": 1751,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          }
+        },
+        "mobile": {
+          "pixels": 10596,
+          "mean": 1.5524,
+          "old": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1504,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          },
+          "now": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1504,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          }
+        },
+        "checks": "Chrome mouse and touch, Tab focus, Enter, demo, pause, release, fixed organ contours, finite pose samples and console."
+      }
+    },
+    {
+      "version": 62,
+      "cycle": 11,
+      "title": "Shoulder weight",
+      "direction": "visual-style",
+      "hypothesis": "Shift over the support foot and compress once on landing.",
+      "protect": "Keep both points of foot contact.",
+      "opportunity": "The weight floats at a constant height through touchdown.",
+      "outcome": "kept",
+      "featured": false,
+      "note": "The giant sinks into each step and its shoulders ease back to rest.",
+      "path": "versions/v62/index.html",
+      "date": "2026-12-15",
+      "tested": {
+        "against": 61,
+        "scene": "entry",
+        "frame": 34,
+        "stage": 1,
+        "desktop": {
+          "pixels": 168795,
+          "mean": 7.8323,
+          "old": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.069,
+            "span": 1751,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          },
+          "now": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.069,
+            "span": 1751,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          }
+        },
+        "mobile": {
+          "pixels": 35974,
+          "mean": 4.9989,
+          "old": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1504,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          },
+          "now": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1504,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          }
+        },
+        "checks": "Chrome mouse and touch, Tab focus, Enter, demo, pause, release, fixed organ contours, finite pose samples and console."
+      }
+    },
+    {
+      "version": 63,
+      "cycle": 11,
+      "title": "Opposing limbs",
+      "direction": "polish",
+      "hypothesis": "Swing arms against the stride and delay the elbow reversal.",
+      "protect": "Keep a readable chest and the low planted stance.",
+      "opportunity": "The forearms still sway in time with idle breathing.",
+      "outcome": "kept",
+      "featured": false,
+      "note": "The shoulder leads the elbow through the turn and the lower arm swings past it.",
+      "path": "versions/v63/index.html",
+      "date": "2026-12-15",
+      "tested": {
+        "against": 62,
+        "scene": "entry",
+        "frame": 42,
+        "stage": 6,
+        "desktop": {
+          "pixels": 94939,
+          "mean": 4.9038,
+          "old": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.069,
+            "span": 1751,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          },
+          "now": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.069,
+            "span": 1751,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          }
+        },
+        "mobile": {
+          "pixels": 21103,
+          "mean": 2.9606,
+          "old": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1504,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          },
+          "now": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1504,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          }
+        },
+        "checks": "Chrome mouse and touch, Tab focus, Enter, demo, pause, release, fixed organ contours, finite pose samples and console."
+      }
+    },
+    {
+      "version": 64,
+      "cycle": 11,
+      "title": "Suspended arrival",
+      "direction": "visual-style",
+      "hypothesis": "Let wings drive lift, bell contraction drive buoyancy and the deep creature glide.",
+      "protect": "Protect grounded weight shifts.",
+      "opportunity": "Hovering species inherit the walking rhythm.",
+      "outcome": "kept",
+      "featured": true,
+      "note": "Three distinct hover rhythms replace the land gait. Each flyer dips on arrival and banks to a stop.",
+      "path": "versions/v64/index.html",
+      "date": "2026-12-15",
+      "tested": {
+        "against": 63,
+        "scene": "entry",
+        "frame": 25,
+        "stage": 2,
+        "desktop": {
+          "pixels": 166376,
+          "mean": 8.1958,
+          "old": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.069,
+            "span": 1751,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.37692181240606265
+          },
+          "now": {
+            "maxStep": 102.5,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.07,
+            "span": 1750,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.37679221948128006
+          }
+        },
+        "mobile": {
+          "pixels": 35670,
+          "mean": 4.7785,
+          "old": {
+            "maxStep": 92.1,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1504,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.33864970378054543
+          },
+          "now": {
+            "maxStep": 92,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1503,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.3384767162189478
+          }
+        },
+        "checks": "Chrome mouse and touch, Tab focus, Enter, demo, pause, release, fixed organ contours, finite pose samples and console."
+      }
+    },
+    {
+      "version": 65,
+      "cycle": 11,
+      "title": "Soft drag",
+      "direction": "visual-style",
+      "hypothesis": "Taper the wave near its root and calculate the edges from the moving centerline.",
+      "protect": "Keep the distinctive hover cycles.",
+      "opportunity": "Long appendages move like stiff ropes near the base and sometimes kink.",
+      "outcome": "kept",
+      "featured": false,
+      "note": "Soft tips drift behind the body. The bends stay smooth even as they reverse.",
+      "path": "versions/v65/index.html",
+      "date": "2026-12-15",
+      "tested": {
+        "against": 64,
+        "scene": "idle",
+        "frame": 122,
+        "stage": 5,
+        "desktop": {
+          "pixels": 60955,
+          "mean": 2.2175,
+          "old": {
+            "maxStep": 102.4,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.07,
+            "span": 1748,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.3765408324583406
+          },
+          "now": {
+            "maxStep": 102.4,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.07,
+            "span": 1748,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.3765408324583406
+          }
+        },
+        "mobile": {
+          "pixels": 13470,
+          "mean": 1.1335,
+          "old": {
+            "maxStep": 91.9,
+            "first": 17.9,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1501,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.3381408321737418
+          },
+          "now": {
+            "maxStep": 91.9,
+            "first": 17.9,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1501,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.3381408321737418
+          }
+        },
+        "checks": "Chrome mouse and touch, Tab focus, Enter, demo, pause, release, fixed organ contours, finite pose samples and console."
+      }
+    },
+    {
+      "version": 66,
+      "cycle": 11,
+      "title": "Rising ribs",
+      "direction": "polish",
+      "hypothesis": "Let the ribs expand and release, then raise the shoulder joints.",
+      "protect": "Preserve the stable contour on first touch.",
+      "opportunity": "The whole torso translates without a change in volume.",
+      "outcome": "kept",
+      "featured": false,
+      "note": "Breathing shifts the rib plates, shoulders and neck at different moments while the target stays readable.",
+      "path": "versions/v66/index.html",
+      "date": "2026-12-15",
+      "tested": {
+        "against": 65,
+        "scene": "idle",
+        "frame": 115,
+        "stage": 1,
+        "desktop": {
+          "pixels": 132333,
+          "mean": 6.8613,
+          "old": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.069,
+            "span": 1751,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          },
+          "now": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.069,
+            "span": 1751,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          }
+        },
+        "mobile": {
+          "pixels": 30493,
+          "mean": 3.9055,
+          "old": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1504,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          },
+          "now": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1504,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          }
+        },
+        "checks": "Chrome mouse and touch, Tab focus, Enter, demo, pause, release, fixed organ contours, finite pose samples and console."
+      }
+    },
+    {
+      "version": 67,
+      "cycle": 12,
+      "title": "The run cycle",
+      "direction": "core-interaction",
+      "hypothesis": "Use actual distance traveled to set the foot cycle.",
+      "protect": "Keep responsive movement and the sheathed silhouette.",
+      "opportunity": "Feet slide and hover, especially on the support side.",
+      "outcome": "kept",
+      "featured": true,
+      "note": "Each planted boot travels backward at running speed. The other foot lifts and recovers under the hips.",
+      "path": "versions/v67/index.html",
+      "date": "2026-12-15",
+      "tested": {
+        "against": 66,
+        "scene": "run",
+        "frame": 21,
+        "stage": 1,
+        "desktop": {
+          "pixels": 102142,
+          "mean": 2.8135,
+          "old": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.069,
+            "span": 1751,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          },
+          "now": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.069,
+            "span": 1751,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          }
+        },
+        "mobile": {
+          "pixels": 15009,
+          "mean": 1.2,
+          "old": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1504,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          },
+          "now": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1504,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          }
+        },
+        "checks": "Chrome mouse and touch, Tab focus, Enter, demo, pause, release, fixed organ contours, finite pose samples and console."
+      }
+    },
+    {
+      "version": 68,
+      "cycle": 12,
+      "title": "Catch the stride",
+      "direction": "core-interaction",
+      "hypothesis": "Settle from the existing stride into the crouch over the first fifth of a second.",
+      "protect": "Keep the first crouch legible even on a short swipe.",
+      "opportunity": "Entering focus erases the last running pose in one frame.",
+      "outcome": "kept",
+      "featured": true,
+      "note": "Legs, shoulders and scarf ease into the hold. A short swipe carries that momentum into the approach.",
+      "path": "versions/v68/index.html",
+      "date": "2026-12-15",
+      "tested": {
+        "against": 67,
+        "scene": "demo",
+        "frame": 48,
+        "stage": 1,
+        "desktop": {
+          "pixels": 42731,
+          "mean": 1.1432,
+          "old": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.069,
+            "span": 1751,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          },
+          "now": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.069,
+            "span": 1751,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          }
+        },
+        "mobile": {
+          "pixels": 53,
+          "mean": 0.0068,
+          "old": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1504,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          },
+          "now": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1504,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          }
+        },
+        "checks": "Chrome mouse and touch, Tab focus, Enter, demo, pause, release, fixed organ contours, finite pose samples and console."
+      }
+    },
+    {
+      "version": 69,
+      "cycle": 12,
+      "title": "Through the turn",
+      "direction": "visual-style",
+      "hypothesis": "Foreshorten the arm sweep and the trailing sheath as he faces the viewer.",
+      "protect": "Keep the tip of the trail attached to the wrist.",
+      "opportunity": "The sheath and both hands swap sides in a frame when he turns.",
+      "outcome": "kept",
+      "featured": false,
+      "note": "His hands pass in front of the torso and the scabbard turns edge on. The chest emblem now stays on the jacket.",
+      "path": "versions/v69/index.html",
+      "date": "2026-12-15",
+      "tested": {
+        "against": 68,
+        "scene": "slash",
+        "frame": 9,
+        "stage": 1,
+        "desktop": {
+          "pixels": 8793,
+          "mean": 0.4417,
+          "old": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.069,
+            "span": 1751,
+            "air": 0.6250432286241839,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          },
+          "now": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.069,
+            "span": 1751,
+            "air": 0.6250432286241839,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          }
+        },
+        "mobile": {
+          "pixels": 2585,
+          "mean": 0.3266,
+          "old": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1504,
+            "air": 0.7666703053906181,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          },
+          "now": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1504,
+            "air": 0.7666703053906181,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          }
+        },
+        "checks": "Chrome mouse and touch, Tab focus, Enter, demo, pause, release, fixed organ contours, finite pose samples and console."
+      }
+    },
+    {
+      "version": 70,
+      "cycle": 12,
+      "title": "Carry through the combo",
+      "direction": "core-interaction",
+      "hypothesis": "Allow the previous stroke to reach its endpoint and carry its velocity into the next approach.",
+      "protect": "Every gesture must still cut from entry to exit.",
+      "opportunity": "A queued gesture can interrupt recoil and the outgoing movement before the seam is complete.",
+      "outcome": "kept",
+      "featured": true,
+      "note": "Rapid swipes share one motion. The alien finishes its response even as the samurai turns back.",
+      "path": "versions/v70/index.html",
+      "date": "2026-12-15",
+      "tested": {
+        "against": 69,
+        "scene": "chain",
+        "frame": 19,
+        "stage": 1,
+        "desktop": {
+          "pixels": 373888,
+          "mean": 17.8106,
+          "old": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.069,
+            "span": 1751,
+            "air": 0.8013619358817301,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          },
+          "now": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.069,
+            "span": 1751,
+            "air": 0.8013619358817301,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          }
+        },
+        "mobile": {
+          "pixels": 84588,
+          "mean": 11.7202,
+          "old": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1504,
+            "air": 0.9305473408870042,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          },
+          "now": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1504,
+            "air": 0.9305473408870042,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          }
+        },
+        "checks": "Chrome mouse and touch, Tab focus, Enter, demo, pause, release, fixed organ contours, finite pose samples and console."
+      }
+    },
+    {
+      "version": 71,
+      "cycle": 12,
+      "title": "One continuous return",
+      "direction": "polish",
+      "hypothesis": "Carry the airborne pose into a landing with continuous horizontal speed.",
+      "protect": "Keep the accented close-up on the final click.",
+      "opportunity": "The hips slow down before the skid and kick forward again on contact. The arms reset at takeoff.",
+      "outcome": "kept",
+      "featured": false,
+      "note": "The legs unfold into the slide. Speed bleeds away at contact and the hands settle with the body.",
+      "path": "versions/v71/index.html",
+      "date": "2026-12-15",
+      "tested": {
+        "against": 70,
+        "scene": "return",
+        "frame": 17,
+        "stage": 1,
+        "desktop": {
+          "pixels": 29629,
+          "mean": 1.6224,
+          "old": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.069,
+            "span": 1751,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          },
+          "now": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.069,
+            "span": 1751,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          }
+        },
+        "mobile": {
+          "pixels": 56527,
+          "mean": 7.3255,
+          "old": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1504,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          },
+          "now": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1504,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          }
+        },
+        "checks": "Chrome mouse and touch, Tab focus, Enter, demo, pause, release, fixed organ contours, finite pose samples and console."
+      }
+    },
+    {
+      "version": 72,
+      "cycle": 12,
+      "title": "Weight of the swing",
+      "direction": "visual-style",
+      "hypothesis": "Lead with the near shoulder, turn the rib cage through contact and let the free arm counterbalance.",
+      "protect": "Preserve the clean arc, direction change and quiet beat on the sheath.",
+      "opportunity": "The torso is still a rigid wedge as both shoulders arrive together.",
+      "outcome": "kept",
+      "featured": true,
+      "note": "The chest twists into the swing and the other arm trails a beat behind. The wrist and painted arc share the same joint positions.",
+      "path": "versions/v72/index.html",
+      "date": "2026-12-15",
+      "tested": {
+        "against": 71,
+        "scene": "slash",
+        "frame": 25,
+        "stage": 1,
+        "desktop": {
+          "pixels": 67658,
+          "mean": 4.3204,
+          "old": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.069,
+            "span": 1751,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          },
+          "now": {
+            "maxStep": 102.6,
+            "first": 15.7,
+            "last": 1.26,
+            "maxTurn": 0.069,
+            "span": 1751,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.3769742047632225
+          }
+        },
+        "mobile": {
+          "pixels": 19322,
+          "mean": 3.103,
+          "old": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1504,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          },
+          "now": {
+            "maxStep": 92.2,
+            "first": 18,
+            "last": 1.37,
+            "maxTurn": 0.072,
+            "span": 1504,
+            "air": 1,
+            "drawn": true,
+            "contact": 0.33871960276184926
+          }
+        },
+        "checks": "Chrome mouse and touch, Tab focus, Enter, demo, pause, release, fixed organ contours, finite pose samples and console."
+      }
+    },
+    {
+      "version": 73,
+      "cycle": null,
+      "title": "Quick draw",
+      "direction": "core-interaction",
+      "hypothesis": "Restore the original speed while keeping the joint animation and the six enemy reactions.",
+      "protect": "Fully sheathed hold, fixed cut geometry and the final click.",
+      "opportunity": "Long approaches and queued swipes made v72 feel slow. The extended sword swung free of the character.",
+      "outcome": "kept",
+      "featured": true,
+      "note": "Each swipe starts immediately. The samurai crosses in 122 ms with a short glint at his waist. The sheath clicks closed after the last slash.",
+      "path": "versions/v73/index.html",
+      "date": "2026-12-16",
+      "tested": {
+        "against": 72,
+        "scene": "demo",
+        "frame": 99,
+        "stage": 1,
+        "checks": "Movement and contact matched v36 across 90 samples per viewport. Three rapid releases, partial draw and click timing passed at simulated 30, 60 and 120 Hz."
+      }
+    },
+    {
+      "version": 74,
+      "cycle": null,
+      "title": "Suspended in time",
+      "direction": "core-interaction",
+      "outcome": "kept",
+      "featured": true,
+      "date": "2026-12-16",
+      "note": "The 122 ms dash now leads into one of five airborne finishes. Time stops around the samurai while the four-second countdown runs. Press to pause it and pull the camera closer. The angle and placement of your cut stay fixed.",
+      "tested": {
+        "against": 73,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Mouse, emulated touch, keyboard, pause, aim during recoil, still canvas, automatic return and immediate chained swipes at simulated 30, 60 and 120 Hz."
+      }
     }
   ],
   "reviews": {
@@ -1098,6 +3619,12 @@
     "3": "The ink close-up and crouch make anticipation readable on both screens. Scaling it to the full screen obscured play. More brightness would compete with the moving aim line. Explored core-interaction and visual-style and layout.",
     "4": "The luminous edge and recoil made each gesture much easier to follow. Fine strokes alone disappeared below the roof on phones, so sparks also follow the cutting line. Holding back the light at the click gives the later burst more weight. Explored visual-style and polish and core-interaction.",
     "5": "The red eclipse and small patrol craft changed the scale of the arena more than adding particles. Repeated round glows were getting busy. Staggering the trajectories separated the three rewards and the new seal finishes the result. Explored visual-style and polish and core-interaction and content and layout.",
-    "6": "The quick glance, shader warm-up and arrival title made the opening feel deliberate at both swipe speeds. Further bright overlays would get in the way. Keyboard aiming gives players another way to place precision cuts. Explored performance and core-interaction and polish and layout."
+    "6": "The quick glance, shader warm-up and arrival title made the opening feel deliberate at both swipe speeds. Further bright overlays would get in the way. Keyboard aiming gives players another way to place precision cuts. Explored performance and core-interaction and polish and layout.",
+    "7": "The distance-based approach removed the largest step. Contact timing kept the slash readable, while the longer suspension made it feel late. Camera easing makes the movement easier to track. Directions included core-interaction, polish, visual-style, layout.",
+    "8": "The bent leg poses and counterbalancing arms gave the hero weight. Keeping the tail in world space made changes of direction readable. Extra reflections on the hat added little. Directions included core-interaction, visual-style, polish.",
+    "9": "Linking the arc to the moving hand made a stronger difference than extra ghosts. The old spin reversed midway. A single leap with knee compression made the return easier to follow. Directions included visual-style, polish, core-interaction.",
+    "10": "The second drawing surface unlocked joint movement while preserving every cut. The head and wrist delays read most clearly on the heavy species. More small eye changes would be repetitive. Give the whole entrance weight next. Directions included core-interaction, visual-style, polish.",
+    "11": "Anchoring the giants and separating flight from walking mattered more than another idle wave. Soft drag and breathing add life up close. The opposite silhouette now needs foot contact and a better handoff from running to attacking. Directions included core-interaction, visual-style, polish.",
+    "12": "The biggest gains came from matching movement across the transitions between running, turning, striking and landing. Small costume details matter less than the sweep and opponent reaction. A future pass should try genuinely different movement for each enemy during anticipation. Directions included core-interaction, visual-style, polish."
   }
 }

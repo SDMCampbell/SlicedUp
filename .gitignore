@@ -1,3 +1,11 @@
 node_modules/
 test.wav
 .wrangler/
+
+# Local gameplay previews and comparison reels
+*.mp4
+*.m4v
+*.mov
+*.webm
+*.avi
+*.mkv

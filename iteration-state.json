@@ -8,19 +8,20 @@
       "1280x800",
       "390x844"
     ],
-    "min_directions_per_cycle": 2
+    "min_directions_per_cycle": 2,
+    "history_mode": "notes-only"
   },
-  "run_number": 1,
-  "run_start_version": 0,
-  "target_version": 36,
-  "last_completed_version": 36,
-  "strongest_version": 36,
+  "run_number": 2,
+  "run_start_version": 36,
+  "target_version": 74,
+  "last_completed_version": 74,
+  "strongest_version": 74,
   "in_progress_round": null,
-  "next_round_brief": "Start from v36. Keep the animated gaze clear of the targets, the sheathed hold, the click and the exact geometry of every cut. Test whether a species can react to a near miss without shifting the aim point, and whether players can follow three extractions at once on a small screen. Try an encounter in which a giant alien climbs into view from beneath the roof and wraps its limbs around the skyline.",
-  "last_cycle_review": "The quick glance, shader warm-up and arrival title made the opening feel deliberate at both swipe speeds. Further bright overlays would get in the way. Keyboard aiming gives players another way to place precision cuts. Explored performance and core-interaction and polish and layout.",
+  "next_round_brief": "Continue from v74. Record notes only in versions/timeline.json. Keep the 122 ms crossing, five finishes, anchored camera, suspended pose, countdown and final click. Explore reacting to close calls and improving readability on small screens.",
+  "last_cycle_review": "The biggest gains came from matching movement across the transitions between running, turning, striking and landing. Small costume details matter less than the sweep and opponent reaction. A future pass should try genuinely different movement for each enemy during anticipation. Directions included core-interaction, visual-style, polish.",
   "unverified": [
-    "v1–v36 tested in Chrome with emulated mobile touch. Physical phones and other browser engines were outside this run."
+    "Through v74, phone input was emulated in Chrome. Physical phones and other browser engines have not been tested."
   ],
-  "next_run_starting_brief": "Start from v36. Keep the animated gaze clear of the targets, the sheathed hold, the click and the exact geometry of every cut. Test whether a species can react to a near miss without shifting the aim point, and whether players can follow three extractions at once on a small screen. Try an encounter in which a giant alien climbs into view from beneath the roof and wraps its limbs around the skyline.",
-  "updated": "2026-12-15T05:08:53.715Z"
+  "next_run_starting_brief": "Continue from v74. Record notes only in versions/timeline.json. Keep the 122 ms crossing, five finishes, anchored camera, suspended pose, countdown and final click. Explore reacting to close calls and improving readability on small screens.",
+  "updated": "2026-12-16T00:38:26.497Z"
 }

@@ -99,7 +99,6 @@ function partition(lines){
 function assess(){
  carve=partition(cuts)
  broken=carve.broken
- autoAt=carve.ready?now+1.34:Infinity
 }
 function advice(plan){
  if(plan.broken.some(Boolean))return 'One of the organs was damaged. Keep your cuts outside its glowing edge.'

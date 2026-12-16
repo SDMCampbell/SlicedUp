@@ -129,81 +129,93 @@ function resize(){
  g.addColorStop(0,'#03041400');g.addColorStop(.68,'#0205133b');g.addColorStop(1,'#010312be');shade=g
 }
 const ink='#11182c',rim='#ffffff',red='#fd3048',cyan='#50faff'
-// A jointed silhouette. Angles are in world space so the tip follows the arc.
+// The dash crescent stays independent of the held prop, even during a flip.
 function fighter(p,t,ghost=false){
- let {x,y,angle=0,face=1,blade=PI+.18,run=0,low=0,air=0,sheath=0}=p
- c.save();c.translate(x,y);c.scale(face,1);c.rotate(angle)
+ let {x,y,angle=0,face=1,low=0,air=0,roll=0,guard=0}=p
+ c.save();c.translate(x,y);c.rotate(roll);c.scale(face,1);c.rotate(angle)
  let k=ghost?'#bc1738':'#090d20',r=ghost?'#ff5062':'#e8193b',hi=ghost?'#ff9199':'#ff5261'
- const coil=p.coil||0
- let swing=sin(t*18)*run,b=sin(t*3)*2,shoulder=-8-low*21-air*12,sy=-35+b+low*11
+ const coil=p.coil||0,side=p.side??1
+ const {sx:shoulder,sy,twist,handX,handY,backX,backY,blade,gap,width}=joints(p,t)
  if(!ghost){
   glow(4,1,113,'#ec1e4b',.31,88)
   for(let j=0;j<2;j++){
-   let end=59+12*j+13*sin(4*t+j),lift=7*sin(6*t+j)+14*air+12*coil
+   let end=(59+12*j+13*sin(4*t+j))*(.39+.61*side)
+   let lift=7*sin(6*t+j)+14*air+12*coil+18*(p.swing||0)+22*(1-side)
    shape([-7,-14,24,-11,end*.8,10-lift,end+15,14-lift,end-4,21-lift,end+8,28-lift,34,24-lift*.44,8,18],j?'#a3092a':'#4f0b29','#0b081a',2)
    line([14,8,end*.68,20-lift*.67,end+7,25-lift],j?'#ffb579':'#fa2942',1.45)
   }
  }
- // Trailing scarf strips
- for(let j=0;j<(ghost?1:2);j++){
-  let top=[],bottom=[],trim=[]
-  for(let i=0;i<=25;i++){
-   let u=i/25,a=shoulder+u*(ghost?52:171-j*38+air*62+36*coil),v=sy-3+sin(u*7-t*6+j)*u*12-28*u+u*j*36-22*air*u-coil*u*(42+26*cos(t*8-u*6+j))
-   trim.push(a,v+3*(1-u));top.push(a,v);bottom.unshift(a,v+(13-j*5)*(1-u**3)*(1+.18*cos(u*12+t*4)))
-  }
-  shape(top.concat(bottom),j?'#b51235':r);if(!j){line(top,hi,1.5);if(!ghost)line(trim,'#ffc494',.93)}
+ scarf(p,t,shoulder,sy,ghost)
+ boots(p,t,ghost)
+ sleevePose(shoulder+7+8*twist,sy+7-6*twist,backX,backY,true,ghost)
+ c.save();c.scale(width,1);c.translate(belt.x,belt.y);c.rotate(belt.angle)
+ rect(0,-4.5,belt.length,9,k)
+ rect(24,-4,belt.length-24,1.6,'#848da1')
+ rect(belt.length-3,-4.5,4,9,'#f4c783')
+ c.restore()
+ shape([shoulder-12,sy,shoulder+13+8*twist,sy-3-6*twist,22,-8,(39+12*air)*side,12,30,12,37,23,6,12,-18,19,-13,-5],r,k,2)
+ shape([shoulder-12,sy,shoulder-1,sy+5,3,1,-15,6],k);line([shoulder+10+8*twist,sy-6*twist,16,-11],hi,3)
+ if(!ghost){
+  line([shoulder+5,sy+8,6+twist*6,-14,13,-11],'#9c1236',3.2)
+  line([shoulder+12,sy+7-5*twist,10,-15],'#ff826e',1.35)
  }
- for(let j of [-1,1]){
-  let kx= j<0?-24-18*air-21*coil:22+9*low,ky=22-14*low-21*air
-  let fx=j*(30+17*low+9*coil)+swing*j*40,fy=61-low*21-26*air-max(0,cos(t*18)*j)*run*30
-  if(j>0)fy-=air*40
-  kx+=swing*j*24
-  line([0,-6,kx,ky,fx,fy-5],k,16)
-  line([kx-4,ky,fx-5,fy-8],'#3f4561',3)
-  shape([fx-8,fy-10,fx+7,fy-9,fx+10,fy,fx-18,fy],k)
-  line([fx-17,fy,fx+9,fy],'#909db4',1.5)
-  line([kx-7,ky+2,kx+7,ky-1],hi,3)
- }
- line([-10,2,99,-22],k,9);line([15,-7,96,-25],'#848da1',1.6)
- line([95,-25,97,-18],'#f4c783',4)
- shape([shoulder-12,sy,shoulder+13,sy-3,22,-8,55+12*air,12,30,12,37,23,6,12,-18,19,-13,-5],r,k,2)
- shape([shoulder-12,sy,shoulder-1,sy+5,3,1,-15,6],k);line([shoulder+10,sy,16,-11],hi,3)
  line([-15,0,19,-6],k,8);line([-13,-2,15,-7],'#f38b80',1.5)
- let hx=shoulder-3,hy=sy-17
+ let hx=shoulder-3*side,hy=sy-17
+ c.save()
+ c.translate(hx,hy);c.rotate(-angle*.74+.11*coil-.12*(p.swing||0))
+ c.translate(-hx,-hy)
  if(coil){
   c.save();c.translate(hx,hy)
   glow(0,3,80,'#ff0f35',coil*.7,7)
   line([-57,5,-6,2,24,2],alpha('#ff3f52',coil*.85),1.4)
   c.restore()
  }
- disk(hx,hy,14,k);line([hx-14,hy+3,hx-5,hy+2],rim,2.5);if(!ghost)glow(hx-11,hy+3,20,red,.64,3)
+ disk(hx,hy,14,k);line([hx-5-9*side,hy+3,hx+5-10*side,hy+2],rim,2.5);if(!ghost)glow(hx-11*side,hy+3,20,red,.64,3)
+ c.save();c.translate(hx,hy)
+ c.rotate(.055*sin(t*3)+air*.084*sin((p.pass||0)*PI*2))
+ c.translate(-hx,-hy)
  shape([hx-36,hy-1,hx-4,hy-21,hx+38,hy-5,hx+23,hy+1,hx-8,hy-2],k)
  line([hx-36,hy-1,hx-4,hy-21,hx+38,hy-5],'#a3b4d3',1.5)
  line([hx-34,hy-1,hx+34,hy-5],hi,2)
+ c.restore()
  line([hx-11,hy+14,hx+15,hy+9],r,8)
  if(!ghost){
-  line([hx-29,hy-5,hx-4,hy-21,hx+13,hy-14],'#ecf6ff',1.8)
+  line([hx-3,hy+9,hx+7,hy+5],r,4)
   line([hx-8,hy+11,hx+13,hy+7],'#ff9a76',1.7)
-  line([hx+15,hy+13,18,-9,33,-2],'#ffc393',1.6)
-  disk(9,-16,4.6,k);ring(9,-16,3.6,'#ffc587',1.2)
-  line([7,-14,11,-18],rim,1.2)
  }
- let handX=mix(shoulder-25-air*7,-22,sheath),handY=mix(-9-9*air,5,sheath)
- line([shoulder+1,sy+8,shoulder-8,-14,handX,handY],k,11)
- line([shoulder,sy+6,shoulder-9,-16],hi,6)
- if(sheath>=.999){
-  // The grip continues along the sheath axis. No exposed blade or tip glow.
-  c.translate(-13,3);c.rotate(-.22)
-  rect(-37,-3.5,36,7,k)
-  for(let j=0;j<5;j++)line([-35+j*6,2,-31+j*6,-3],hi,2)
-  rect(-4,-10,4,20,'#ffce89');rect(1,-5,4,10,'#d2985d')
-  c.restore();return
+ c.restore()
+ if(!ghost){
+  const pin=shoulder*.4+9*side,py=sy*.43
+  line([shoulder+8,sy+1,pin,py,17*side,-5],'#ffc393',1.6)
+  disk(pin,py,4.6,k);ring(pin,py,3.6,'#ffc587',1.2)
+  line([pin-2,py+2,pin+2,py-2],rim,1.2)
  }
- c.translate(handX,handY);c.rotate((face===1?blade:PI-blade)-angle)
- line([-23,0,5,0],k,6);line([-20,0,4,0],'#aab1c8',2)
- line([6,-9,6,9],k,5);line([7,-8,7,8],'#ffbe92',2)
- c.scale(1-sheath,1)
- shape([8,-2,73,-2,105,-7,96,-3,75,1,8,3],ghost?'#ff6175':'#f6fbff')
- if(!ghost){glow(66,0,69,'#9cfbff',.38,8);star(93,-4,8+4*sin(t*5))}
+ // Keep the short glint readable when the elbow crosses the waist.
+ sleevePose(shoulder-4,sy+6,handX,handY,false,ghost,1.8*guard-1)
+ c.save();c.scale(width,1);c.translate(belt.x,belt.y);c.rotate(belt.angle)
+ rect(0,-5,17,10,k)
+ rect(0,-5,3,10,'#d2985d')
+ c.restore()
+ // Anchor the art to the leading glove, including the on-edge turn.
+ c.save();c.translate(handX,handY);c.scale(width,1);c.rotate(blade);c.translate(11,0)
+ if(gap>0){
+  const tip=guard*7
+  shape([0,-2.6,gap*.7,-2.6,gap,-2.6-tip,gap-tip,2.6-tip*.4,gap*.7,2.6,0,2.6],ghost?'#ff6175':'#a9c4e4')
+  line([0,-1.7,gap*.7,-1.7,gap,-1.7-tip],rim,1.7)
+  if(!ghost){
+   glow(gap*.5,0,gap+5,'#b6edff',.4,6)
+   if(guard>.7)star(gap-4,-tip,17*smooth((guard-.7)/.3),rim,.13)
+  }
+ }
+ rect(-37,-3.5,36,7,k)
+ for(let j=0;j<5;j++)line([-35+j*6,2,-31+j*6,-3],hi,2)
+ rect(-4,-10,4,20,'#ffce89')
+ c.restore()
+ if(guard>0){
+  const size=smooth(guard)*6.6
+  disk(backX,backY,size,k)
+  disk(backX-1,backY-size*.39,size*.43,'#565575')
+ }
+ disk(handX,handY,5.7,k)
  c.restore()
 }
