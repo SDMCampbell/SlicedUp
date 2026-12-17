@@ -15,6 +15,11 @@ function sleeve(flip){
  line([144,-62,270,-167,367,-192],'#ff7e82',4)
  shape([136,-80,204,-120,280,-10,224,30],black,edge,3)
  line([192,-103,251,-4,219,11],'#a42640',8)
+ glove()
+ c.restore()
+}
+function glove(){
+ const black='#080b19'
  // Segmented glove around the grip.
  shape([49,-10,59,-65,100,-94,143,-88,191,-61,224,-12,208,36,101,37],black,black,6)
  shape([68,-51,111,-87,161,-80,204,-37,126,-54],'#333c59')
@@ -31,6 +36,122 @@ function sleeve(flip){
  shape([151,-73,123,-86,76,-77,34,-48,26,-25,45,-15,96,-37,127,-39],black,black,4)
  shape([140,-73,111,-81,77,-72,36,-44,64,-39,110,-57],'#3b465e')
  line([36,-44,78,-74,110,-82],'#8994ab',2)
+}
+
+// The hands, guard, scabbard and light all move on one axis in torso space.
+function raiseSword(p,u){
+ const t=u-clickAt,up=smooth((u-.34)/.36)*(1-smooth((t-.28)/.38))
+ const slide=smooth((u-.62)/.49),catchUp=smooth((t+.064)/.064)
+ const recoil=t<0?0:sin(36*t)*Math.exp(-14*t)
+ // Lift both hands apart, check the slide, then close the last gap on the click.
+ const reach=mix(belt.length*drawFraction,33,smooth((u-.34)/.28))
+ p.sheath=1-mix(reach,5.6,slide)*(1-catchUp)/belt.length
+ p.angle+=up*(.08-.075*slide+.055*recoil)
+ p.coil=up*(.32+.38*slide)
+ p.seal={
+  t,up,
+  x:mix(belt.x,3-16*slide-3*catchUp+1.8*recoil,up),
+  y:mix(belt.y,-14-3*slide+2*catchUp-1.5*recoil,up),
+  a:mix(belt.angle,.41-.09*slide+.056*recoil,up)
+ }
+}
+function sealPoint(p){
+ const {x,y}=p.seal
+ return [p.x+x*cos(p.angle)-y*sin(p.angle),p.y+x*sin(p.angle)+y*cos(p.angle)]
+}
+// Follow the landing, move in on the raised sword, then open the frame
+// before the first cut lights up. Frame size comes from the shorter axis.
+function frameSheath(u){
+ const from=cam.departure,t=u-clickAt
+ const land=smooth(u/.34),push=smooth((u-.31)/.55)
+ const hold=smooth((u-.75)/.54),out=smooth((t-.12)/.51)
+ const punch=t<0?0:.055*Math.exp(-t*17)
+ const near=min(viewW/161,viewH/103)/scale
+ const zoom=pow(near/1.1*(.8+.2*hold+punch),push)
+ const forward=mix(from.z,1.1,land)*zoom,end=review?1.055:1.045
+ const z=forward*pow(end/forward,out)
+ const wide=compact()?66:195
+ const x=mix(from.x,home()-wide,land),y=mix(from.y,-224,land)
+ // Retain a little screen space on the hilt side through the push.
+ const dx=mix(x-home(),-20,push)
+ const cx=home()+dx/zoom-16*push
+ const cy=mix(y,-96,push)
+ const r=mix(mix(from.r,.042,land),-.082,push)
+ // Scale the pan with the widening field of view so the hands remain in frame.
+ const pan=out*end/z
+ frameShot(mix(cx,review?26:wide,pan),mix(cy,review?-303:-283,pan),z,mix(r,review?-.092:-.036,out))
+}
+// Keep the silhouette readable against a claw or an illuminated cut on narrow screens.
+function shadeSeal(p){
+ const [x,y]=sealPoint(p),{up,t}=p.seal
+ const shadow=up*(1-smooth((t+.035)/.28))
+ glow(x,y-16,208,'#07091b',shadow*.83,182)
+ glow(x+22,y-29,88,'#8652a1',shadow*.32,69)
+ if(t>0)glow(x,-1,104,'#ff7740',1-smooth(t/.36),9)
+}
+function drawSeal(p,gap){
+ const {x,y,a,t,up}=p.seal
+ const ink='#060917',gold=grad(-5,5,'#874124','#ffe5a1','#fffbea','#c57534','#65321c')
+ c.save();c.translate(x,y);c.rotate(a)
+ // Lacquer and the cord just beyond the fingers.
+ rect(0,-5,110,10,ink)
+ rect(0,-4.6,108,9.1,grad(-5,5,'#afc2ed','#2b3657','#080e20','#190a20','#8f2945'))
+ line([28,-3.2,100,-3.2],'#889ccc',.48)
+ rect(0,-5.5,4.5,11,gold);rect(1.25,-5.5,.69,11,ink)
+ rect(105,-4.65,4.5,9.3,gold)
+ for(let i=0;i<7;i++){
+  const d=26+i*2.2
+  shape([d,-4.8,d+1.8,-4.8,d+.1,4.8,d-1.7,4.8],grad(-5,5,'#ff8383','#dc1437','#460924','#b22c43'))
+ }
+ rect(43,-5,1.35,10,gold)
+ // The guard and wrapped hilt move in from the left as the right hand
+ // guides the mouth onto the blade. The exposed edge ends exactly at x=0.
+ c.save();c.translate(-gap,0)
+ if(gap>0){
+  rect(0,-2.6,gap,5.2,grad(-2.6,2.6,'#ffffff','#a2d6ff','#476198','#cdfaff'))
+  rect(0,1.65,gap,.84,'#fffff6')
+ }
+ rect(-38,-4,35,8,ink);rect(-37,-3.5,31,7,'#af1931')
+ for(let i=0;i<7;i++){
+  const k=-37+i*4.3
+  shape([k,-3.6,k+2.8,-3.6,k+7,3.6,k+4,3.6],ink)
+  line([k,3.5,k+4.4,-3.5],'#424968',1.25)
+ }
+ rect(-38,-4,2.7,8,gold)
+ shape([-6,-6,-5,-10,-2,-10,-.8,-8,-.8,9,-3,10,-5,9,-6,6],grad(-10,10,'#ffc87c','#505571','#090b1c','#381626','#d99551'),ink,.9)
+ line([-4,-9,-4,9],'#ffd689',.48)
+ rect(-1.65,-5.1,1.65,10.2,gold)
+ c.save();c.translate(-3,1.3);c.scale(-.084,.098);glove();c.restore()
+ c.restore()
+ c.save();c.translate(2,1.3);c.scale(.094,.098);glove();c.restore()
+ if(t<0){
+  const shine=up*(.38+.62*smooth((t+.34)/.26))
+  glow(-gap*.5,0,32,'#85ccff',shine,7)
+  star(-gap,-2,(3+6*shine)*up,rim,.16)
+  const charge=smooth((t+.095)/.093)
+  glow(-gap*.5,0,5,'#fffad1',charge,24)
+ }else if(t<.46){
+  const power=1-smooth(t/.38),core=1-smooth((t-.022)/.12)
+  c.globalCompositeOperation='lighter'
+  // A thin jet along the meeting faces of the fittings spreads into a flare.
+  shape([0,-88*core,1.3*core,0,0,86*core,-1.3*core,0],alpha('#fffce3',core))
+  glow(0,0,6,'#ffcb66',core,84)
+  for(let i=0;i<24;i++){
+   const a=i*2.4,life=clamp(t/(.22+.061*(i%5)))
+   const reach=35+11*(i%8),r=reach*ease(life)
+   const s=r-(3+i%9)*(1-life)
+   const dx=cos(a),dy=sin(a),fall=life*life*18
+   line([s*dx,s*dy+fall,r*dx,r*dy+fall],alpha(i%3?'#ffab4d':'#fff4ce',1-life),.4+.45*(1-life))
+  }
+  glow(0,0,71,'#ff4a16',power*.84)
+  glow(0,0,35,'#ffb85d',core)
+  c.rotate(-.31)
+  glow(0,0,199,'#ffc067',power,4+4*core)
+  shape([-168*power,0,0,-1.5*power,168*power,0,0,1.5*power],alpha('#fffadc',power))
+  star(0,0,40*power+22*core,'#fff9d3',.22)
+  star(0,0,28*power,'#ffd491',1.74)
+  ring(0,0,6+53*ease(t/.27),alpha('#ffd889',core),.7)
+ }
  c.restore()
 }
 function closeUp(u){

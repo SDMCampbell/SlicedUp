@@ -1,11 +1,11 @@
 // Layered Web Audio foley. All transients use the audio clock.
-let ac,master,airBus,noiseBank,muted=false,offline=false
+let ac,master,airBus,noiseBank,gameMix,muted=false,offline=false
 function audioTime(){return offline?now:ac.currentTime}
 function enableAudio(context){
  if(!ac){
   if(!context&&!window.AudioContext)return
   ac=context||new AudioContext({latencyHint:'interactive'})
-  const limiter=ac.createDynamicsCompressor()
+  const limiter=gameMix=ac.createDynamicsCompressor()
   limiter.threshold.value=-11;limiter.ratio.value=7;limiter.attack.value=.002;limiter.release.value=.16
   master=ac.createGain();master.gain.value=.84;master.connect(limiter).connect(ac.destination)
   noiseBank=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate)
@@ -114,13 +114,30 @@ function roofWind(freeze=false){
  airBus.gain.setTargetAtTime(1,t,.025)
  if(freeze)airBus.gain.setTargetAtTime(.015,t+.17,.087)
 }
-function cutSound(n,bad,count){
+function cutSound(l,bad,near){
  roofWind(true)
- let f=bad?505:[1070,1190,1355,1510,1240][(n-1)%5]
+ if(review?.speed===1&&l.detail){rush(.16,.41);return}
+ if(!l.rift){rush(.23,.54);return}
+ if(l.shellHits?.length){
+  const at=min(...l.shellHits.map(h=>h.at))
+  const gain=min(1,.48+l.shellHits.length*.12)
+  noise(8200,1280,1.8,.049,.53*gain,at)
+  soundTone(2130,410,.064,.087*gain,at,.001,'triangle')
+  noise(3480,1720,3.4,.033,.31*gain,at+.012)
+ }
+ let f=bad?505:[1070,1190,1355,1510,1240][l.index%5]
  rush(.26,.66);steel(f,.094,.073);thud(.58,.086);noise(1120,255,.44,.43,.82,.082,.013);noise(4900,901,1,.82,.32,.098,.026)
  noise(9300,1253,.68,.27,.56,.061);noise(4000,7100,.56,.13,.33,.01,.037)
  soundTone(645,54,.17,.17,.07,.007,'triangle')
- if(count)steel(f*1.68,.063,.093)
+ // Low, short tear under the steel, then two small upward liquid pops.
+ const {at,strength}=l.rift
+ noise(1730,156,1.6,.153,.82*strength,at,.001)
+ noise(530,122,.86,.17,.62*strength,at+.009)
+ for(const [dt,hz] of [[.037,390],[.078,625]]){
+  soundTone(hz,hz*2.24,.058,.086*strength,at+dt,.0016)
+  noise(2900,810,2,.063,.27*strength,at+dt)
+ }
+ if(near)steel(f*1.68,.063,.093)
  if(bad)noise(3000,150,.7,.84,.7,.11)
 }
 function slideSound(){
@@ -165,4 +182,35 @@ function finalSound(){
 }
 function collectSound(){
  rush(.62,.43);steel(891,.09);steel(1340,.086,.104);steel(1782,.056,.65);thud(.49,.66);noise(7350,970,.48,.57,.42,.53,.11)
+}
+
+function counterTone(q,event){
+ const pitch=q.pitch||(q.arm?117:392)
+ if(event==='load'){
+  soundTone(pitch*.52,pitch,.52,.069,0,.087,'triangle')
+  noise(q.arm?141:800,q.arm?790:4200,3,.51,.18,0,.07)
+ }else if(event==='warn'){
+  for(const dt of [0,.125])soundTone(pitch*1.5,pitch*2,.19,.072,dt,.016,'triangle')
+ }else if(event==='interrupt'){
+  soundTone(1230,240,.29,.095,.027)
+  noise(5400,650,2,.31,.18)
+ }else{
+  if(q.move){
+   const high=pitch>200
+   const voices={chime:4,lull:3,shear:2,spike:3,gale:5,silk:3,hook:2,tide:4,nova:2,prism:3}
+   for(let i=0;i<voices[q.move];i++){
+    const offset=i*(high?.052:.03)
+    soundTone(pitch*(high?2:1.4)*(1+i*.28),pitch*(high?.84:.26),high?.56:.34,.075,offset,.009,high?'sine':'triangle')
+    noise(high?5600:1260,high?940:120,1.3,.41,.14,offset)
+   }
+  }else if(q.arm)for(const dt of [0,.027,.054])noise(6130,195,.88,.29,.31,dt)
+  else{
+   soundTone(1810,91,.39,.096,0,.012,'triangle')
+   noise(4710,284,1.4,.56,.42)
+  }
+  if(event==='hit'){
+   thud(.49)
+   for(const hz of [693,1143,2740])soundTone(hz,hz*.54,.32,.054,.014)
+  }
+ }
 }

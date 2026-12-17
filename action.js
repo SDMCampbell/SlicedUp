@@ -15,13 +15,20 @@ function cutTexture(){
  const seams=surface(alien.width,alien.height)
  c=alienLayer(seams)
  for(let l of cuts){
-  let a=[...l.pos(-800),...l.pos(800)]
-  line(a,'#ff6a0e55',44);line(a,'#ff8e35',13);line(a,'#ffdf9b',8);line(a,'#fffadc',4)
+  let a=l.material?[...l.material[0].a,...l.material.flatMap(m=>m.b)]:l.half?[...l.a,...l.b]:[...l.pos(-800),...l.pos(800)]
+  if(spill)paintCutEdge(l,a)
+  else{
+   line(a,'#ff6a0e55',44);line(a,'#ff8e35',13);line(a,'#ffdf9b',8);line(a,'#fffadc',4)
+  }
  }
  const layers=surface(alien.width,alien.height)
  c=alienLayer(layers)
- drawAlien()
- organs.forEach((_,i)=>drawOrgan(i,sceneTime))
+ const state=injuryState()
+ if(reacting(state)){
+  paintInjured(injuryLayer,state,false,injuryTime+1)
+  c.drawImage(injuryLayer,-450,-705,900,735)
+ }else drawAlien()
+ organs.forEach((_,i)=>drawOrgan(i,sceneTime,injuryTime+1))
  c.globalCompositeOperation='source-atop'
  c.drawImage(seams,-450,-705,900,735)
  c=saved
@@ -31,30 +38,58 @@ function* explode(){
  // Use the exact regions tested during aim. Never add decorative fractures.
  cutouts=[]
  const texture=cutTexture()
+ const centers=organs.map((_,i)=>organForm(i,injuryTime+1).center)
+ let occupiedAt=solid
+ if(reacting(injuryState())){
+  mask.clearRect(0,0,900,735)
+  mask.drawImage(texture,0,0,900,735)
+  const image=mask.getImageData(0,0,900,735).data
+  occupiedAt=([x,y])=>x>=-450&&x<450&&y>=-705&&y<30&&image[(floor(x+450)+floor(y+705)*900)*4+3]>96
+ }
+ if(spill)bindSpill(occupiedAt)
+ if(softness()&&injuryState()?.loose.length)prepareTorso(texture,occupiedAt)
  yield
- for(let {poly:p,salvage} of carve.cells){
+ for(let cell of spill?spill.cells:carve.cells){
+  const {poly:p,holes=[],salvage}=cell
   let xs=p.map(a=>a[0]),ys=p.map(a=>a[1])
   let x=min(...xs),y=min(...ys),w=max(...xs)-x,h=max(...ys)-y
   if(w*h<1)continue
-  const occupied=contactProfile(p,y,y+h)
+  const occupied=contactProfile(p,y,y+h,occupiedAt)
   if(!occupied.length)continue
   let tile=surface(w*1.4,h*1.4),g=tile.getContext('2d')
   g.scale(1.4,1.4);g.translate(-x,-y)
   g.beginPath();for(let [a,b] of p)g.lineTo(a,b)
-  g.clip();g.drawImage(texture,-450,-705,900,735)
+  for(const hole of holes){
+   g.moveTo(...hole[0]);for(const p of hole)g.lineTo(...p)
+   g.closePath()
+  }
+  g.clip('evenodd');g.drawImage(texture,-450,-705,900,735)
   let u=occupied.reduce((a,b)=>a+b[0],0)/occupied.length,v=occupied.reduce((a,b)=>a+b[1],0)/occupied.length
   if(salvage!==undefined){
-   let [cx,cy]=organs[salvage]
+   let [cx,cy]=centers[salvage]
    cutouts.push({tile,w,h,dx:x-cx,dy:y-cy,x:cx,y:cy,poly:p.map(([a,b])=>[a-cx,b-cy]).flat(),id:salvage})
-  }else chunks.push({tile,w,h,dx:x-u,dy:y-v,x:u,y:v,bounds:occupied.map(([a,b])=>[a-u,b-v]),
-    vx:u*1.63+random()*220-110,vy:(v+320)*.71-114-random()*295,r:0,spin:(random()-.5)*7,rest:false,bounces:0})
+   if(spill)spill.bodies.set(cell,{piece:cutouts.at(-1),u:cx,v:cy})
+  }else{
+   const impulse=breakImpulse(p,u,v)
+   const piece={tile,w,h,dx:x-u,dy:y-v,x:u,y:v,bounds:occupied.map(([a,b])=>[a-u,b-v]),...impulse,r:0,rest:false,bounces:0}
+   if(softness()){
+    const columns=contactProfile(p.map(([x,y])=>[y,x]),x,x+w,([y,x])=>occupiedAt([x,y]))
+    const outline=piece.bounds.concat(columns.map(([y,x])=>[x-u,y-v]))
+    makeMesh(piece,outline,(x,y)=>{
+     const point=[x+u,y+v]
+     return occupiedAt(point)&&containsPoint(p,point)&&!holes.some(h=>containsPoint(h,point))
+    })
+   }
+   if(spill)spill.bodies.set(cell,{piece,u,v})
+   chunks.push(piece)
+  }
   yield
  }
 }
 function debris(dt,u){
  let d=dt*mix(.22,1.28,smooth((u-.27)/.79))
  for(let b of chunks){
-  if(b.rest)continue
+  if(b.rest||b.mesh)continue
   b.x+=b.vx*d;b.vy+=1610*d;b.y+=b.vy*d;b.r+=b.spin*d
   let low=-Infinity,lever,cs=cos(b.r),sn=sin(b.r)
   for(let [x,y] of b.bounds){
@@ -64,7 +99,11 @@ function debris(dt,u){
   if(b.y+low>0){
    b.y=-low
    if(b.vy+lever*b.spin>90&&b.bounces<3){
-    if(b.vy>360){puff(b.x+lever,-3,10,.65);burst(b.x+lever,-8,10,.52);thud(.055)}
+    // Group impacts from the hundreds of shards landing together.
+    if(b.vy>360&&(!storm||now>=storm.nextBounce)){
+     if(storm)storm.nextBounce=now+.048
+     puff(b.x+lever,-3,10,.65);burst(b.x+lever,-8,10,.52);thud(.055)
+    }
     b.spin=.5*b.spin-clamp(lever*.033,-2,2)
     b.vy=-abs(b.vy)*.26;b.vx*=.63;b.bounces++
    }else b.rest=true
@@ -131,10 +170,10 @@ function strikeSparks(l){
  if(!l.spans.length)return
  const {along}=contactAt(l,dash.hit)
  const [x,y]=l.pos(along)
- burst(x,y,14,.79,bio)
- burst(...l.pos(l.spans[0][0]),9,.63,bio)
+ burst(x,y,8,.79)
+ burst(...l.pos(l.spans[0][0]),5,.63)
  // A fast spray follows the swipe. A few longer-lived flecks hang in the air.
- for(let i=0;i<22;i++){
+ for(let i=0;i<15;i++){
   const a=l.theta+(random()-.5)*1.36+(i%5===0?PI:0)
   const v=280+random()*1150
   chips.push({x,y,speed:.54,t:l.time+dash.hit,d:.27+random()*.71,
@@ -158,6 +197,7 @@ function contactLight(l,age,along){
 }
 function beam(l,age,fire=false){
  let a=fire?-1770:-368,b=fire?1770:368,fade=fire?1-smooth(age/.56):1-smooth(age/.37)
+ if(l.half){a=-l.half;b=l.half}
  let bright=fire?fade:.08+.92*fade
  if(fire&&fade<.01)return
  c.save();c.translate(...l.center);c.rotate(l.theta)
@@ -169,7 +209,7 @@ function beam(l,age,fire=false){
  for(let x of [a,b])rect(x,-6,1.6,12,'#fff3f3')
  c.restore()
 }
-function scars(){
+function scars(woundsOnly,state){
  let u=now-finAt
  for(let l of cuts){
   const age=sceneTime-l.time
@@ -181,22 +221,34 @@ function scars(){
    c.beginPath();c.rect(-980,-1050,contact.head+995,2100);c.clip()
    c.rotate(-l.theta);c.translate(-l.center[0],-l.center[1])
   }
-  if(mode==='return'&&u>clickAt){
-   line([...l.pos(-395),...l.pos(395)],'#ff1d41',2)
-   if(l.burn!==undefined)beam(l,now-l.burn,true)
-  }else if(age<.23)beam(l,age)
-  else{
+  if(l.material&&age>.071&&woundsOnly!==false){
+   for(const w of l.wounds)lips(l,w,opening(l,w))
+  }else if(age>.102&&woundsOnly!==false){
    c.save();c.translate(...l.center);c.rotate(l.theta)
-   const heat=1-smooth((age-.23)/.48)
-   for(let [a,b] of l.spans){
-    const len=b-a
-    rect(a,-3,len,6,'#180e27')
-    glow(a+len*.5,0,len*.66,bio,.54,8+heat*11)
-    rect(a,-1.45,len,2.9,bio)
-    rect(a,-.8,len,1.6,rim)
+   const heat=1-smooth((age-.19)/.46)
+   for(const w of l.wounds){
+    const {a,b}=w,len=b-a,open=opening(l,w),wide=smooth((open-.23)/.35)
+    if(open>.28&&len>22)membrane(l,w,open)
+    else rect(a,-2.7,len,5.4,'#180e27')
+    glow(w.mid,0,len*.66,bio,.52-.35*wide,8+heat*11)
+    rect(a,-1.25,len,2.5,alpha(bio,1-.78*wide))
+    rect(a,-.67,len,1.34,alpha(rim,1-.57*wide))
     const t=(sceneTime*.63+l.index*.21)%1
     if(len>84)glow(mix(a,b,t),0,27,rim,sin(PI*t),4)
    }
+   c.restore()
+  }
+  if(woundsOnly){
+   if(clipping)c.restore()
+   if(l.index===state.eye?.index)shieldScars(state)
+   continue
+  }
+  if(mode==='return'&&u>clickAt){
+   line(l.half?[...l.a,...l.b]:[...l.pos(-395),...l.pos(395)],'#ff1d41',2)
+   if(l.burn!==undefined)beam(l,now-l.burn,true)
+  }else if(age<.23){
+   c.save();c.globalAlpha=1-smooth((age-.115)/.115)
+   beam(l,age)
    c.restore()
   }
   for(let p of l.crosses){glow(...p,48,'#ffbbb5',.73);star(...p,11+39*(1-ease(age/.51)),rim,l.theta)}
@@ -220,7 +272,7 @@ function drawAim(){
     star(x,y,17+4*sin(sceneTime*14),'#fff8c0',l.theta)
    }
    drawRegions(plan,true)
-   for(let i=0;i<targets.length;i++)if(touches(l,targets[i]))shape(targets[i].flat(),'#ff203aa8',red,4)
+   for(const outline of targetOutlines())if(touches(l,outline))shape(outline.flat(),'#ff203aa8',red,4)
    c.save();c.translate(...l.center);c.rotate(l.theta)
    const run=(sceneTime*1.7%1)*680-340
    glow(0,0,466,col,.28,9)
@@ -265,6 +317,7 @@ function sweep(l){
   let cx=mix(l.a[0],l.b[0],travel),cy=mix(l.a[1],l.b[1],travel)
   let theta=l.theta+l.sign*(-3.72+4.97*t)
   let radius=(98+238*sin(PI*t)**.7+42*travel)*(.5+.5*ease(q*4))
+  if(l.half)radius*=clamp(l.half/224,.47,1)
   let wide=(.19+.73*sin(PI*t)**.82)*ease(q*4)
   let point=(d,offset=0)=>[cx+cos(theta+offset)*d,cy+sin(theta+offset)*d]
   tip=point(radius)
@@ -327,7 +380,7 @@ function atmosphere(){
   c.restore()
  }
  c.drawImage(haze,245-1500,-740)
- let factor=mode==='focus'?ease((now-focusAt)/.28):mode==='return'?1-smooth((now-finAt-clickAt+.13)/.15):0
+ let factor=mode==='focus'?ease((now-focusAt)/.28):mode==='barrage'?1:mode==='return'?1-smooth((now-finAt-clickAt+.13)/.15):0
  if(factor)rect(-1510,-1400,3400,1400,alpha('#05040d',factor*.68))
  const suspended=mode==='focus',stroke=cuts.at(-1)
  let t=clock+sceneTime*.22
@@ -374,7 +427,7 @@ function ground(w,h,s){
  }
 }
 function collected(u){
- for(let {tile,w,h,dx,dy,x,y,poly,id} of cutouts){
+ for(let {tile,w,h,dx,dy,x,y,poly,id,tilt=0} of cutouts){
   let lift=smooth((u-.19)/.93),peel=smooth((u-.94)/.42),v=smooth((u-1.36-id*.077)/(.69-id*.077))
   if(result&&u>1.12&&u<2.24){
    const t=(u-1.12)/1.12
@@ -413,7 +466,7 @@ function collected(u){
     disk(a,b+22*sin(j*2.24+u*22),2.5*k,light)
    }
   }
-  c.save();c.translate(...at(v));c.rotate((id%2?-1:1)*(.16*lift+v*TAU))
+  c.save();c.translate(...at(v));c.rotate(tilt*(1-lift)+(id%2?-1:1)*(.16*lift+v*TAU))
   let size=(1+lift*.22+peel*.18)*(1-v*.92)
   c.scale(size,size)
   glow(0,0,142,light,.6)
@@ -426,7 +479,8 @@ function collected(u){
   }
   if(peel>0){
    c.globalAlpha=peel
-   c.translate(-organs[id][0],-organs[id][1])
+   const origin=organForm(id).center
+   c.translate(-origin[0],-origin[1])
    drawOrgan(id,sceneTime)
   }
   c.restore()
@@ -450,16 +504,23 @@ function stamp(u){
 // HUD, so even rain, reflections and afterimages can stay pixel-still.
 let heldFrame=null
 function render(){
+ counterHud()
+ if(mode==='menu'){menuScene();return}
  const current=cuts.at(-1)
- if(mode==='focus'&&current&&!aim&&now-current.releasedAt>=.82){
-  if(heldFrame?.stroke===current&&heldFrame.world===world)return
-  heldFrame={stroke:current,world}
+ if(mode==='focus'&&current&&!aim&&now-current.releasedAt>=.82&&!counter&&!injuryMoving()){
+  if(heldFrame?.stroke===current&&heldFrame.world===world&&heldFrame.cursor===cursor)return
+  heldFrame={stroke:current,world,cursor}
  }else heldFrame=null
  const w=world.width,h=world.height,s=ratio*scale*cam.z
  c=world.getContext('2d',{alpha:false})
  c.setTransform(s,0,0,s,w/2-cam.x*s,h/2-cam.y*s)
  let u=now-finAt,post=u-breakAt,age=current?sceneTime-current.time:Infinity
- if(mode==='impact'){
+ const state=visibleInjury(),hurt=reacting(state)&&!storm?.skin
+ const entrance=arriving()
+ const lowLanding=!entrance&&!freeAngle()&&hero.y>-102&&(mode==='focus'||mode==='return'&&u<.34)
+ const detail=studyFrame()
+ if(detail)detailBackdrop(detail,state)
+ else if(mode==='impact'&&!storm){
   rect(-3500,-2200,7500,4400,'#050409')
   c.save();c.translate(offsetX,0)
   c.save()
@@ -471,36 +532,71 @@ function render(){
    shape([x,0,1800,y,1800,-y-.2],j%7?'#c3012b':'#fff3e4')
   }
   c.restore()
-  drawAlien()
+  if(hurt)drawLoose(state,injuryPose(state),injuryTime)
+  c.save()
+  if(hurt){
+   useMatrix(collapseFrame(state))
+   paintInjured(recoilLayer,state,false)
+   c.drawImage(recoilLayer,-450,-705,900,735)
+  }else drawAlien()
   for(let l of cuts){
    c.save();c.translate(...l.center);c.rotate(l.theta)
-   shape([-1700,0,-22,-24,1600,0,0,24],'#fb1639')
-   rect(-1700,-6,3400,12,rim)
+   const length=l.half||1700
+   shape([-length,0,-22,-24,l.half||1600,0,0,24],'#fb1639')
+   rect(-length,-6,2*length,12,rim)
    for(const [a,b] of l.spans)if(b-a>52){
     star(a,0,55*(1-u),rim,.33)
     star(b,0,64*(1-u),rim,.12)
    }
    c.restore()
   }
+  c.restore()
+  if(hurt)drawLoose(state,injuryPose(state),injuryTime,true)
   fighter(hero,sceneTime);stamp(post);c.restore()
  }else{
   atmosphere()
   c.save();c.translate(offsetX,0)
+  if(hurt)drawLoose(state,injuryPose(state),injuryTime)
   if(mode==='fall'||mode==='done'){
+   if(spill)drawTethers()
    for(let b of chunks){
-    c.save();c.translate(b.x,b.y);c.rotate(b.r);c.drawImage(b.tile,b.dx,b.dy,b.w,b.h);c.restore()
+    if(b.mesh?.active){drawMesh(b);continue}
+    c.save();c.translate(b.x,b.y)
+    c.rotate(b.r)
+    if(storm)c.drawImage(b.tile,b.sx,b.sy,b.w,b.h,b.dx,b.dy,b.w,b.h)
+    else c.drawImage(b.tile,b.dx,b.dy,b.w,b.h)
+    c.restore()
    }
+   if(hurt)drawLoose(state,injuryPose(state),injuryTime,true)
+   if(spill)drawFluid()
    collected(post)
-   if(post<.52)beam(cuts.at(-1),post,true)
+   if(storm)speedLines(0,-310,1-smooth((post-.15)/.53))
+   else if(post<.52)beam(cuts.at(-1),post,true)
+  }else if(storm?.skin){
+   drawBarrage()
   }else{
-   drawReaction()
-   organs.forEach((_,i)=>drawOrgan(i,sceneTime))
-   scars()
-   if(mode==='focus'&&current&&(!aim||dist(aim.a,aim.b)<=8)&&age>.09)drawRegions(carve)
+   c.save()
+   if(hurt&&mode==='return')useMatrix(collapseFrame(state))
+   drawReaction(state)
+   c.restore()
+   if(hurt)drawLoose(state,injuryPose(state),injuryTime,true)
+   c.save()
+   if(hurt&&mode==='return')useMatrix(collapseFrame(state))
+   if(scanning())c.globalAlpha*=smooth((now-bout.scanAt-.28)/.4)
+   organs.forEach((_,i)=>{
+    if(review&&scanning()&&!choices()[review.choice].organs.includes(level().organs[i])){
+     c.save();c.globalAlpha*=.19;drawOrgan(i,sceneTime);c.restore()
+    }else drawOrgan(i,sceneTime)
+   })
+   if(hurt)drawInjuryScars(state)
+   else scars()
+   c.restore()
+   if(!review&&!fighting()&&mode==='focus'&&current&&age>.09&&(!aim||dist(aim.a,aim.b)<=8))drawRegions(carve)
   }
-  if(mode==='focus'){
+  if(entrance)drawEntrance(review.entrance,now-review.started)
+  else if(mode==='focus'){
    speedLines(hero.x,hero.y,max(1-ease((now-focusAt)/.32),1-ease(age/.24)))
-   if(!cuts.length){
+   if(!cuts.length&&!scanning()){
     drawPressure(now-focusAt)
    }
   }
@@ -517,57 +613,74 @@ function render(){
     c.globalAlpha=1
     line(wake,alpha(red,.64*sin(u/.34*PI)),3.5)
    }
-   if(u>clickAt&&u<clickAt+.62){
-    let q=sin((u-clickAt)/.62*PI)
-    glow(home()-32,-63,160,'#ffbe7f',q,22);star(home()-32,-63,q*86,rim,.22)
-   }
    if(u>clickAt+.38)speedLines(home()-30,-61,1-ease((u-clickAt-.38)/.34))
   }
+  if(!review&&fighting()&&(mode==='live'||mode==='focus'))drawMarks(state)
+  if(scanning())scanLight()
+  if(counter&&mode==='focus')drawCounter()
   for(let l of trails)sweep(l)
-  fighter(hero,sceneTime)
+  for(let l of trails){spray(l);if(l.shellHits)shellDust(l)}
+  if(mode==='return'&&hero.seal&&review?.speed!==1)shadeSeal(hero)
+  if(!lowLanding&&!entrance)fighter(hero,sceneTime)
   particles()
   if(mode==='fall')stamp(post)
-  if(aim)drawAim()
+  if(freeAngle()&&aim)drawAim()
   c.restore()
  }
  ground(w,h,s)
+ // At a low exit the samurai is in front of the wet roof. Keep the
+ // rendered pose and next stroke anchored at the same point.
+ if(detail||lowLanding){
+  c.setTransform(s,0,0,s,w/2+(offsetX-cam.x)*s,h/2-cam.y*s)
+  if(detail)drawDetail(detail)
+  else fighter(hero,sceneTime)
+ }
  c=screen2d
  c.setTransform(1,0,0,1,0,0)
  rect(0,0,canvas.width,canvas.height,'#040716')
  c.save()
- c.translate(...cameraOrigin())
+ if(detail)c.translate(canvas.width/2,canvas.height/2)
+ else c.translate(...cameraOrigin())
  c.rotate(cam.r)
  c.drawImage(world,-w/2,-h/2)
  c.restore()
  rect(0,0,canvas.width,canvas.height,shade)
- if(flash>.025&&mode!=='impact')rect(0,0,canvas.width,canvas.height,alpha('#fff1e9',flash))
- hud.classList.toggle('portraitShot',mode==='focus'&&cuts.length<2&&now-focusAt<1.47&&(!cuts.length||age<.25))
- if(mode==='focus'&&cuts.length<2&&(!aim||!cuts.length)){
+ if(!detail&&flash>.025&&mode!=='impact')rect(0,0,canvas.width,canvas.height,alpha('#fff1e9',flash))
+ hud.classList.toggle('portraitShot',!bout&&mode==='focus'&&cuts.length<2&&now-focusAt<1.47&&(!cuts.length||age<.25))
+ if(!review&&!scanning()&&!harvesting()&&mode==='focus'&&cuts.length<2&&(!aim||!cuts.length)){
   const t=now-focusAt
   const fast=cuts.length&&cuts[0].releasedAt-focusAt<.18
   gaze(fast?t+age:t,max(smooth((t-1.14)/.35),cuts.length?smooth((age-(fast?.072:0))/.19):0))
  }
  if(mode==='live')encounterTitle(now-started)
- if(mode==='return')closeUp(u)
- let letter=mode==='return'||mode==='impact'?1:mode==='fall'?1-smooth((post-1)/1.21):mode==='focus'?.4*ease((now-focusAt)/.27):0
+ if(!review&&!betweenPhases()&&!freeAngle()&&(mode==='live'||mode==='focus'))drawTarget(age)
+ if(mode==='return'&&review?.speed===1)closeUp(u)
+ if(mode==='barrage')barrageTitle()
+ let letter=mode==='return'||mode==='impact'?1:mode==='barrage'?.4+.6*smooth((now-storm.start)/.3):mode==='fall'?1-smooth((post-1)/1.21):mode==='focus'?.4*ease((now-focusAt)/.27):0
+ if(review)letter=compact()?1.95:1.34
  if(letter){
   rect(0,0,canvas.width,canvas.height*.055*letter,'#050509')
   rect(0,canvas.height,canvas.width,-canvas.height*.055*letter,'#050509')
  }
+ if(review)filmTitles()
 }
 let lastTime=0
 function frame(ms){
  let dt=min(.05,(ms-lastTime)*.001)
  lastTime=ms
- if(!paused){advance(dt);render()}
+ if(!paused&&!review?.held){advance(dt);render()}
  requestAnimationFrame(frame)
 }
 function prepareEffects(){
  // Compile the clipped gradients and translucent layers at startup so their
  // first use doesn't hitch during the close-up or the extraction.
  const saved=c,buffer=surface(320,180)
- c=buffer.getContext('2d')
+ c=buffer.getContext('2d',{alpha:false})
  c.scale(buffer.width/canvas.width,buffer.height/canvas.height)
+ // The narrow opening wipe uses a different clip from the wide shot.
+ // Prime both before the first hunt so the return stays in motion.
+ closeUp(.445)
+ gaze(.05,0)
  closeUp(.84)
  gaze(.28,.19)
  c.setTransform(.24,0,0,.24,160,160)
@@ -576,8 +689,8 @@ function prepareEffects(){
  c.getImageData(0,0,1,1)
  c=saved
 }
-onresize=()=>{resize();render()}
-surroundings();resize();reset();prepareEffects();requestAnimationFrame(frame)
+onresize=()=>{if(viewW!==innerWidth||viewH!==innerHeight)interruptClip();resize();render()}
+surroundings();resize();openMenu();prepareEffects();requestAnimationFrame(frame)
 function drawPressure(t){
  const q=ease(t/.25),hand=hero.x-15*hero.face,y=hero.y+2
  c.save();c.translate(hand,y)

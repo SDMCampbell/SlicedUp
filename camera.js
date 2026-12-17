@@ -23,7 +23,8 @@ function cameraOrigin(){
 
 function pos(e){
  const s=ratio*scale*cam.z
- const x=(e.clientX/viewW-.5)*canvas.width/s,y=(e.clientY/viewH-.5)*canvas.height/s
+ const x=((e.clientX/viewW-.5)*canvas.width-(cam.kickX||0)*ratio)/s
+ const y=((e.clientY/viewH-.5)*canvas.height-(cam.kickY||0)*ratio)/s
  return [x*cos(cam.r)+y*sin(cam.r)+cam.x-offsetX,y*cos(cam.r)-x*sin(cam.r)+cam.y]
 }
 
@@ -34,15 +35,16 @@ function pointerAim(e){
  cam.y-=y*cos(cam.r)-x*sin(cam.r)
  cam.kickX=cam.kickY=0
  const a=pos(e)
+ if(!freeAngle())return {a:nextOrigin(),b:a,anchor:a,pointer:true}
  return {a,b:a.slice(),pointer:true}
 }
 
 function updateAimCamera(dt){
  // Keyboard input edits the line in place. Demo and replay rebuild the
  // line each tick but retain the same starting point for the gesture.
- const key=aim.keyboard?aim:aim.a
+ const key=aim.keyboard?aim:aim.anchor||aim.a
  if(cam.pull?.key!==key){
-  const [x,y]=aim.keyboard?localPoint([0,0]):aim.a
+  const [x,y]=aim.keyboard?localPoint([0,0]):aim.anchor||aim.a
   const limit=cuts.length?1.34*(compact()?1.09:1):1.13
   cam.pull={key,x:x+offsetX,y,from:cam.z,to:max(cam.z,min(limit,cam.z*1.045)),age:0}
  }
@@ -54,6 +56,7 @@ function updateAimCamera(dt){
  // magnification keeps the cursor at its tip and the infinite cut unchanged.
  cam.x=mix(p.x,cam.x,k);cam.y=mix(p.y,cam.y,k);cam.z=z
  if(aim.pointer){
-  for(let i=0;i<2;i++)aim.b[i]=mix(aim.a[i],aim.b[i],k)
+  if(aim.anchor)aim.b=pos(cursor)
+  else for(let i=0;i<2;i++)aim.b[i]=mix(aim.a[i],aim.b[i],k)
  }
 }

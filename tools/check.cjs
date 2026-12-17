@@ -14,6 +14,7 @@ const solve=[
  const p=await b.newPage({viewport:{width:1440,height:900}})
  const errors=[];p.on('pageerror',e=>errors.push(e.message))
  await p.goto(require('url').pathToFileURL(path.resolve('Kiru.html')).href)
+ await p.click('#omnislash')
  const plan=await p.evaluate(solve=>{
   return solve.map((pairs,i)=>{
    reset(i);step=7;walk=0;clock=1.6;updateRig();focus()

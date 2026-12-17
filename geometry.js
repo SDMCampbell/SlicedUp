@@ -25,12 +25,12 @@ const specimens={
   shape:contour([[-26,4],[-34,-7],[-22,-23],[-13,-24],[0,-33],[16,-26],[21,-20],[31,-13],[29,2],[32,15],[15,28],[2,28],[-6,34],[-20,28],[-24,16],[-34,10]])}
 }
 const levels=[
- {name:'Riftmaw',par:3,organs:[[0,0,'heart',1.04]]},
- {name:'Bellwraith',par:3,flying:true,organs:[[-46,-26,'brain',.94]]},
- {name:'Thornjaw',par:4,organs:[[-61,0,'gland',.84],[61,0,'lung',.76]]},
- {name:'Veilwing',par:5,flying:true,organs:[[-22,-60,'spindle',1.08],[40,47,'heart',.9]]},
- {name:'Abyssal',par:5,flying:true,organs:[[-68,-32,'lung',.94],[61,27,'brain',.94]]},
- {name:'Eclipse',par:6,organs:[[-77,-44,'heart',.82],[77,-44,'pearl',.9],[0,56,'brain',.86]]}
+ {name:'Riftmaw',par:3,softness:.78,organs:[[0,0,'heart',1.04]]},
+ {name:'Bellwraith',par:3,softness:.96,flying:true,organs:[[-46,-26,'brain',.94]]},
+ {name:'Thornjaw',par:4,softness:.38,organs:[[-61,0,'gland',.84],[61,0,'lung',.76]]},
+ {name:'Veilwing',par:5,softness:.66,flying:true,organs:[[-22,-60,'spindle',1.08],[40,47,'heart',.9]]},
+ {name:'Abyssal',par:5,softness:.88,flying:true,organs:[[-68,-32,'lung',.94],[61,27,'brain',.94]]},
+ {name:'Eclipse',par:6,softness:.53,organs:[[-77,-44,'heart',.82],[77,-44,'pearl',.9],[0,56,'brain',.86]]}
 ]
 const specimen=i=>specimens[level().organs[i][2]]
 const credits=n=>n.toLocaleString('en-US')+' CR'
@@ -55,6 +55,7 @@ function area(p){
  return abs(twice)*.5
 }
 function touches(l,p){
+ if(l.half)return segmentTouches(l,p)
  let d=p.map(l.side)
  return min(...d)<=1e-6&&max(...d)>=-1e-6
 }
@@ -69,6 +70,8 @@ function edgeOnBody(a,b){
 // Clip every piece against both half-planes. Intact targets follow their half.
 // A region still touching the initial rectangle has at least one unclosed edge.
 function partition(lines){
+ if(injuryRig&&lines.length)return tissuePartition(lines)
+ if(lines[0]?.half)return partitionSegments(lines)
  let cells=[{poly:tissueBounds,ids:organs.map((_,i)=>i)}]
  let broken=targets.map(p=>lines.some(l=>touches(l,p)))
  for(let l of lines){
@@ -97,7 +100,7 @@ function partition(lines){
  return {cells,regions,broken,ready:regions.every(q=>q.state==='free')}
 }
 function assess(){
- carve=partition(cuts)
+ carve=partition(fighting()?[]:cuts)
  broken=carve.broken
 }
 function advice(plan){
@@ -115,8 +118,10 @@ function drawRegions(plan,preview=false){
   let col=state==='free'?cyan:state==='outside'?'#ff5564':'#ffc452'
   c.save()
   if(preview)c.setLineDash([7,4])
-  shape(poly.flat(),alpha(col,.16),col,preview?2:3)
-  for(let a of poly){
+ const shift=injuryRig?tissueShift():null
+  const contour=shift?poly.map(p=>skinPoint(p,shift)):poly
+  shape(contour.flat(),alpha(col,.16),col,preview?2:3)
+  for(let a of contour){
    disk(...a,4,col)
    if(state==='outside'&&!solid(a))ring(...a,11,red,3)
   }
@@ -126,7 +131,7 @@ function drawRegions(plan,preview=false){
 
 // Find the occupied ends of each scanline in a clipped cell. Empty parts of the
 // texture must not make a fragment hover above the roof when it rotates.
-function contactProfile(poly,top,bottom){
+function contactProfile(poly,top,bottom,occupied=solid){
  let bounds=[]
  for(let y=Math.ceil(top);y<bottom;y+=2){
   let left=Infinity,right=-Infinity
@@ -137,8 +142,8 @@ function contactProfile(poly,top,bottom){
    left=min(left,x);right=max(right,x)
   }
   let l=Math.ceil(left),r=floor(right)
-  while(l<=r&&!solid([l,y]))l++
-  while(r>=l&&!solid([r,y]))r--
+  while(l<=r&&!occupied([l,y]))l++
+  while(r>=l&&!occupied([r,y]))r--
   if(l<=r)bounds.push([l,y],[r,y])
  }
  return bounds

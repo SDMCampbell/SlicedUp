@@ -1,5 +1,5 @@
 {
-  "current_best": 74,
+  "current_best": 200,
   "versions": [
     {
       "version": 0,
@@ -3611,6 +3611,2100 @@
         "scene": "slash",
         "checks": "Mouse, emulated touch, keyboard, pause, aim during recoil, still canvas, automatic return and immediate chained swipes at simulated 30, 60 and 120 Hz."
       }
+    },
+    {
+      "version": 75,
+      "cycle": null,
+      "title": "Choose your landing",
+      "direction": "core-interaction",
+      "outcome": "kept",
+      "featured": true,
+      "date": "2026-12-16",
+      "note": "Every aimed slash starts at the samurai. Precision lands at the bubble for tight corners. Through follows the same line to the far side for sweeping cuts. Both use the paths you actually travelled to find closed pieces. The original drag controls and scores live in Omnislash. Choose a mode from the animated main menu.",
+      "tested": {
+        "against": 74,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "All six hunts in all three modes. Mouse and emulated touch routes, keyboard aim, undo, timed return, replay, camera alignment, open seams and finite damage."
+      }
+    },
+    {
+      "version": 76,
+      "cycle": null,
+      "title": "First contact",
+      "direction": "visual-style",
+      "outcome": "kept",
+      "featured": true,
+      "date": "2026-12-16",
+      "note": "Kept Precision and Omnislash. A burst of colored fluid follows the blade across each alien. The skin slips apart, strands stretch across the opening and a few drops hang in the air. Each impact has a short wet sound beneath the steel. The dash timing and organ positions stay fixed.",
+      "tested": {
+        "against": 75,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Verified 69 slashes in 12 routes across six alien species. Checked contact against the silhouette, misses, recoil, undo, frozen poses and camera alignment on desktop and emulated phone layouts."
+      }
+    },
+    {
+      "version": 77,
+      "cycle": null,
+      "title": "Through and Omnislash",
+      "direction": "core-interaction",
+      "outcome": "kept",
+      "featured": true,
+      "date": "2026-12-16",
+      "note": "Through is now the default. Aim with the bubble and land at the diamond on the far side of the alien. Omnislash keeps its free-angle controls. Removed Precision and kept the spray, tissue movement and impact sounds in both modes.",
+      "tested": {
+        "against": 76,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "All six Through hunts cleared with mouse and emulated touch. Checked predicted landings, chained cuts, replay, undo, keyboard controls and 67 slashes across both modes for contact effects and collision stability."
+      }
+    },
+    {
+      "version": 78,
+      "cycle": null,
+      "title": "Riftmaw loses its footing",
+      "direction": "core-interaction",
+      "outcome": "kept",
+      "featured": true,
+      "date": "2026-12-16",
+      "note": "Trial on Riftmaw only. A severed limb drifts away along the actual cut. Lose a foot and the giant tips, or hit an eye and a remaining claw reaches for it. Reactions run at one-tenth speed, freeze while aiming and return to full speed at the sheathing click. The heart stays put during aiming.",
+      "tested": {
+        "against": 77,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Checked partial cuts, the moving guard, one and two lost feet, ground contact, undo and replay on desktop and phone layouts. Cleared all six hunts in both modes and matched the original 122 ms crossing at 30, 60 and 120 Hz."
+      }
+    },
+    {
+      "version": 79,
+      "cycle": null,
+      "title": "Six aliens in slow motion",
+      "direction": "core-interaction",
+      "outcome": "kept",
+      "featured": true,
+      "date": "2026-12-16",
+      "note": "Extended limb separation and eye reactions to every hunt. Veilwing banks toward its damaged wing, Thornjaw braces with a surviving claw, and Eclipse can lose any of its four arms. Alien recoil and separation now run at 1.5% speed, down from 10%, so several slashes can land before the first reaction finishes. The click releases the accumulated movement.",
+      "tested": {
+        "against": 78,
+        "stage": 4,
+        "scene": "slash",
+        "checks": "Passed 155 reaction checks per layout in Chrome on desktop and emulated phone screens. Checked both modes, all six hunts, cut placement, moving contact points, undo, replay and timing through the sheathing click."
+      }
+    },
+    {
+      "version": 80,
+      "cycle": null,
+      "title": "Thousand Cuts",
+      "direction": "core-interaction",
+      "outcome": "kept",
+      "featured": true,
+      "date": "2026-12-16",
+      "note": "At 10 slashes in Omnislash or 16 in Through, the samurai automatically chains accelerating dashes. The click ignites the cuts and shatters the alien and every organ, including those already free. The warning gives players a chance to sheathe for the harvest before the hunt pays zero.",
+      "tested": {
+        "against": 79,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Verified all six hunts in both modes on desktop and emulated phone layouts. Checked warnings, invalid and queued inputs, automatic timing, shattered organs, zero payout, unchanged best scores, replay, retry and an ordinary harvest one cut below the limit."
+      }
+    },
+    {
+      "version": 81,
+      "cycle": 13,
+      "title": "Suspended pulse",
+      "direction": "core-interaction",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-16",
+      "note": "Riftmaw’s heart settles toward surviving tissue when a cut removes support. Holding aim stops the motion.",
+      "tested": {
+        "against": 80,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Measured the shift after an upper cut, held aim and unwound the cut. Desktop and touch layout in Chrome. Tested keyboard slash and undo."
+      }
+    },
+    {
+      "version": 82,
+      "cycle": 13,
+      "title": "A safe margin",
+      "direction": "core-interaction",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-16",
+      "note": "An intact heart stops against the edges you already carved. A tight skim stays safe while you plan the next move.",
+      "tested": {
+        "against": 81,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Closed the bottom 0.3 units under the tip, then unloaded its upper support. Desktop and touch layout in Chrome. Tested keyboard slash and undo."
+      }
+    },
+    {
+      "version": 83,
+      "cycle": 13,
+      "title": "A web under the ribs",
+      "direction": "visual-style",
+      "outcome": "kept",
+      "featured": true,
+      "date": "2026-12-16",
+      "note": "A fan of living fibers joins the heart to the chest. Cut ends recoil toward their own attachments.",
+      "tested": {
+        "against": 82,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Rendered the damaged cradle after a high slash and compared its pixels at both sizes. Desktop and touch layout in Chrome. Tested keyboard slash and undo."
+      }
+    },
+    {
+      "version": 84,
+      "cycle": 13,
+      "title": "Pendulum trial",
+      "direction": "core-interaction",
+      "outcome": "discarded",
+      "featured": false,
+      "date": "2026-12-16",
+      "note": "Tripling heart travel made the response obvious but consumed too much of the clearance for rapid follow-ups. Kept the shorter travel.",
+      "tested": {
+        "against": 83,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Compared travel after two seconds and checked hold and undo. Desktop and touch layout in Chrome. Tested keyboard slash and undo."
+      }
+    },
+    {
+      "version": 85,
+      "cycle": 13,
+      "title": "Branching vessels",
+      "direction": "visual-style",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-16",
+      "note": "Grouped the fine tendons into curved branches of unequal weight so they read as a living network.",
+      "tested": {
+        "against": 83,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Compared the rendered chest and cut ends during suspension. Desktop and touch layout in Chrome. Tested keyboard slash and undo."
+      }
+    },
+    {
+      "version": 86,
+      "cycle": 13,
+      "title": "Read the tension",
+      "direction": "visual-style",
+      "outcome": "kept",
+      "featured": true,
+      "date": "2026-12-16",
+      "note": "The suspension is visible on the first hold, before the blade reaches the chest. The strands no longer appear suddenly on impact.",
+      "tested": {
+        "against": 85,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Verified initial exposure and preview agreement throughout Through and Omnislash routes. Desktop and touch layout in Chrome. Tested keyboard slash and undo."
+      }
+    },
+    {
+      "version": 87,
+      "cycle": 14,
+      "title": "Membrane recoil",
+      "direction": "visual-style",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-16",
+      "note": "The membrane bows with the direction of the strike. Its outer edge stays attached to the chest.",
+      "tested": {
+        "against": 86,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Compared displaced tissue pixels around an upper incision. Desktop and touch layout in Chrome. Tested keyboard slash and undo."
+      }
+    },
+    {
+      "version": 88,
+      "cycle": 14,
+      "title": "Cuts that travel",
+      "direction": "core-interaction",
+      "outcome": "kept",
+      "featured": true,
+      "date": "2026-12-16",
+      "note": "Each crossing is recorded in the moving tissue. The next gesture follows the shape left by earlier strokes, with Through stopping at its real endpoint.",
+      "tested": {
+        "against": 87,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Checked the preview against each release along both complete paths, on both screens. Desktop and touch layout in Chrome. Tested keyboard slash and undo."
+      }
+    },
+    {
+      "version": 89,
+      "cycle": 14,
+      "title": "Two cut edges",
+      "direction": "visual-style",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-16",
+      "note": "The banks of a wound now follow the moving membrane. A stroke through empty air leaves no extra scar.",
+      "tested": {
+        "against": 88,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Compared the settled incision through the upper chest at two viewport sizes. Desktop and touch layout in Chrome. Tested keyboard slash and undo."
+      }
+    },
+    {
+      "version": 90,
+      "cycle": 14,
+      "title": "Muscle tension",
+      "direction": "core-interaction",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-16",
+      "note": "Neighboring sections of the cut share tension. Stiffer ends resist separation while the center peels open in slow motion.",
+      "tested": {
+        "against": 89,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Checked positive separation under tension and held the aim for 70 ticks without changing the rendered strips. Desktop and touch layout in Chrome. Tested keyboard slash and undo."
+      }
+    },
+    {
+      "version": 91,
+      "cycle": 14,
+      "title": "Rift cross-section",
+      "direction": "visual-style",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-16",
+      "note": "A broken rim reveals folded muscle and tiny wet highlights. The depth follows the actual width of the wound.",
+      "tested": {
+        "against": 90,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Inspected the rendered upper incision with tension and internal highlights. Desktop and touch layout in Chrome. Tested keyboard slash and undo."
+      }
+    },
+    {
+      "version": 92,
+      "cycle": 14,
+      "title": "Hanging beads",
+      "direction": "visual-style",
+      "outcome": "kept",
+      "featured": true,
+      "date": "2026-12-16",
+      "note": "Small drops of fluorescent fluid hang from the lower edge of a widening cut and stretch under their own weight.",
+      "tested": {
+        "against": 91,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Compared held droplets with the dry wound after the same input. Desktop and touch layout in Chrome. Tested keyboard slash and undo."
+      }
+    },
+    {
+      "version": 93,
+      "cycle": 15,
+      "title": "Second pass",
+      "direction": "core-interaction",
+      "outcome": "kept",
+      "featured": true,
+      "date": "2026-12-16",
+      "note": "Both halves of a loose Riftmaw forearm can split again. A second slash follows the fragment’s current rotation and position.",
+      "tested": {
+        "against": 92,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Two detached forearms became four chunks. Undo restored the initial pair and kept the original two losses. Desktop and touch layout in Chrome. Tested keyboard slash and undo."
+      }
+    },
+    {
+      "version": 94,
+      "cycle": 15,
+      "title": "Inertia",
+      "direction": "core-interaction",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-16",
+      "note": "New pieces inherit travel and spin. Smaller chips peel away faster while the heavy stump continues its arc.",
+      "tested": {
+        "against": 93,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Compared rotation after a moving recut and checked the farthest edge against the roof. Desktop and touch layout in Chrome. Tested keyboard slash and undo."
+      }
+    },
+    {
+      "version": 95,
+      "cycle": 15,
+      "title": "Cut the stump",
+      "direction": "core-interaction",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-16",
+      "note": "A higher follow-up can take another section off the same arm. Removing more of a lost limb never counts as losing a second support.",
+      "tested": {
+        "against": 94,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Cut above two missing hands. Verified multiple pieces per arm and one registered loss per side. Desktop and touch layout in Chrome. Tested keyboard slash and undo."
+      }
+    },
+    {
+      "version": 96,
+      "cycle": 15,
+      "title": "Separate the strands",
+      "direction": "core-interaction",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-16",
+      "note": "A follow-up through the thin strands between a drifting limb and its stump now severs the strands it crosses.",
+      "tested": {
+        "against": 95,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Crossed a single surviving strand with a short segment and checked its removal without mutating the original. Desktop and touch layout in Chrome. Tested keyboard slash and undo."
+      }
+    },
+    {
+      "version": 97,
+      "cycle": 15,
+      "title": "Missing weight",
+      "direction": "core-interaction",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-16",
+      "note": "A high cut on a leg now shifts more weight across the body than clipping a foot. The surviving foot stays planted and the free arm braces.",
+      "tested": {
+        "against": 96,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Compared weight transfer from two leg heights at the same elapsed alien time. Desktop and touch layout in Chrome. Tested keyboard slash and undo."
+      }
+    },
+    {
+      "version": 98,
+      "cycle": 15,
+      "title": "Exposed ends",
+      "direction": "visual-style",
+      "outcome": "kept",
+      "featured": true,
+      "date": "2026-12-16",
+      "note": "Fresh ends carry a dark core, pink muscle and a narrow lit edge. The cut face turns with the fragment.",
+      "tested": {
+        "against": 97,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Compared moving cut faces after two successive slices. Updated the original arm test to check for duplicated material and losses when the later sweep hits shoulder spikes. Desktop and touch layout in Chrome. Tested keyboard slash and undo."
+      }
+    },
+    {
+      "version": 99,
+      "cycle": 16,
+      "title": "Shearing ribs",
+      "direction": "core-interaction",
+      "outcome": "kept",
+      "featured": true,
+      "date": "2026-12-16",
+      "note": "Each of Riftmaw’s twelve hard ribs now splits where the path crosses it. The two sections shift independently over the soft layer.",
+      "tested": {
+        "against": 98,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Measured the number of rigid parts after a cut across the ribs and compared the rendered chest. Desktop and touch layout in Chrome. Tested keyboard slash and undo."
+      }
+    },
+    {
+      "version": 100,
+      "cycle": 16,
+      "title": "Short incisions",
+      "direction": "core-interaction",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-16",
+      "note": "A slash ending inside a plate scores the surface. The plate only parts when the cut spans its width.",
+      "tested": {
+        "against": 99,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Compared a finite nick ending inside a rib with a full crossing at the same angle. Desktop and touch layout in Chrome. Tested keyboard slash and undo."
+      }
+    },
+    {
+      "version": 101,
+      "cycle": 16,
+      "title": "Bone and shell",
+      "direction": "core-interaction",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-16",
+      "note": "Small splinters rotate outward. Heavy pieces keep their roots close to the chest, giving a slash across the ribs a different feel from a cut along them.",
+      "tested": {
+        "against": 100,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Compared displacement of large and small fragments from the same crossing. Desktop and touch layout in Chrome. Tested keyboard slash and undo."
+      }
+    },
+    {
+      "version": 102,
+      "cycle": 16,
+      "title": "Fracture faces",
+      "direction": "visual-style",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-16",
+      "note": "Split shell has a dense violet underside and a fine ivory bevel that moves with each shard.",
+      "tested": {
+        "against": 101,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Compared the same sixteen rigid pieces with and without their lit interiors. Desktop and touch layout in Chrome. Tested keyboard slash and undo."
+      }
+    },
+    {
+      "version": 103,
+      "cycle": 16,
+      "title": "Porcelain spray",
+      "direction": "visual-style",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-16",
+      "note": "Each severed plate sheds small, rotating ivory chips from the exact contact point as the slash passes.",
+      "tested": {
+        "against": 102,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Checked shell emission origins against the slash line and all emission times against the crossing window. Desktop and touch layout in Chrome. Tested keyboard slash and undo."
+      }
+    },
+    {
+      "version": 104,
+      "cycle": 16,
+      "title": "Shell crack",
+      "direction": "polish",
+      "outcome": "kept",
+      "featured": true,
+      "date": "2026-12-16",
+      "note": "Hard shell adds a short, high crack at first contact. Softer cuts keep their wet tear and the final click retains its own beat.",
+      "tested": {
+        "against": 103,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Inspected scheduled audio parameters for a plate strike and a low cut. Only the plate strike requested the crack. Desktop and touch layout in Chrome. Tested keyboard slash and undo."
+      }
+    },
+    {
+      "version": 105,
+      "cycle": 17,
+      "title": "Matching edges",
+      "direction": "visual-style",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-16",
+      "note": "The glowing cross-section in the recovered specimen follows every fold in the cut. The extracted shape keeps the area used for the precision bonus.",
+      "tested": {
+        "against": 104,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Compared the recovered tile and matched its polygon area to the scored cell through breakup. Desktop and touch layout in Chrome. Tested keyboard slash and undo."
+      }
+    },
+    {
+      "version": 106,
+      "cycle": 17,
+      "title": "Suspension release",
+      "direction": "core-interaction",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-16",
+      "note": "The collection arc starts from the settled heart inside the cutout. The specimen no longer slides toward its old center as it peels free.",
+      "tested": {
+        "against": 105,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Measured the new collection origin and verified that moving it preserves the scored area. Desktop and touch layout in Chrome. Tested keyboard slash and undo."
+      }
+    },
+    {
+      "version": 107,
+      "cycle": 17,
+      "title": "Directional breakup",
+      "direction": "core-interaction",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-16",
+      "note": "Weight and the direction of your cuts now carry through the click. A small fragment spins faster than a heavy section of torso.",
+      "tested": {
+        "against": 106,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Replayed an identical cut twice from a fresh start. Compared velocity and spin of every torso piece. Desktop and touch layout in Chrome. Tested keyboard slash and undo."
+      }
+    },
+    {
+      "version": 108,
+      "cycle": 17,
+      "title": "Precision stays earned",
+      "direction": "core-interaction",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-16",
+      "note": "The game now identifies the heart by its current material position and measures nested pieces by their own vertices. A neighboring piece can no longer consume the precision bonus.",
+      "tested": {
+        "against": 107,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Checked both demo payouts against independent area division and confirmed no spurious inner holes. Desktop and touch layout in Chrome. Tested keyboard slash and undo."
+      }
+    },
+    {
+      "version": 109,
+      "cycle": 17,
+      "title": "Same harvest on replay",
+      "direction": "core-interaction",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-16",
+      "note": "Replays restore the exact tissue pose before testing damage and again when the return starts. Shortened pauses preserve what the player carved.",
+      "tested": {
+        "against": 108,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Compared the time, settled position and precision bonus at the start of the original return and its replay. Desktop and touch layout in Chrome. Tested keyboard slash and undo."
+      }
+    },
+    {
+      "version": 110,
+      "cycle": 17,
+      "title": "Releasing the cut",
+      "direction": "visual-style",
+      "outcome": "kept",
+      "featured": true,
+      "date": "2026-12-16",
+      "note": "Just after the click, the two edges part wider and retract. A short ripple of pale light races down the material before the fragments fall.",
+      "tested": {
+        "against": 109,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Compared wounds before and after click. Pre-click pixels stayed identical, while the release changed. Desktop and touch layout in Chrome. Tested keyboard slash and undo."
+      }
+    },
+    {
+      "version": 111,
+      "cycle": 18,
+      "title": "Narrow contact reads",
+      "direction": "performance",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-16",
+      "note": "Follow-up slashes sample the rectangle around the traversed path. A narrow stroke needs fewer pixels from the moving body.",
+      "tested": {
+        "against": 110,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Counted pixels read and tested each occupied sample against an uncropped rendering. Desktop and touch layout in Chrome. Tested keyboard slash and undo."
+      }
+    },
+    {
+      "version": 112,
+      "cycle": 18,
+      "title": "An unbroken outline",
+      "direction": "visual-style",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-16",
+      "note": "Clean skims pass behind the luminous heart contour. Wide wounds and connecting strands leave the exact edge readable while aiming.",
+      "tested": {
+        "against": 111,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Compared the wound layer at a near tangent and confirmed the heart stayed intact. Desktop and touch layout in Chrome. Tested keyboard slash and undo."
+      }
+    },
+    {
+      "version": 113,
+      "cycle": 18,
+      "title": "Aim ahead",
+      "direction": "core-interaction",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-16",
+      "note": "When you aim mid-dash, Through previews the next line from the upcoming landing. The target stays locked until the queued stroke begins.",
+      "tested": {
+        "against": 112,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Aimed three frames into a dash, released, and compared predicted exit and tissue clock with the buffered hit. Desktop and touch layout in Chrome. Tested keyboard slash and undo."
+      }
+    },
+    {
+      "version": 114,
+      "cycle": 18,
+      "title": "Heart in three",
+      "direction": "core-interaction",
+      "outcome": "kept",
+      "featured": true,
+      "date": "2026-12-16",
+      "note": "The Omnislash demo opens two diagonals, lets the heart settle, then closes the triangle below it at par.",
+      "tested": {
+        "against": 113,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Solved the triangle with short, medium and long pauses at both sizes and checked precision payouts. Desktop and touch layout in Chrome. Tested keyboard slash and undo."
+      }
+    },
+    {
+      "version": 115,
+      "cycle": 18,
+      "title": "A grazing slice",
+      "direction": "core-interaction",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-16",
+      "note": "Cutting a bowed tendon follows its visible curve. A short stroke beside the curve leaves the support attached.",
+      "tested": {
+        "against": 114,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Ran a two-unit stroke through a bowed fiber, then through the empty chord just behind it. Desktop and touch layout in Chrome. Tested keyboard slash and undo."
+      }
+    },
+    {
+      "version": 116,
+      "cycle": 18,
+      "title": "Living armor",
+      "direction": "visual-style",
+      "outcome": "kept",
+      "featured": true,
+      "date": "2026-12-16",
+      "note": "A translucent membrane joins the heart’s curved supports. Each panel peels back toward the pulse heart as its own attachments give way. This trial is exclusive to Riftmaw.",
+      "tested": {
+        "against": 115,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Compared the intact and partially released membrane, rewound to the original pixels and checked both complete hunts and precision bonuses. Desktop and touch layout in Chrome. Tested keyboard slash and undo. Final checks covered first-aim cancellation, moving-target warnings, rapid input, release pose, repeated cuts, precision awards, and 30, 60 and 120 Hz playback. Desktop Chrome sometimes paused on its first cinematic shots."
+      }
+    },
+    {
+      "version": 117,
+      "cycle": null,
+      "title": "Beyond the far edge",
+      "direction": "core-interaction",
+      "outcome": "kept",
+      "featured": true,
+      "date": "2026-12-16",
+      "note": "Through now carries the samurai past the posed silhouette on all six hunts. Kept the new breakup on Riftmaw only. After the click, tissue stretches between cut faces, tears and trails fluid as the pieces fall and compress against the roof. A full crossing splits the body while the heart still requires an enclosed cut.",
+      "tested": {
+        "against": 116,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Reproduced the short opening slash through the eye. Checked the corrected exit, next origin, two pieces and zero payout. Swept 240 directions at six times per hunt in desktop and emulated phone Chrome. Verified sag, tearing, splash, pause, reset, long combos and isolation. Both modes preserved par extractions and replay at 30, 60 and 120 Hz."
+      }
+    },
+    {
+      "version": 118,
+      "cycle": null,
+      "title": "After the flash",
+      "direction": "visual-style",
+      "outcome": "kept",
+      "featured": true,
+      "date": "2026-12-16",
+      "note": "Riftmaw’s cuts stay narrow through the post-sheathing flashes. Each flash releases tiny beads along its own cut. Kept the larger spray and elastic tissue for the moment the body separates, with the strands tucked behind the moving edges.",
+      "tested": {
+        "against": 117,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Inspected the eye slash and multi-cut extractions frame by frame. Checked for premature tissue during the flashes, followed by sag, tears and splashes at separation. Both modes passed extraction and replay tests in Chrome at 30, 60 and 120 Hz on desktop and emulated phone layouts."
+      }
+    },
+    {
+      "version": 119,
+      "cycle": null,
+      "title": "Soft landing",
+      "direction": "core-interaction",
+      "outcome": "kept",
+      "featured": true,
+      "date": "2026-12-16",
+      "note": "Riftmaw’s limbs and body pieces now bend as they separate, spread around the point of impact and rebound. Their cut edges and attached tissue follow the same mesh. Kept Riftmaw at 0.78 softness and left other species on the rigid path. Harvested organs and Thousand Cuts retain their own motion.",
+      "tested": {
+        "against": 118,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "The horizontal cut below the heart gave 38–39% compression and 96% height recovery at 30, 60 and 120 Hz. Compared rigid, firm and very soft materials. Checked pause, retry, attached tissue and roof contact. The 15-cut Through trial kept all triangles upright across 49 pieces on desktop and 52 on the emulated phone in Chrome."
+      }
+    },
+    {
+      "version": 120,
+      "cycle": null,
+      "title": "Under the weight",
+      "direction": "core-interaction",
+      "outcome": "kept",
+      "featured": true,
+      "date": "2026-12-16",
+      "note": "Riftmaw’s soft pieces and loose limbs now press against each other, slide and support a pile on the roof. The meshes share a clock and exchange pressure along the actual cut silhouettes. Strong collisions release a small splash and thud. Kept collected organs and Thousand Cuts on their own paths.",
+      "tested": {
+        "against": 119,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Two horizontal cuts produced a sustained three-piece pile in desktop and emulated phone Chrome at 30, 60 and 120 Hz. The middle layer compressed by 46–47% at its center. Checked the single cut, early limb contacts, reset, pause, both par routes and a 15-cut Through sequence with 49–52 body fragments."
+      }
+    },
+    {
+      "version": 121,
+      "cycle": null,
+      "title": "Softer landings",
+      "direction": "core-interaction",
+      "outcome": "kept",
+      "featured": true,
+      "date": "2026-12-16",
+      "note": "Riftmaw’s pieces keep their broad bend in flight. On landing, pressure builds as the tissue compresses and nearby cells share the bend. Removed the sudden sideways kick and let wet cut faces slide under load. Kept this response for the gentler rebound and smoother curves across the ribs.",
+      "tested": {
+        "against": 120,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "In desktop and emulated phone Chrome at 30, 60 and 120 Hz, a single cut gave 29% compression and 90–91% height recovery. The sharpest turn along a torso mesh row fell from 55° to 19°. The middle of the three-piece stack compressed 34–35%, down from 46–47%, with both seams supporting weight. Checked angled cuts, both par routes and a 15-cut Through pile of 49–52 fragments."
+      }
+    },
+    {
+      "version": 122,
+      "cycle": null,
+      "title": "Six kinds of impact",
+      "direction": "core-interaction",
+      "outcome": "kept",
+      "featured": true,
+      "date": "2026-12-16",
+      "note": "Extended Riftmaw’s layered anatomy, repeated cuts, fluid, collisions and rounded compression to all six hunts. Each organ hangs from its own fibers. Kept the bell and tentacles soft, the shell and armor firm, and the wings flexible. Cropped the masks and textures of severed pieces and spread sharp bends where a wingtip catches a falling section.",
+      "tested": {
+        "against": 121,
+        "stage": 4,
+        "scene": "slash",
+        "checks": "All 12 par routes passed in desktop and emulated phone Chrome. Checked partial harvests, independent damage, undo, replay, both finishers and three-piece landings. Ran 15 Through cuts on every species. Abyssal produced 137 detached limb pieces plus 44–47 body fragments with no inverted triangles or floor crossings in the test."
+      }
+    },
+    {
+      "version": 123,
+      "cycle": 19,
+      "title": "Marked landing",
+      "direction": "core-interaction",
+      "hypothesis": "Players can see where Riftmaw intends to strike after their first cut.",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-16",
+      "note": "A first cut now leaves a warning ring over the samurai’s landing on Riftmaw.",
+      "tested": {
+        "against": 122,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Checked landing error below 0.01, undo and Bellwraith isolation. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 124,
+      "cycle": 19,
+      "title": "Closing circle",
+      "direction": "visual-style",
+      "hypothesis": "The shrinking edge shows the attack approaching while the fighter is suspended.",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-16",
+      "note": "A contracting rim follows the alien clock. Holding aim freezes it even after the hero stops.",
+      "tested": {
+        "against": 123,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Measured warning progression over 32 frames and exact hold through 140 frames. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 125,
+      "cycle": 19,
+      "title": "A surviving claw",
+      "direction": "core-interaction",
+      "hypothesis": "Players can trace the danger back to the nearer attached claw.",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-16",
+      "note": "The nearest free claw sights the landing. An arm guarding an eye stays occupied.",
+      "tested": {
+        "against": 124,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Reversed a low swipe and checked that the source switched arms. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 126,
+      "cycle": 19,
+      "title": "Eye lance",
+      "direction": "core-interaction",
+      "hypothesis": "A disarmed Riftmaw can still threaten a landing through its largest intact eye.",
+      "outcome": "kept",
+      "featured": true,
+      "date": "2026-12-16",
+      "note": "A sightline from the main eye keeps the disarmed creature dangerous. Cutting all three sources leaves it unable to retaliate.",
+      "tested": {
+        "against": 125,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Checked arm loss and the eye origin on a horizontal cut and the first Through demo move. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 127,
+      "cycle": 19,
+      "title": "Pursuit",
+      "direction": "core-interaction",
+      "hypothesis": "A following mark keeps a threat close to a fast player.",
+      "outcome": "discarded",
+      "featured": false,
+      "date": "2026-12-16",
+      "note": "Discarded pursuit. It erased the safe space earned by a well-placed second slash.",
+      "tested": {
+        "against": 126,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Reversed a second cut and measured the reticle jump to the new landing. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 128,
+      "cycle": 19,
+      "title": "After the crossing",
+      "direction": "visual-style",
+      "hypothesis": "Time the warning to emerge after the samurai clears the body.",
+      "outcome": "kept",
+      "featured": true,
+      "date": "2026-12-16",
+      "note": "The mark waits until after the crossing and stays where the samurai first landed.",
+      "tested": {
+        "against": 126,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Rendered the first 100 ms, the warning and a follow-up over 310 units away. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 129,
+      "cycle": 20,
+      "title": "Counterstrike",
+      "direction": "core-interaction",
+      "hypothesis": "Slash out of the marked landing before the claw strikes.",
+      "outcome": "kept",
+      "featured": true,
+      "date": "2026-12-16",
+      "note": "Riftmaw strikes after 2.35 seconds of unheld play. Moving outside the mark evades the claw.",
+      "tested": {
+        "against": 128,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Waited through contact, then reversed the next landing before contact. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 130,
+      "cycle": 20,
+      "title": "Across the sightline",
+      "direction": "core-interaction",
+      "hypothesis": "Moving across the eye beam is safer than moving along its path.",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-16",
+      "note": "The main eye threatens a long narrow lane. The claw threatens a wider patch around the landing.",
+      "tested": {
+        "against": 129,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Checked a point past the lock and another 55 units to the side. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 131,
+      "cycle": 20,
+      "title": "Eye flare",
+      "direction": "visual-style",
+      "hypothesis": "See the bright beam sweep out from the eye across its entire marked lane.",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-16",
+      "note": "The beam fills the same lane used for contact, then narrows to a white thread.",
+      "tested": {
+        "against": 130,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Rendered the eye burst at impact and after its fade, checking the locked source. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 132,
+      "cycle": 20,
+      "title": "One guard",
+      "direction": "core-interaction",
+      "hypothesis": "Players can absorb one contact and recognize that their guard is gone.",
+      "outcome": "kept",
+      "featured": true,
+      "date": "2026-12-16",
+      "note": "A single hit shatters the guard into cyan shards. The combo continues.",
+      "tested": {
+        "against": 131,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "One impact broke the guard once and left the player in control. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 133,
+      "cycle": 20,
+      "title": "Follow-up attack",
+      "direction": "core-interaction",
+      "hypothesis": "Riftmaw can threaten a later landing without tracking through the current dodge.",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-16",
+      "note": "A later slash gives Riftmaw another chance to attack. The first hit carries forward.",
+      "tested": {
+        "against": 132,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Triggered a fresh warning after a guard break, then undid it and recovered the earlier hit. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 134,
+      "cycle": 20,
+      "title": "Hunt interrupted",
+      "direction": "core-interaction",
+      "hypothesis": "A second contact ends the hunt and teaches the player how to survive the retry.",
+      "outcome": "kept",
+      "featured": true,
+      "date": "2026-12-16",
+      "note": "The second hit ends the hunt. Retry restores the guard immediately.",
+      "tested": {
+        "against": 133,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Played two hits, checked zero credit, then used Retry to reset the fight. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 135,
+      "cycle": 21,
+      "title": "Break the windup",
+      "direction": "core-interaction",
+      "hypothesis": "A full separation interrupts the claw at the instant of contact.",
+      "outcome": "kept",
+      "featured": true,
+      "date": "2026-12-16",
+      "note": "Taking off the attacking arm breaks the windup. A low follow-up leaves the threat live.",
+      "tested": {
+        "against": 134,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Separated both arms, undid the cut, then skimmed beneath the hands. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 136,
+      "cycle": 21,
+      "title": "Blink first",
+      "direction": "core-interaction",
+      "hypothesis": "Using the same wound record for the warning and the eye makes the beam preventable.",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-16",
+      "note": "Disabling the main eye stops the beam. A hand needed to protect the face also abandons its attack.",
+      "tested": {
+        "against": 135,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Removed both arms, sliced the main eye and took a third cut. Undo restored the beam. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 137,
+      "cycle": 21,
+      "title": "Sever the connection",
+      "direction": "visual-style",
+      "hypothesis": "A bright thread snapping back into the wound will show that a cut stopped the attack.",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-16",
+      "note": "The attack thread recoils into its source in cyan as the slash goes through.",
+      "tested": {
+        "against": 136,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Checked the severed tether on the contact beat and after fade. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 138,
+      "cycle": 21,
+      "title": "Secure the harvest",
+      "direction": "core-interaction",
+      "hypothesis": "Letting the final enclosure end combat protects an earned extraction.",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-16",
+      "note": "A complete extraction cancels the attack before automatic sheathing.",
+      "tested": {
+        "against": 137,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Played the Omnislash example and waited for the automatic return. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 139,
+      "cycle": 21,
+      "title": "Win the tie",
+      "direction": "core-interaction",
+      "hypothesis": "Completing the 122 ms dash before checking escape makes the destination decisive.",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-16",
+      "note": "Riftmaw checks where the samurai lands. A cut released in time can escape at the last instant.",
+      "tested": {
+        "against": 138,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Released one frame before impact, checked mid-dash and on landing. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 140,
+      "cycle": 21,
+      "title": "Last impact",
+      "direction": "motion",
+      "hypothesis": "Leave a short impact beat before the retry panel.",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-16",
+      "note": "The second strike gets a short impact beat before the retry screen.",
+      "tested": {
+        "against": 139,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Waited in two claw attacks, tried to sheathe on the second hit and checked defeat. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 141,
+      "cycle": 22,
+      "title": "Shoulder draw",
+      "direction": "motion",
+      "hypothesis": "Rotating the loaded arm from the shoulder gives the player a readable and cuttable target.",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-16",
+      "note": "The loaded shoulder pulls the claw wide before snapping forward. The real collision mask follows that windup.",
+      "tested": {
+        "against": 140,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Measured a wrist displacement over 70 units, froze it for two seconds and cut through the posed arm. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 142,
+      "cycle": 22,
+      "title": "Sight down the beam",
+      "direction": "motion",
+      "hypothesis": "Wind up the skull and ease it back after firing without moving the heart.",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-16",
+      "note": "Riftmaw pulls its head away from the chosen landing and thrusts forward to fire.",
+      "tested": {
+        "against": 141,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Sampled the main eye before firing and after the recoil. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 143,
+      "cycle": 22,
+      "title": "Ember intake",
+      "direction": "visual-style",
+      "hypothesis": "Spiraling embers and a hot focal point should keep the source visible as the two figures separate.",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-16",
+      "note": "A swirl gathers around the loaded wrist. A narrow horizontal glint marks the eye.",
+      "tested": {
+        "against": 142,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Compared wrist charge and ocular glint close to release. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 144,
+      "cycle": 22,
+      "title": "Closing teeth",
+      "direction": "visual-style",
+      "hypothesis": "A fixed rim, notches and inward teeth should frame the threatened landing without hiding the fighter.",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-16",
+      "note": "The bright arc fills as the teeth close. The solid ring keeps its exact damage radius.",
+      "tested": {
+        "against": 143,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Checked the claw boundary one unit inside and outside its rim. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 145,
+      "cycle": 22,
+      "title": "Triple rake",
+      "direction": "visual-style",
+      "hypothesis": "Three staggered curved gouges carry the shoulder motion across the lock.",
+      "outcome": "kept",
+      "featured": true,
+      "date": "2026-12-16",
+      "note": "Three bands of incandescent claw marks cut across the target and throw off sparks.",
+      "tested": {
+        "against": 144,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Checked the rake after left and right landings. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 146,
+      "cycle": 22,
+      "title": "Light the lane",
+      "direction": "visual-style",
+      "hypothesis": "Animate both rails and carry light out past the original landing.",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-16",
+      "note": "Moving edge lights mark the beam's whole reach, including the far side of the lock.",
+      "tested": {
+        "against": 145,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Inspected the lane during charge, discharge and fade. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 147,
+      "cycle": 23,
+      "title": "Recover the blacks",
+      "direction": "polish",
+      "hypothesis": "Let the hit decay on the attack clock while the world remains frozen.",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-16",
+      "note": "The impact flash falls away even when the rest of the scene has stopped.",
+      "tested": {
+        "against": 146,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Waited for a stationary hit to finish and measured exposure and camera kick. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 148,
+      "cycle": 23,
+      "title": "Attack clock",
+      "direction": "layout",
+      "hypothesis": "A small countdown below the hunt label should stay readable even at the camera edge.",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-16",
+      "note": "The claw and eye have distinct emblems, an action tip and their own timer. Portrait gives them the bounty slot while danger is live.",
+      "tested": {
+        "against": 147,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Tested warning bounds, urgency and dismissal in both layouts. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 149,
+      "cycle": 23,
+      "title": "Last chance",
+      "direction": "information",
+      "hypothesis": "Keep the guard state visible between attacks and call out the last chance.",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-16",
+      "note": "A guard absorbs the first hit. The next warning says LAST LIFE until the threat is gone.",
+      "tested": {
+        "against": 148,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Checked the guard message after a hit and the next eye warning for overflow. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 150,
+      "cycle": 23,
+      "title": "Read the exit",
+      "direction": "core-interaction",
+      "hypothesis": "Check the actual exit separately and label landing risk without recoloring the organ guide.",
+      "outcome": "kept",
+      "featured": true,
+      "date": "2026-12-16",
+      "note": "Holding aim reports landing risk independently of the color for organ damage. The clock stops while aiming.",
+      "tested": {
+        "against": 149,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Held a Through exit for four seconds, then compared the predicted and actual landing. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 151,
+      "cycle": 23,
+      "title": "Follow the finish",
+      "direction": "core-interaction",
+      "hypothesis": "Project the selected after-slash pose without advancing its sequence.",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-16",
+      "note": "Omnislash gets a check or cross at the projected landing, including the extra travel of the flips.",
+      "tested": {
+        "against": 150,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Sampled all five poses and compared each projected position with the finished slash. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 152,
+      "cycle": 23,
+      "title": "Teach the counter",
+      "direction": "onboarding",
+      "hypothesis": "Teach the hold with the first threat, then put the full rules on pause.",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-16",
+      "note": "The warning lists the hold control. Pause explains both escapes and the two-hit rule on Riftmaw.",
+      "tested": {
+        "against": 151,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Checked the single-line label, pause freeze and stage-specific help. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 153,
+      "cycle": 24,
+      "title": "Rising threat",
+      "direction": "audio",
+      "hypothesis": "Use two distinct charge pitches and a short final call that respects held aim.",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-16",
+      "note": "A low rising claw cue and higher eye cue give way to a late double pulse. Holding aim stops the next cue.",
+      "tested": {
+        "against": 152,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Held the charge over three seconds. Confirmed exactly one late warning after release. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 154,
+      "cycle": 24,
+      "title": "Hear the outcome",
+      "direction": "audio",
+      "hypothesis": "Use a bright falling note for interruption, a passing rush for a dodge and a hard crack on guard loss.",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-16",
+      "note": "Claw and beam have separate releases. A guard break adds a crack and bass hit. Interrupting collapses the note.",
+      "tested": {
+        "against": 153,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Collected the sound events for beam hit, interrupted claw and a clean dodge. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 155,
+      "cycle": 24,
+      "title": "Retry without a trap",
+      "direction": "core-interaction",
+      "hypothesis": "Only Retry or Main menu should leave the defeat panel. Block a late undo and aim during the final impact.",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-16",
+      "note": "Retry starts a clean Riftmaw hunt in the same mode. Escape cannot strand the player between defeat and retry.",
+      "tested": {
+        "against": 154,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Tried undo, pause and Escape on the last hit, then activated the focused Retry control. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 156,
+      "cycle": 24,
+      "title": "Replay the decision",
+      "direction": "core-interaction",
+      "hypothesis": "Restore the saved attack at each gesture and play its recorded outcome using the same injury clock.",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-16",
+      "note": "A replay keeps the hit and escape choices the player made, even when pauses are compressed.",
+      "tested": {
+        "against": 155,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Replayed a recorded guard loss followed by a beam interruption, checking the result at each cut. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 157,
+      "cycle": 24,
+      "title": "Freeze on the tell",
+      "direction": "motion",
+      "hypothesis": "Display the tell during an early hold and ease the loaded limb down into the return.",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-16",
+      "note": "An instant second hold reveals the warning immediately. The shoulder settles into the sheath animation and the exit test uses the finished pose.",
+      "tested": {
+        "against": 156,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Held after four frames and measured shoulder load just before, on and after sheathing. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 158,
+      "cycle": 24,
+      "title": "Out of reach",
+      "direction": "core-interaction",
+      "hypothesis": "Confirm a safe landing during the remaining windup, keeping the live hazard in view for the next cut.",
+      "outcome": "kept",
+      "featured": true,
+      "date": "2026-12-16",
+      "note": "The warning confirms an escape while the attack finishes. Rapid par routes secure the harvest. Only Riftmaw can counter.",
+      "tested": {
+        "against": 157,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Checked an escape before and after release, queued both par routes and sampled all ten other mode and hunt combinations. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 159,
+      "cycle": 24,
+      "title": "Fight, then harvest",
+      "direction": "core-interaction",
+      "hypothesis": "Disabling real attack sources before revealing the bounty gives each phase its own goal.",
+      "outcome": "kept",
+      "featured": true,
+      "date": "2026-12-16",
+      "note": "Through opens with a Riftmaw fight. Sever both arms and strike the main eye to reveal a choice of heart, venom gland or both. The wounded body carries forward into a fresh harvest. Omnislash goes straight to free-angle extraction.",
+      "tested": {
+        "against": 158,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Cleared both phases on desktop and emulated phone, collected all three bounties, verified undo, held aim, guard loss, replay, demo and no attacks in Omnislash or on the other five aliens."
+      }
+    },
+    {
+      "version": 160,
+      "cycle": 24,
+      "title": "Six hunts, six fights",
+      "direction": "core-interaction",
+      "outcome": "kept",
+      "featured": true,
+      "date": "2026-12-16",
+      "hypothesis": "Players can learn a different escape and disabling sequence for each species by watching the source that charges up.",
+      "note": "All six Through hunts start with a fight. Ten new attacks use the same shapes for their warnings and damage. Sever the glowing source to stop a strike. Bellwraith gains a mist lung, and Eclipse can offer all three organs. Omnislash still starts with extraction.",
+      "tested": {
+        "against": 159,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "On desktop and phone layouts, checked all ten new moves for a valid escape, held aim, a real interruption, contact and defeat. Completed every new bounty and full-set replay. Checked all demos at 30, 60 and 120 Hz and preserved instant Omnislash."
+      }
+    },
+    {
+      "version": 161,
+      "cycle": 25,
+      "title": "Opening position",
+      "direction": "core-interaction",
+      "hypothesis": "Starting on the recorded release pose keeps a midair attack airborne.",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-17",
+      "note": "A jump now carries into the first shot.",
+      "tested": {
+        "against": 160,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Replayed an airborne opener at x 237. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 162,
+      "cycle": 25,
+      "title": "Cut to the beat",
+      "direction": "motion",
+      "hypothesis": "Compress pauses while letting faster releases arrive closer together.",
+      "outcome": "kept",
+      "featured": true,
+      "date": "2026-12-17",
+      "note": "The quick chain lands in half a second, with a cap on long waits.",
+      "tested": {
+        "against": 161,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Timed three quick releases and tested a three-second gap. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 163,
+      "cycle": 25,
+      "title": "Moving targets",
+      "direction": "core-interaction",
+      "hypothesis": "Interpolate recorded reaction time over the edited gap and land exactly at release.",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-17",
+      "note": "Moving anatomy keeps up, including the switch to the chosen bounty.",
+      "tested": {
+        "against": 162,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Checked motion at mid-gap and the subsequent Through origins. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 164,
+      "cycle": 25,
+      "title": "Clean release",
+      "direction": "visual-style",
+      "hypothesis": "Let the action itself reveal the player's line.",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-17",
+      "note": "Dropped the mock drag and region guides from the film.",
+      "tested": {
+        "against": 163,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Checked the lead and first contact with no aim overlay. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 165,
+      "cycle": 25,
+      "title": "Credit the actual run",
+      "direction": "information",
+      "hypothesis": "Use original style events even if the edit accelerates the spacing.",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-17",
+      "note": "The director cannot manufacture a timing bonus.",
+      "tested": {
+        "against": 164,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Compared style events and the pre-results payout for three deliberate strokes. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 166,
+      "cycle": 25,
+      "title": "Unbroken motion",
+      "direction": "motion",
+      "hypothesis": "Run the hero at full speed right up to the return while keeping the simulated injury clock separate.",
+      "outcome": "kept",
+      "featured": true,
+      "date": "2026-12-17",
+      "note": "The final pose flows directly into the return.",
+      "tested": {
+        "against": 165,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Measured full-speed follow-through before the sheath. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 167,
+      "cycle": 26,
+      "title": "Sword hand",
+      "direction": "layout",
+      "hypothesis": "Push into the crouching samurai before the first camera cut.",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-17",
+      "note": "The hunter fills the opening, leaving space on the left for a title.",
+      "tested": {
+        "against": 166,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Checked framing at the end of the push. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 168,
+      "cycle": 26,
+      "title": "Blade axis",
+      "direction": "motion",
+      "hypothesis": "Cut directly onto the new stroke and dolly along the exit vector.",
+      "outcome": "kept",
+      "featured": true,
+      "date": "2026-12-17",
+      "note": "The action cuts across the frame with the player’s line.",
+      "tested": {
+        "against": 167,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Measured the first contact and the next change of direction. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 169,
+      "cycle": 26,
+      "title": "Macro pursuit",
+      "direction": "layout",
+      "hypothesis": "Test a fixed threefold zoom through the entire dash.",
+      "outcome": "discarded",
+      "featured": false,
+      "date": "2026-12-17",
+      "note": "The fixed close-up clipped the hunter on both screens. Keep detail shots for brief holds.",
+      "tested": {
+        "against": 168,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Counted frames that lost the actor over 41 frames. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 170,
+      "cycle": 26,
+      "title": "Room to land",
+      "direction": "layout",
+      "hypothesis": "Alternate wide strokes with closer follow shots and constrain scale by the projected landing.",
+      "outcome": "kept",
+      "featured": true,
+      "date": "2026-12-17",
+      "note": "Tight shots keep the landing visible and wide shots let the alien read.",
+      "tested": {
+        "against": 168,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Sampled three exits and measured the tightest zoom. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 171,
+      "cycle": 26,
+      "title": "Anatomy reveal",
+      "direction": "motion",
+      "hypothesis": "Track toward the actual chosen organ as the fight resolves.",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-17",
+      "note": "The next target comes into focus before the harvest.",
+      "tested": {
+        "against": 170,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Watched the reveal, automatic bounty selection and hidden picker. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 172,
+      "cycle": 26,
+      "title": "Aftershock",
+      "direction": "motion",
+      "hypothesis": "Hand off to the existing sheath close-up, then pull out to show the debris and recovered organs.",
+      "outcome": "kept",
+      "featured": true,
+      "date": "2026-12-17",
+      "note": "The frame steadies after the click and lets the pieces fall.",
+      "tested": {
+        "against": 171,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Sampled landing, break and settled composition. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 173,
+      "cycle": 27,
+      "title": "Cinema gate",
+      "direction": "layout",
+      "hypothesis": "Give the whole replay one clean film frame.",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-17",
+      "note": "Only the actors and effects remain in the active image.",
+      "tested": {
+        "against": 172,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Inspected top matte pixels and HUD state during and after playback. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 174,
+      "cycle": 27,
+      "title": "Hunt title",
+      "direction": "visual-style",
+      "hypothesis": "Reveal the name and mode with a diagonal wipe over the opening shot.",
+      "outcome": "kept",
+      "featured": true,
+      "date": "2026-12-17",
+      "note": "The opening shot now identifies the game, hunt and mode.",
+      "tested": {
+        "against": 173,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Rendered the opening and checked graphics context restoration. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 175,
+      "cycle": 27,
+      "title": "Bounty insert",
+      "direction": "information",
+      "hypothesis": "Dim unselected organs and label the selected bounty.",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-17",
+      "note": "The selected organ holds the light. Its name bridges the two phases.",
+      "tested": {
+        "against": 174,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Checked the pulse heart reveal while the second organ remains unselected. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 176,
+      "cycle": 27,
+      "title": "Ink on contact",
+      "direction": "visual-style",
+      "hypothesis": "Use a brief fan of ink strokes aligned with the delivered slash.",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-17",
+      "note": "Edge lines accent the contact without covering its center.",
+      "tested": {
+        "against": 175,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Checked the last impact and the decay back to clean animation. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 177,
+      "cycle": 27,
+      "title": "Breath before the click",
+      "direction": "audio",
+      "hypothesis": "Introduce a low opening swell and duck rooftop wind during the final slide.",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-17",
+      "note": "The wind recedes before the existing mechanical click.",
+      "tested": {
+        "against": 176,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Ran with a live AudioContext through the return and snap. Perceptual balance remains open. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 178,
+      "cycle": 27,
+      "title": "Last exposure",
+      "direction": "layout",
+      "hypothesis": "Extend the final shot into a short printed score over the settled scene.",
+      "outcome": "kept",
+      "featured": true,
+      "date": "2026-12-17",
+      "note": "The result has time to read before the original rewards return.",
+      "tested": {
+        "against": 177,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Compared the last exposure with the result panel. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 179,
+      "cycle": 28,
+      "title": "Surgeon",
+      "direction": "information",
+      "hypothesis": "Name a successful harvest at or under par and show its cut count.",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-17",
+      "note": "Surgeon celebrates saving cuts. The replay still reports the original credits.",
+      "tested": {
+        "against": 178,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Checked the three-cut pulse heart against par. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 180,
+      "cycle": 28,
+      "title": "Ghost",
+      "direction": "core-interaction",
+      "hypothesis": "Award Ghost only if every actual harvest interval stays within 550 ms.",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-17",
+      "note": "The compressed replay cannot grant Ghost.",
+      "tested": {
+        "against": 179,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Compared 400 ms releases with a slower edited sequence. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 181,
+      "cycle": 28,
+      "title": "Eclipse and Untouchable",
+      "direction": "information",
+      "hypothesis": "Distinguish a full multi-organ haul from a fight without a guard break.",
+      "outcome": "kept",
+      "featured": true,
+      "date": "2026-12-17",
+      "note": "A fight can earn Untouchable alongside the harvest style.",
+      "tested": {
+        "against": 180,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Replayed a multi-organ harvest and checked the difference a guard hit makes. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 182,
+      "cycle": 28,
+      "title": "Find the hero cut",
+      "direction": "motion",
+      "hypothesis": "Find the best multi-part sever, organ skim or intersection and emphasize its landing.",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-17",
+      "note": "Give a real highlight room in the frame, even when it is early.",
+      "tested": {
+        "against": 181,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Matched the peak to an original stroke and clipped ink to the picture. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 183,
+      "cycle": 28,
+      "title": "The decisive stroke",
+      "direction": "core-interaction",
+      "hypothesis": "Compare disabled anatomy on consecutive strikes, rewarding a multi-part takedown.",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-17",
+      "note": "Different routes now feature their strongest sever or crossing.",
+      "tested": {
+        "against": 182,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Checked the desktop double sever and the phone route’s triple crossing. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 184,
+      "cycle": 28,
+      "title": "Style citation",
+      "direction": "layout",
+      "hypothesis": "Show each earned style and its exact reason beside the replay offer.",
+      "outcome": "kept",
+      "featured": true,
+      "date": "2026-12-17",
+      "note": "Style is explained on the result without changing grade or payout.",
+      "tested": {
+        "against": 183,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Checked stacked badges, their width and Replay from the real result panel. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 185,
+      "cycle": 29,
+      "title": "Playback strip",
+      "direction": "navigation",
+      "hypothesis": "Put an explicit results control and a chapter label in the lower matte.",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-17",
+      "note": "The phase and exit route are visible on both screens.",
+      "tested": {
+        "against": 184,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Used Results mid-scan and checked the original bounty. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 186,
+      "cycle": 29,
+      "title": "Hold frame",
+      "direction": "core-interaction",
+      "hypothesis": "Pause the whole film with a button or Space, including audio and simulation.",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-17",
+      "note": "Pause holds the camera and reaction clocks together.",
+      "tested": {
+        "against": 185,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Paused for sixty updates and resumed by keyboard. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 187,
+      "cycle": 29,
+      "title": "Run it back",
+      "direction": "navigation",
+      "hypothesis": "Rewind to the original fight or harvest without writing another score.",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-17",
+      "note": "The entire hunt is available again in one action.",
+      "tested": {
+        "against": 186,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Rewound the scan and confirmed the exact completed fight object on exit. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 188,
+      "cycle": 29,
+      "title": "Cut map",
+      "direction": "layout",
+      "hypothesis": "Mark the standout release on a progress line and advance it over the actual phases.",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-17",
+      "note": "The gold diamond previews the standout contact.",
+      "tested": {
+        "against": 187,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Tracked marker placement on combat and harvest peaks. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 189,
+      "cycle": 29,
+      "title": "Spotlight",
+      "direction": "motion",
+      "hypothesis": "Ease down only through the chosen crossing, then accelerate back into the run.",
+      "outcome": "kept",
+      "featured": true,
+      "date": "2026-12-17",
+      "note": "Spotlight stretches the peak only. Choosing it late restarts the shot sequence.",
+      "tested": {
+        "against": 188,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Measured a 19% contact speed and a full-speed exit, then tested half speed. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 190,
+      "cycle": 29,
+      "title": "Highlight cue",
+      "direction": "information",
+      "hypothesis": "Give Spotlight its own explicit toggle and identify what earned the moment.",
+      "outcome": "kept",
+      "featured": true,
+      "date": "2026-12-17",
+      "note": "Spotlight is a dedicated choice. It labels the actual cut on screen.",
+      "tested": {
+        "against": 189,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Enabled Spotlight after the marked action, checked rewind, caption, width and toggle off. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 191,
+      "cycle": 30,
+      "title": "Clean video feed",
+      "direction": "core-interaction",
+      "hypothesis": "Capture the live film into an in-memory video without any DOM controls.",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-17",
+      "note": "Captured the canvas with on-screen controls excluded.",
+      "tested": {
+        "against": 190,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Encoded ten rendered samples to memory and checked that the video track stopped. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 192,
+      "cycle": 30,
+      "title": "Game mix",
+      "direction": "audio",
+      "hypothesis": "Tap the heard mix after the limiter and disconnect it at the end.",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-17",
+      "note": "Game audio follows the sound setting. No microphone access is involved.",
+      "tested": {
+        "against": 191,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Checked the audio and video tracks, muted recording, and teardown on both screens. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 193,
+      "cycle": 30,
+      "title": "Make clip",
+      "direction": "navigation",
+      "hypothesis": "Offer a one-tap Spotlight recording on results, then a local download link.",
+      "outcome": "kept",
+      "featured": true,
+      "date": "2026-12-17",
+      "note": "A replayable result can produce a clean, player-controlled download.",
+      "tested": {
+        "against": 192,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Ran Make clip to completion, checked the in-memory file, name and results link. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 194,
+      "cycle": 30,
+      "title": "Safe interruption",
+      "direction": "core-interaction",
+      "hypothesis": "Cancel in-progress captures on visibility and size changes, with a usable result to retry.",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-17",
+      "note": "An interrupted take returns to results and offers a retry.",
+      "tested": {
+        "against": 193,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Cancelled by interruption and by the playback strip. Checked track cleanup and the original bounty. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 195,
+      "cycle": 30,
+      "title": "Share sheet",
+      "direction": "navigation",
+      "hypothesis": "Expose native sharing only for a file the browser can share, keeping the download available.",
+      "outcome": "kept",
+      "featured": false,
+      "date": "2026-12-17",
+      "note": "Save always stays available when the recording succeeds. Share requires device support.",
+      "tested": {
+        "against": 194,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Stubbed support and rejection, checked explicit activation and object URL cleanup. No external share. Checked keyboard aim, slash and undo in desktop and phone layouts."
+      }
+    },
+    {
+      "version": 196,
+      "cycle": 30,
+      "title": "Director’s cut",
+      "direction": "layout",
+      "hypothesis": "Make both edits selectable before recording and allow a new take on the same result.",
+      "outcome": "kept",
+      "featured": true,
+      "date": "2026-12-17",
+      "note": "Save a full-speed or Spotlight edit. The director also keeps each enemy response, even if the alien attacks again before the next input.",
+      "tested": {
+        "against": 195,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Decoded a real full-speed file in memory, checked both dimensions, then selected a fresh Spotlight take. Checked keyboard aim, slash and undo in desktop and phone layouts. Reproduced the guard hit and subsequent interruption across a long input gap. Checked Spotlight on a tenth slash crossing nine seams before Thousand Cuts."
+      }
+    },
+    {
+      "version": 197,
+      "cycle": 30,
+      "title": "Edge of the blade",
+      "direction": "motion",
+      "outcome": "kept",
+      "featured": true,
+      "date": "2026-12-17",
+      "hypothesis": "Tracking the cutting edge across a real patch of skin makes the contact readable in slow motion.",
+      "note": "Spotlight follows a two-handed draw through the marked cut. Skin peels apart, fibres stretch and the blade sheds fluid on the turn. A longer hunt can get a second angle.",
+      "tested": {
+        "against": 196,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Tested 42 close shots in both modes across all six aliens on desktop and emulated phone. Checked blade position, coverage, sound cues, all three flourishes, pause, the original rewards and in-memory video playback. Adjusted the blade path to remove the effect of the landing lift."
+      }
+    },
+    {
+      "version": 198,
+      "cycle": 30,
+      "title": "Buried steel",
+      "direction": "motion",
+      "outcome": "kept",
+      "featured": true,
+      "date": "2026-12-17",
+      "hypothesis": "Showing only the steel nearest the guard until the exit should make the blade feel embedded in the alien.",
+      "note": "Replay now starts in Spotlight. Skin closes over the katana during the cut. The samurai lifts the blade free as he reaches the far edge. Press H or tap Spotlight to watch at full speed.",
+      "tested": {
+        "against": 197,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Verified 42 close shots across all six hunts and both modes on desktop and emulated phone. Checked depth, tip framing, release, pause, audio cues and the original score. Panned for the withdrawal on steep strokes."
+      }
+    },
+    {
+      "version": 199,
+      "cycle": 30,
+      "title": "Closing the gap",
+      "direction": "motion",
+      "outcome": "kept",
+      "featured": true,
+      "date": "2026-12-17",
+      "hypothesis": "An approach toward the alien can give the first slash momentum within the existing 840 ms opening.",
+      "note": "Kept four entrances. Replay cycles through a forward flip, teleport, sprint and dive. The camera follows the samurai into the recorded first pose with the katana sheathed. Rewind and clip export keep the same entrance.",
+      "tested": {
+        "against": 198,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Verified all four approaches from the roof and midair on opposite sides, on desktop and emulated phone at 20–120 Hz. Checked pause, restart, first-cut timing, Through phase changes and clip export. Reconstructed 163 strokes across six hunts and both modes."
+      }
+    },
+    {
+      "version": 200,
+      "cycle": 30,
+      "title": "Light at the guard",
+      "direction": "motion",
+      "outcome": "kept",
+      "featured": true,
+      "date": "2026-12-17",
+      "hypothesis": "Shorter slow-motion shots can keep the blade readable while a continuous push toward the hands gives the live finish its own impact.",
+      "note": "Kept 0.40 and 0.28 second Spotlight crossings and the original diagonal sheath cutaway for every Spotlight finish. In live play and regular replay, the samurai brings both hands forward and light escapes when the guard meets the scabbard. The camera pulls back for the breakup.",
+      "tested": {
+        "against": 199,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Checked 42 close-ups across both modes and all six aliens at 20–120 Hz on desktop and emulated phone. Verified hand alignment, click timing, framing, playback speed selection, Thousand Cuts, original dash positions and both clip edits. Checked the flash in portrait and landscape."
+      }
     }
   ],
   "reviews": {
@@ -3625,6 +5719,24 @@
     "9": "Linking the arc to the moving hand made a stronger difference than extra ghosts. The old spin reversed midway. A single leap with knee compression made the return easier to follow. Directions included visual-style, polish, core-interaction.",
     "10": "The second drawing surface unlocked joint movement while preserving every cut. The head and wrist delays read most clearly on the heavy species. More small eye changes would be repetitive. Give the whole entrance weight next. Directions included core-interaction, visual-style, polish.",
     "11": "Anchoring the giants and separating flight from walking mattered more than another idle wave. Soft drag and breathing add life up close. The opposite silhouette now needs foot contact and a better handoff from running to attacking. Directions included core-interaction, visual-style, polish.",
-    "12": "The biggest gains came from matching movement across the transitions between running, turning, striking and landing. Small costume details matter less than the sweep and opponent reaction. A future pass should try genuinely different movement for each enemy during anticipation. Directions included core-interaction, visual-style, polish."
+    "12": "The biggest gains came from matching movement across the transitions between running, turning, striking and landing. Small costume details matter less than the sweep and opponent reaction. A future pass should try genuinely different movement for each enemy during anticipation. Directions included core-interaction, visual-style, polish.",
+    "13": "Suspension made the next line matter. Capping travel and respecting previous cut edges preserved close cuts. The wide swing was excessive. Another set of radial lines would repeat the same cue, so the next cycle should deform the tissue itself. Tested gameplay and visual approaches.",
+    "14": "Following the actual cut through the deformed membrane was the largest gameplay gain. Fine highlights need the darker interior for contrast. More droplets would crowd narrow wounds. Move on to repeated cuts on falling pieces. Covered interaction and visual design.",
+    "15": "Independent recutting changed what a second gesture can do. The observed rotation difference came from inherited travel and a mass-dependent impulse. Repeating the old one-piece rule on a stump failed when the eye sweep crossed a shoulder spike. Keep the new geometry and move the experiment to armor. Explored physical interaction and visual feedback.",
+    "16": "Mass-dependent motion made a rib feel different from a membrane. The bevel and chip direction were more legible than simply increasing brightness. Repeating shell audio on every plate would mask the click, so use a single timed crack. Covered physical interaction, visual feedback and sound. Next check the transfer into breakup.",
+    "17": "Restoring the correct cell area mattered most. A solved harvest had lost its precision bonus because neighboring polygons were counted as holes. The new checks compare against independent area division. Replay now preserves return timing. Additional light during the hold would compete with aim, so keep the ripple after the click. Covered interaction and visual timing.",
+    "18": "Predicting queued landings eliminated a large error during fast Through inputs. Matching curved fibers and tying the membrane to them made support loss readable without more markers. Contact cropping reduced unnecessary reads. Tested interaction, visuals and performance. Keep v116 for the player’s trial before considering any other species.",
+    "19": "Choosing a surviving arm or the main eye made the danger respond to real cuts. The chasing mark jumped 530–656 units on a reversal and removed the reward for repositioning. Keep the fixed landing and the quieter entrance. More concentric rings would repeat the same cue. Test actual contact next.",
+    "20": "The long eye lane made the escape depend on direction. One guard left time to learn, while a second hit and immediate retry gave the warning real stakes. More hit rings would obscure the landing. Keep both shapes and try interrupting a real attack by taking away its source.",
+    "21": "The severed arm, diverted guard hand and wounded eye now break a real attack. An early landing test punished a cut still in transit, so release wins the tie. More impact text would repeat the slash feedback. Move the actual attacker and build its tell from that motion.",
+    "22": "The shoulder draw makes the attacker legible and moves the collision mask with the wrist. The three rake marks read against the narrower beam. More sparks would crowd the silhouette. The hit flash persists when scene time stops. Separate that decay and preview the landing while aiming.",
+    "23": "The preview now predicts the exit in both control modes, including all five finishes. A dedicated timer freed the organ guide to keep reporting damage. Adding a third marker would crowd the tip. Focus on sound and try breaking the system with retries, demos, rapid inputs and undo.",
+    "24": "The clearest moment is landing outside the attack and watching the original target get hit. Audio now marks each outcome, held aim stops new cues and replay preserves the player's choices. Extra warnings would compete with the slash. Keep this trial on Riftmaw until the player assesses pressure and timing.",
+    "25": "Release spacing changes the whole rhythm, especially between a deliberately placed cut and a quick pair. Recorded geometry and style keep that edit honest. Another timing adjustment would be hard to see. Use the stronger v166 to compose real camera cuts around contact and landing.",
+    "26": "The most useful cut is from the crouched opener onto the first attack axis. Holding a macro lens through the crossing lost the actor in 20 of 41 desktop samples and five on mobile. Adaptive landing shots did better. More zoom would be repetitive. Build a film identity and let the click breathe.",
+    "27": "The chosen organ coming forward is the most informative shot. The title and payoff read better with the live aim overlays removed, and the sheath deserves a clean frame. Avoid another transition on every slash. Instead look for the player’s standout action and put their style on the film.",
+    "28": "Comparing disabled parts rather than timestamps singled out Riftmaw’s double sever on desktop and a triple crossing on the phone route. That is a stronger reason to revisit a sequence than another title. Keep the reasons visible on results, then let the player slow that moment without changing live timing.",
+    "29": "Spotlight makes the selected moment legible at 19% speed while leaving the rest of the film at full tempo. Separate pause, rewind and half speed controls work in both chapters. Adding more controls on the matte would crowd a phone. Build a clean local video from the same take, with controls outside the recording.",
+    "30": "Video playback from the generated file, with the full-speed or Spotlight edit selected before capture, is the biggest win. Keep saving and supported sharing together, and avoid more prompts during playback. Start from v196 for real phone checks, then explore interactive arenas."
   }
 }

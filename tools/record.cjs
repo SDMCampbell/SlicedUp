@@ -1,7 +1,11 @@
 const {chromium}=require('playwright'),path=require('node:path'),fs=require('node:fs')
-const finishes=process.argv.includes('--finishes'),only=!!process.argv[2]&&!finishes
-const width=1600,height=900,fps=60,seconds=finishes?15:29,rate=48000
-const output=finishes?'Kiru-Finishes.mp4':'Kiru-Preview.mp4'
+const finishes=process.argv.includes('--finishes'),impact=process.argv.includes('--impact')
+const injury=process.argv.includes('--injury')
+const reactions=process.argv.includes('--reactions')
+const barrage=process.argv.includes('--barrage')
+const only=!!process.argv[2]&&!finishes&&!impact&&!injury&&!reactions&&!barrage
+const width=1600,height=900,fps=60,seconds=barrage?11:reactions?32:injury||impact||finishes?15:29,rate=48000
+const output=barrage?'Kiru-Thousand-Cuts.mp4':reactions?'Kiru-Reactions.mp4':injury?'Kiru-Riftmaw.mp4':impact?'Kiru-Impact.mp4':finishes?'Kiru-Finishes.mp4':'Kiru-Preview.mp4'
 const {mp4,u16,u32,cat,str}=require('./mp4.cjs')({width,height,fps,seconds,rate})
 ;(async()=>{
 const b=await chromium.launch({channel:'chrome',headless:true})
@@ -10,22 +14,68 @@ let p=await b.newPage({viewport:{width,height}})
 p.on('pageerror',console.log)
 await p.addInitScript(()=>window.requestAnimationFrame=()=>{})
 await p.goto(require('url').pathToFileURL(path.resolve('Kiru.html')).href)
-let {v,a,wav}=await p.evaluate(async({width,height,fps,seconds,rate,only,finishes})=>{
+let {v,a,wav}=await p.evaluate(async({width,height,fps,seconds,rate,only,finishes,impact,injury,reactions,barrage})=>{
  offline=true
+ startMode('omnislash')
  enableAudio(new OfflineAudioContext(1,seconds*rate,rate))
  // Full extractions bookend four short encounters. Keep a continuous audio
  // clock across the edits so impacts and the sheathing click stay in sync.
- const starts=[0,9.6,11.6,13.6,15.6,17.6].map(t=>Math.round(t*fps))
+ const starts=(barrage?[0]:reactions?[0,4.5,8.5,12.5,19.25,23.5]:impact?[0,4.25]:[0,9.6,11.6,13.6,15.6,17.6]).map(t=>Math.round(t*fps))
  // One five-cut hunt in real time. Show a magnified view of the live pose
  // alongside the playfield and pull the divider away for the closing shot.
  const reel=finishes?surface(width,height):canvas
- const releases=[105,210,315,420,525]
+ const releases=barrage?[100,129,156,181,205,227,247,265,282,308]:injury?[118,298,446,565,616]:[105,210,315,420,525]
  let moves
- function perform(i){
-  if(!i)reset(3)
-  if(i===65){
+ // Six real-time sequences. Show the initial drift, a wing collapse
+ // and a final harvest with the full click and release.
+ function performReactions(frame){
+  const i=frame-starts[stage]
+  if(i===78){
    focus()
-   moves=examples[stage].map(pair=>pair.map(localPoint))
+   const y=injuryRig.eyes[stage===4?5:0].center[1]
+   const across=h=>[[-244,h],[232,h]],eye=across(y)
+   moves=[
+    [eye,across(-267),[[-230,-54],[100,-222]]],
+    [eye,across(-151)],
+    [across(-471),[[-227,-74],[134,-185]]],
+    [[[230,-162],[230,-531]]],
+    [[[262,-115],[262,-529]],eye],
+    [eye,...examples[5].map(pair=>pair.map(localPoint))]
+   ][stage]
+  }
+  if(i<78||mode!=='focus')return
+  const next=cuts.length,remaining=95+next*(stage===5?24:36)-i
+  if(next<moves.length&&remaining<=12){
+   const [a,b]=moves[next]
+   if(remaining===0){aim=null;strike(a,b)}
+   else aim={a,b:a.map((v,j)=>mix(v,b[j],smooth((12-remaining)/11)))}
+  }
+  if((stage===3&&i===166)||(stage===5&&i===268)){
+   if(stage===3&&!injuryState().loss.some(x=>x.kind==='wing'))throw Error('No lost wing')
+   if(stage===5&&!carve.ready)throw Error('Incomplete final harvest')
+   sheathe()
+  }
+ }
+ function perform(i){
+  if(!i)reset(barrage||injury?0:3)
+  if(i===(barrage?76:injury?101:65)){
+   focus()
+   if(barrage){
+    // Riftmaw's demo takes three releases. Add seven more to reach the limit.
+    moves=[...examples[stage],[[-221,126],[192,135]],[[220,-195],[-220,-195]],[[-258,-117],[124,-195]],
+     [[170,-203],[166,173]],[[209,120],[-220,153]],[[-181,140],[-133,-201]],
+     [[-250,-175],[158,-98]]].map(pair=>pair.map(localPoint))
+   }else if(injury){
+    const y=injuryRig.eyes[0].center[1]
+    // The eye, left arm and leg are cut in real play. The arm cut
+    // doubles as the lower edge of the heart's triangular extraction.
+    moves=[[[-226,y],[260,y]],[[250,-263],[-250,-263]],[[-230,-54],[100,-222]],
+     [localPoint([-75,50]),localPoint([0,-86])],[localPoint([0,-86]),localPoint([75,50])]]
+   }else moves=examples[stage].map(pair=>pair.map(localPoint))
+  }
+  if(injury&&i===663){
+   if(!carve.ready||!injuryState().eye||!injuryState().loss.some(p=>p.kind==='leg'))throw Error('Incomplete Riftmaw preview')
+   sheathe()
   }
   if(!moves||mode!=='focus')return
   const next=cuts.length,remaining=releases[next]-i
@@ -81,9 +131,15 @@ let {v,a,wav}=await p.evaluate(async({width,height,fps,seconds,rate,only,finishe
  enc.configure({codec:'avc1.4d002a',width,height,framerate:fps,latencyMode:'realtime',bitrate:finishes?22500000:16500000})
  for(let i=0;i<fps*seconds;i++){
   const encounter=starts.indexOf(i)
-  if(!finishes&&encounter>=0)reset(encounter,true)
+  // Open with an Omnislash crossing, then play the complete Through hunt.
+  if(reactions&&encounter>=0)reset(encounter)
+  else if(impact&&encounter>=0){
+   if(encounter===1)startMode('through')
+   reset(encounter===0?2:0,true)
+  }else if(!barrage&&!finishes&&!injury&&encounter>=0)reset(encounter,true)
   if(i)advance(1/fps)
-  if(finishes)perform(i)
+  if(reactions)performReactions(i)
+  if(finishes||injury||barrage)perform(i)
   if(only)continue
   render()
   const fade=smooth((i/fps-seconds+.45)/.44)
@@ -94,6 +150,7 @@ let {v,a,wav}=await p.evaluate(async({width,height,fps,seconds,rate,only,finishe
   if(enc.encodeQueueSize>4)await enc.flush()
   if(err)throw new Error(err)
  }
+ if(barrage&&(!storm||mode!=='fall'||cutouts.length||score||!chunks.length))throw Error('Missing Thousand Cuts')
  if(finishes&&(!carve.ready||new Set(cuts.map(l=>l.variant)).size!==5))throw Error('Incomplete showcase')
  await enc.flush();enc.close()
  let buf=await ac.startRendering(),samples=buf.getChannelData(0)
@@ -116,7 +173,7 @@ let {v,a,wav}=await p.evaluate(async({width,height,fps,seconds,rate,only,finishe
   t.data=base(data)
  }
  return {a,v,wav:base(new Uint8Array(samples.buffer))}
-},{width,height,fps,seconds,rate,only,finishes})
+},{width,height,fps,seconds,rate,only,finishes,impact,injury,reactions,barrage})
 let samples=Buffer.from(wav,'base64'),pcm=Buffer.alloc(samples.length/4)
 for(let i=0;i<pcm.length/2;i++) pcm.writeInt16LE(Math.max(-32767,Math.min(32767,Math.round(32767*samples.readFloatLE(i*8)))),i*2)
 let le=n=>u32(n).reverse(),short=n=>u16(n).reverse()

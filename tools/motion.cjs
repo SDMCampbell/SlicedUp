@@ -17,6 +17,7 @@ async function verify(browser,width,height){
  })
  async function crossing(f){
   await p.goto(url(f))
+  if(f==='Kiru.html')await p.evaluate(()=>startMode('omnislash'))
   return p.evaluate(()=>{
    const samples=[]
    // World-space swipes isolate the movement curve from the new alien poses.
@@ -68,21 +69,24 @@ async function verify(browser,width,height){
    check(original.some((v,j)=>abs(v-pose[j])>40),'Missing recoil '+i)
    check(mask===silhouette&&anchors===JSON.stringify({organs,targets,rig}),'Moving extraction surface '+i)
    tick(35)
-   check(!recoil,'Leaked pose '+i)
+   check(anchors===JSON.stringify({organs,targets,rig}),'Leaked pose '+i)
   }
-  // Check actual pixels as well as the pose. A moving glint, camera or
-  // particle would break the still frame while the HUD counts down.
+  // The scene clock and suspended hero stop while the alien keeps moving.
   for(let stage=0;stage<5;stage++){
    reset(stage);tick(96);focus()
    const pair=[[-170,45],[170,45]]
    strike(...pair.map(localPoint))
    const l=cuts[0]
    tick(54)
-   const image=canvas.toDataURL(),clock=sceneTime,left=timerValue.textContent
+   const image=canvas.toDataURL(),clock=sceneTime,left=timerValue.textContent,elapsed=injuryTime
+   const suspended=JSON.stringify(hero)
    const pose=[true,abs(abs(hero.roll)-TAU)<.001,hero.guard===1&&hero.sheath===0,hero.dive===1,hero.invert===1]
    check(pose[l.variant],'Pose '+l.variant)
    tick(61)
-   check(clock===sceneTime&&image===canvas.toDataURL(),'Scene drift '+l.variant)
+   check(clock===sceneTime,'Scene drift '+l.variant)
+   check(injuryMoving()&&image!==canvas.toDataURL(),'Missing slow reaction')
+   check(abs(injuryTime-elapsed-61*.015/60)<.0001,'Injury speed')
+   check(suspended===JSON.stringify(hero),'Hero drift '+l.variant)
    check(!timer.hidden&&left!==timerValue.textContent,'Countdown stopped')
    const deadline=autoAt-now
    aim={a:localPoint([10,-100]),b:localPoint([10,100])}

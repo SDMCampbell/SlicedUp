@@ -2,14 +2,14 @@
 // keeps every cut, visible contour and recovered specimen in the same pose.
 const alien=surface(1440,1176)
 const palettes=[
- ['#090e23','#172950','#225272','#3888a0','#a7f3f2','#42ffde'],
- ['#190f32','#3a1b57','#682a78','#aa528c','#ffcbef','#ff70d4'],
- ['#0b1826','#17383e','#356357','#91a157','#e5f2a0','#aaff44'],
- ['#11102a','#282359','#453687','#826be2','#ecdfff','#7dfaff'],
- ['#0b142d','#123451','#165e76','#24949f','#a7edff','#37d9ff'],
- ['#150e24','#341733','#682540','#b54555','#ffd7a6','#ffa865']
+ ['#090e23','#172950','#225272','#3888a0','#a7f3f2','#42ffde','#0fd7af'],
+ ['#190f32','#3a1b57','#682a78','#aa528c','#ffcbef','#ff70d4','#d63897'],
+ ['#0b1826','#17383e','#356357','#91a157','#e5f2a0','#aaff44','#6cc72a'],
+ ['#11102a','#282359','#453687','#826be2','#ecdfff','#7dfaff','#529de7'],
+ ['#0b142d','#123451','#165e76','#24949f','#a7edff','#37d9ff','#13a2d6'],
+ ['#150e24','#341733','#682540','#b54555','#ffd7a6','#ffa865','#f25332']
 ]
-let depth,dark,scaleMid,crest,edge,bio,rig
+let depth,dark,scaleMid,crest,edge,bio,fluid,rig
 const paths=new Map()
 function curve(d,col,stroke,width=1){
  let p=paths.get(d)
@@ -27,6 +27,7 @@ function both(fn){
  }
 }
 function lightSpot(x,y,r,power=1){
+ if(c===limbMask)return
  disk(x,y,r+1,depth)
  glow(x,y,r*4,bio,.64*power)
  disk(x,y,r,bio);disk(x-r*.2,y-r*.22,r*.48,edge)
@@ -39,11 +40,19 @@ function horn(x,y,w,h,a,bone=false){
  curve('M13 -14 L32 -35 19 -10Z',bone?rim:bio)
  c.restore()
 }
-function eye(x,y,size,a,t,w=1){
+function eye(x,y,size,a,t,w=1,face){
  c.save();c.translate(x,y);c.rotate(a)
  let blink=1-.95*pow(max(0,cos(t*1.58+.08*sin(y))),142)
- if(recoil)blink*=1-.87*max(0,recoil.kick(.036))
+ if(face?.flinch)blink*=1-.6*face.flinch
  c.scale(size*w,size)
+ if(face){
+  face.trace?.(c.getTransform())
+  const wince=face.eyes?.[face.index++]
+  if(wince){
+   blink*=1-.97*wince
+   glow(0,0,96,red,.92*wince,44)
+  }
+ }
  curve('M-39 -7 Q-16 -19 4 -18 Q27 -15 39 -4 Q8 28 -19 12Z',depth,crest,2)
  c.scale(1,blink)
  glow(0,0,66,bio,.73,25)
@@ -63,16 +72,16 @@ function eye(x,y,size,a,t,w=1){
  c.restore()
 }
 // Tapered appendages are cubic curves with a moving tip and a delayed wave.
-function tendril(a,b,d,e,width,t,accent=false){
+function tendril(a,b,d,e,width,t,accent=false,trace){
  const row=[],under=[],stripe=[],points=[]
  for(let j=0;j<=32;j++){
   const u=j/32,v=1-u
   const at=k=>a[k]*v**3+3*b[k]*v*v*u+3*d[k]*v*u*u+e[k]*u**3
-  const wave=recoil?recoil.kick(.024+.134*u)*u:0
   const drag=level().flying?walk*22*u*u:0
-  points.push([at(0)+18*u*u*sin(6*u-t)-wave*18,
-   at(1)+23*u*u*cos(5*u-t)+wave*(24*(recoil?.dy||0)-18)+drag*sin(step-u*2)])
+  points.push([at(0)+18*u*u*sin(6*u-t),
+   at(1)+23*u*u*cos(5*u-t)+drag*sin(step-u*2)])
  }
+ trace?.(points,width)
  for(let j=0;j<=32;j++){
   const v=1-j/32,[x,y]=points[j],left=points[max(0,j-1)],right=points[min(32,j+1)]
   const angle=atan2(right[1]-left[1],right[0]-left[0])
@@ -80,6 +89,7 @@ function tendril(a,b,d,e,width,t,accent=false){
   row.push(x+nx,y+ny);under.unshift(x-nx,y-ny);stripe.push(x+nx*.6,y+ny*.6)
  }
  shape([...row,...under],accent?scaleMid:dark,depth,3)
+ if(trace&&!trace.live)return
  line(row,accent?edge:crest,1.8);line(stripe,accent?bio:scaleMid,1.7)
  if(width>25){
   for(let j=7;j<31;j+=2){
@@ -118,12 +128,13 @@ function haunch(x,y,side,t,lift){
  for(let j=0;j<3;j++)talon(-32+j*46,-22,.78,-.96)
  c.restore()
 }
-function forelimb(t,side){
- const k=lag=>recoil?recoil.kick(lag+.028*(1+side*recoil.dx)):0
+function forelimb(t,side,pose){
  const swing=lag=>walk*side*sin(step-lag)
- const force=recoil?side*recoil.dx+.32*recoil.dy:0
  c.translate(174+6*inhale(t-.12),-84-7*inhale(t-.12))
- c.rotate(.075*sin(t*1.7+side*2)-.08+.092*swing(.18)-force*.104*k(.012))
+ pose?.joint?.(c.getTransform())
+ if(pose)c.rotate(pose.shoulder)
+ c.rotate(.075*sin(t*1.7+side*2)-.08+.092*swing(.18))
+ if(pose?.lower){c.save();c.globalAlpha=0}
  curve('M-62 -10 Q-11 -106 71 -72 Q117 -55 108 21 L95 90 18 133 -31 34Z',dark,depth,5)
  curve('M16 45 Q74 4 92 -25 Q79 43 42 78 L33 111Z',scaleMid)
  horn(28,-43,65,127,.16)
@@ -133,7 +144,11 @@ function forelimb(t,side){
  curve('M-65 -40 Q-8 -107 65 -115 L-17 -63 17 -71Z',edge)
  curve('M-20 -44 Q45 -87 84 -50 L34 -50 6 -40 30 -32 -5 -25Z',scaleMid)
  for(let j=0;j<5;j++)lightSpot(-15+j*19,-20-j*7+j*j*1.8,5.6-j*.63)
- c.translate(58,87);c.rotate(.17*sin(t*2+side)+.11+.1*swing(.56)-force*.136*k(.051))
+ if(pose?.upper)return
+ if(pose?.lower)c.restore()
+ c.translate(58,87);c.rotate(.17*sin(t*2+side)+.11+.1*swing(.56))
+ pose?.joint?.(c.getTransform())
+ if(pose)c.rotate(pose.elbow)
  curve('M-40 -24 Q-4 -51 60 -11 Q95 89 38 173 L-47 160 Q-71 127 -64 54Z',dark,depth,5)
  curve('M-52 12 C-36 -60 30 -36 71 -13 C106 8 61 136 39 165 Q-44 182 -57 137 Q-74 81 -52 12Z',grad(-18,179,crest,scaleMid,dark),depth,4)
  for(let j=0;j<4;j++){
@@ -144,7 +159,9 @@ function forelimb(t,side){
   c.restore()
  }
  for(let j=0;j<3;j++)horn(54-j*3,23+j*50,28,78-j*6,.48+j*.06)
- c.translate(-3,172);c.rotate(-.08+force*.28*k(.094))
+ c.translate(-3,172);c.rotate(-.08)
+ pose?.joint?.(c.getTransform())
+ if(pose)c.rotate(pose.wrist)
  curve('M-50 19 L-68 -6 -45 -38 Q-15 -57 43 -26 L53 12 26 34 -5 17Z',dark,depth,5)
  for(let i=0;i<4;i++){
   c.save();c.translate(-55+i*31,5+sin(i)*15);c.rotate(.65-i*.24+.12*sin(t*3+i))
@@ -154,19 +171,17 @@ function forelimb(t,side){
   c.restore()
  }
 }
-function feelers(t,side){
- for(let i=0;i<3;i++){
-  let a=t*1.85+side*.51+i*1.28
-  tendril([122,-60],[240,-260],[380,-70+100*sin(a)], [364-26*i+36*cos(a),-175+i*24+56*cos(a)],18-i*3,a,i===0)
- }
+function feeler(t,side,i,trace){
+ const a=t*1.85+side*.51+i*1.28
+ tendril([122,-60],[240,-260],[380,-70+100*sin(a)],[364-26*i+36*cos(a),-175+i*24+56*cos(a)],18-i*3,a,i===0,trace)
 }
-function riftHead(t){
+function riftHead(t,face){
  c.save();c.translate(44+9*sin(t),-184+sin(t*1.83)*7-6*inhale(t-.24));c.rotate(.085+.045*sin(t*1.9))
  // Crown, nape and swept-back spines
  for(let j=0;j<5;j++)horn(-111+j*23,-6-j*13,49+j*5,126-j*5,-1.77+j*.098)
  curve('M-151 61 Q-178 -29 -88 -92 Q-17 -137 81 -81 L162 -26 133 17 50 11 -49 92Z',dark,depth,5)
  curve('M-112 47 Q-50 -51 81 -64 L155 -26 121 18 49 11Z',scaleMid)
- const roar=pow(.5+.5*sin(t*2.46-2.2),3)+(recoil?.54*recoil.kick(.058):0)
+ const roar=pow(.5+.5*sin(t*2.46-2.2),3)+.45*(face?.flinch||0)
  c.save();c.translate(-25,23);c.rotate(.045+.28*roar)
  curve('M-31 -64 C-10 10 60 -95 146 -33 Q114 24 174 34 Q26 104 -31 -64Z',grad(-41,58,depth,'#280e37','#97384f','#f37376'),depth,3)
  curve('M4 4 Q36 -31 101 -18 Q69 32 134 38 C49 61 53 0 4 4Z','#4f1837')
@@ -208,24 +223,32 @@ function riftHead(t){
   c.restore()
  }
  curve('M-75 -83 Q12 -106 101 -61 Q15 -86 -34 -71Z',alpha(rim,.47))
- eye(44,-32,.94,.27,t,1.17)
- eye(-23,-30,.5,.14,t)
- eye(-58,-17,.28,-.26,t)
+ eye(44,-32,.94,.27,t,1.17,face)
+ eye(-23,-30,.5,.14,t,1,face)
+ eye(-58,-17,.28,-.26,t,1,face)
  for(let j=0;j<5;j++)line([-101+j*8,-54+j*3,-81+j*8,-31+j*3],bio,2.6)
  horn(10,-76,40,98,-1.73,true)
  c.restore()
 }
-function torso(t){
+function torso(t,armor){
  const breath=inhale(t)
  c.save()
  c.translate(0,56);c.scale(1+.034*breath,1+.025*breath);c.translate(0,-56)
- ribs(t)
+ ribs(t,armor)
  c.restore()
 }
 function inhale(t){
  return .5+.5*sin(t*(1.36+stage*.08)-.54)
 }
-function ribs(t){
+function drawRib(q){
+ curve('M-65 5 C-16 9 14 -30 35 -51 C50 -33 26 3 4 16 Q-29 22 -65 5Z',grad(-42,22,dark,depth,scaleMid),depth,2)
+ curve('M-78 4 Q-14 -2 13 -44 C37 -86 56 -54 39 -29 Q9 13 -78 4Z',grad(-64,9,edge,crest,scaleMid,dark),depth,2)
+ curve('M-61 4 C25 0 15 -61 44 -55 Q24 -46 15 -20 Q0 -2 -61 4Z',alpha(edge,.49))
+ curve('M-67 7 Q6 11 31 -16 Q5 23 -67 7Z',alpha(bio,.69))
+ for(let j=0;j<5;j++)oval(16+6*sin(j*.65)-j*5,-35+j*7,2,4,alpha(edge,.37),.53)
+ lightSpot(29,-38,3.4+q*1.5)
+}
+function ribs(t,armor){
  c.save()
  let breath=1+.02*sin(t*2)
  c.scale(breath,1)
@@ -257,12 +280,8 @@ function ribs(t){
    c.save();c.translate(158-i*i*2.16,-105+i*44+tide*4)
    c.rotate(-.14+i*.076+q*.09)
    c.scale(.91+.085*q,.89+.12*q)
-   curve('M-65 5 C-16 9 14 -30 35 -51 C50 -33 26 3 4 16 Q-29 22 -65 5Z',grad(-42,22,dark,depth,scaleMid),depth,2)
-   curve('M-78 4 Q-14 -2 13 -44 C37 -86 56 -54 39 -29 Q9 13 -78 4Z',grad(-64,9,edge,crest,scaleMid,dark),depth,2)
-   curve('M-61 4 C25 0 15 -61 44 -55 Q24 -46 15 -20 Q0 -2 -61 4Z',alpha(edge,.49))
-   curve('M-67 7 Q6 11 31 -16 Q5 23 -67 7Z',alpha(bio,.69))
-   for(let j=0;j<5;j++)oval(16+6*sin(j*.65)-j*5,-35+j*7,2,4,alpha(edge,.37),.53)
-   lightSpot(29,-38,3.4+q*1.5)
+   if(armor)armorRib(q,armor,(side>0?6:0)+i)
+   else drawRib(q)
    c.restore()
   }
  })
@@ -294,30 +313,43 @@ function alienLayer(layer){
 }
 // Motion on contact is drawn separately from the captured carving surface.
 const recoilLayer=surface(alien.width,alien.height)
-let recoil=null
-function drawReaction(){
+function drawReaction(state){
  let l
  for(let i=cuts.length-1;i>=0;i--){
-  if(sceneTime>=cuts[i].time+dash.hit){l=cuts[i];break}
+  if(cuts[i].rift&&sceneTime>=cuts[i].time+dash.hit){l=cuts[i];break}
  }
  const dt=l?sceneTime-l.time-dash.hit:-1
- if(dt<=0||dt>=.47||!(mode==='focus'||mode==='return'))return drawAlien()
- const kick=(delay=0)=>{
-  const age=max(0,dt-delay)
-  return 1.82*sin(19*age)*Math.exp(-8.7*age)*(1-smooth((dt-.31)/.16))
+ if(!l&&mode==='focus'&&(counter||harvesting()||scanning())&&state){
+  paintInjured(recoilLayer,state,false)
+  c.drawImage(recoilLayer,-450,-705,900,735)
+  return
  }
- const {dx,dy}=l
- recoil={dx,dy,kick}
- paintAlien(clock,walk,step)
- recoil=null
- c.drawImage(recoilLayer,-450,-705,900,735)
+ if(!l||!(mode==='focus'||mode==='return'||mode==='barrage')){
+  drawAlien()
+  if(state&&mode==='focus')drawCradles(state,injuryTime)
+  return
+ }
+ if(!reacting(state))return struckBody(alien,l)
+ paintInjured(recoilLayer,state,false)
+ // A short ink-dark exposure makes the white edge pop against the skin.
+ // Only the reaction layer is tinted. The frozen texture stays untouched.
+ if(dt<.095){
+  const g=recoilLayer.getContext('2d')
+  g.save()
+  g.resetTransform()
+  g.globalCompositeOperation='source-atop'
+  g.fillStyle=alpha('#070418',.6*(1-smooth(dt/.095)))
+  g.fillRect(0,0,recoilLayer.width,recoilLayer.height)
+  g.restore()
+ }
+ struckBody(recoilLayer,l)
 }
 function paintAlien(t,walk,step){
- const old=c,saved=rig
- c=alienLayer(recoil?recoilLayer:alien)
+ const old=c
+ c=alienLayer(alien)
  c.clearRect(-450,-705,900,735)
  c.lineJoin='round';c.lineCap='round'
- ;[depth,dark,scaleMid,crest,edge,bio]=palettes[stage]
+ ;[depth,dark,scaleMid,crest,edge,bio,fluid]=palettes[stage]
  const {flying}=level()
  const sway=flying?0:walk*sin(step)
  const drop=at=>{
@@ -332,23 +364,19 @@ function paintAlien(t,walk,step){
   for(let s of [-1,1]){
    const foot=footfall(s,step/TAU)
    haunch(foot.x-offsetX,-5-foot.lift*60,s,t,foot.lift)
+   if(fighting()&&mode==='live'){
+    const i=goals().findIndex(g=>g.kind==='leg'&&g.side===s)
+    const x=foot.x-offsetX,y=-5-foot.lift*60
+    if(i>=0)bout.live[i]=markOnLimb('leg',[[x-12*s,y-166],[x,y-29]])
+   }
   }
  }
+ const trace=fighting()&&mode==='live'
+ if(trace)bout.inverse=c.getTransform().inverse()
  c.translate(rig.x,rig.y);c.rotate(rig.a)
- if(recoil){
-  const {dx,dy,kick}=recoil,p=kick()
-  c.translate(dx*6*p,(4+dy*6)*p)
-  c.rotate(.032*dx*p)
-  c.scale(1+.018*p,1-.028*p)
- }
- if(stage===0){
-  both(side=>{feelers(t,side);forelimb(t,side)})
-  torso(t);flinch(riftHead,t)
- }else{
-  otherAlien(t)
- }
+ for(const part of anatomy[stage])if(part.kind!=='leg')paintPart(t,part,trace?liveLimb(part):undefined)
+ torso(t);heads[stage](t,trace?liveEye():undefined)
  dapple()
- if(recoil)rig=saved
  c=old
 }
 function localPoint([x,y]){return [rig.x+x*cos(rig.a)-y*sin(rig.a),rig.y+x*sin(rig.a)+y*cos(rig.a)]}
@@ -359,8 +387,10 @@ function organPulse(kind,t,i){
  if(kind==='lung')return .97+.065*sin(t*2+i)
  return 1+.023*cos(t*4+i)
 }
-function drawOrgan(i,t){
- let [x,y]=organs[i],poly=targets[i],bad=broken[i]
+function drawOrgan(i,t,bodyTime=injuryTime){
+ if(fighting())return
+ const {center:[x,y],poly}=organForm(i,bodyTime)
+ const bad=broken[i]
  let {tint,base,light}=specimen(i),[,,kind,r]=level().organs[i]
  r*=organPulse(kind,clock,i)
  if(bad){light='#ff2036';tint='#94113b';base='#450225'}
@@ -399,12 +429,8 @@ function drawOrgan(i,t){
  if(bad)line([x-17,y-14,x+3,y-3,x-4,y+5,x+17,y+13],depth,5)
 }
 
-function bell(t){
+function bell(t,face){
  c.save();c.translate(0,-109+5*cos(t*2))
- if(recoil){
-  const fold=recoil.kick(.062)
-  c.scale(1-.095*fold,1+.065*fold)
- }
  c.scale(1+.084*sin(t*2.1),1-.082*sin(t*2.1))
  curve('M-277 23 C-260 -41 -204 -46 -159 -111 C-88 -230 61 -270 156 -130 Q184 -83 224 -67 Q278 -32 280 38 Q222 -31 169 60 Q102 -19 42 30 L0 6 -31 34 Q-99 -9 -171 54 Q-212 -26 -277 23Z',grad(-220,36,edge,crest,scaleMid,dark),depth,6)
  both(side=>{
@@ -432,41 +458,38 @@ function bell(t){
   }
  })
  curve('M-145 -54 Q-72 -102 0 -101 Q84 -97 146 -54 Q88 15 0 26 Q-100 8 -145 -54',depth,crest,4)
- eye(0,-45,2.38,0,t,1.17)
+ eye(0,-45,2.38,0,t,1.17,face)
  both(()=>{
-  eye(111,-58,.5,-.46,t)
+  eye(111,-58,.5,-.46,t,1,face)
   for(let i=0;i<3;i++)talon(29+i*27,23-i*7,.6+i*.12,-.29)
  })
  c.restore()
 }
-function skirt(t,side){
- for(let i=0;i<5;i++){
-  let a=t*1.92+i*1.74+side*.57
-  let x=37*i
-  tendril([x,95],[x+119*cos(a),172],[x+5+58*sin(a),242],[x+47*cos(a),267+12*cos(a)],27-i*2,a,i===1||i===4)
- }
+function skirt(t,side,i,trace){
+ const a=t*1.92+i*1.74+side*.57,x=37*i
+ tendril([x,95],[x+119*cos(a),172],[x+5+58*sin(a),242],[x+47*cos(a),267+12*cos(a)],27-i*2,a,i===1||i===4,trace)
 }
-function seaArm(t,side){
- c.save()
+function seaArm(t,side,i,trace){
  c.rotate(.044*sin(t*1.7+side))
- let a=t*1.62+side
- tendril([122,18],[344,171],[361,-18],[355,-211+43*cos(a)],67,a,true)
- tendril([115,55],[287,30],[423,220],[292+50*sin(a),229],39,a+1,true)
- tendril([190,18],[320,16],[200,-230],[318+30*sin(a),-236],31,a+1)
-
- for(let i=1;i<6;i++){
-  let q=a+i*1.47
-  tendril([151,35],[320,215],[382+27*sin(q),198],[278+75*sin(q),252+21*cos(q)],6,q,i===2)
+ const a=t*1.62+side
+ if(i===0)tendril([122,18],[344,171],[361,-18],[355,-211+43*cos(a)],67,a,true,trace)
+ else if(i===1)tendril([115,55],[287,30],[423,220],[292+50*sin(a),229],39,a+1,true,trace)
+ else if(i===2)tendril([190,18],[320,16],[200,-230],[318+30*sin(a),-236],31,a+1,false,trace)
+ else{
+  const q=a+(i-2)*1.47
+  tendril([151,35],[320,215],[382+27*sin(q),198],[278+75*sin(q),252+21*cos(q)],6,q,i===4,trace)
  }
- c.restore()
 }
-function insectArm(t,side){
+function insectArm(t,side,joint){
  let a=t*1.8+side*2
- c.rotate(.08*sin(a)+.079*side*walk*sin(step-.31)-(recoil?.08*side*recoil.dx*recoil.kick(.025):0))
+ c.rotate(.08*sin(a)+.079*side*walk*sin(step-.31))
+ joint?.(c.getTransform(),[160,-58])
  curve('M109 -92 Q247 -157 282 12 L299 105 251 132 Q207 12 146 18Z',dark,depth,5)
  curve('M144 -83 Q211 -117 257 -27 L248 -74 278 -26 251 44 213 -14 171 9Z',scaleMid,depth,5)
  curve('M144 -67 Q207 -110 252 -23 L191 -56Z',crest)
- c.translate(264,91);c.rotate(.11*sin(a+1)+(recoil?.24*recoil.kick(.061):0))
+ c.translate(264,91);c.rotate(.11*sin(a+1))
+ joint?.(c.getTransform(),[0,0])
+ joint?.(c.getTransform(),[17,-296])
  curve('M-20 25 Q-48 -5 -13 -92 L36 -209 Q48 -136 84 -82 L45 5 Q23 52 -20 25Z',scaleMid,depth,5)
  curve('M-7 16 L47 -140 53 -82 19 -12Z',crest)
  curve('M37 -34 Q136 -206 -30 -379 Q49 -265 6 -216 L-1 -249 -2 -193 -25 -155 -18 -124 -45 -94Z',grad(-355,-66,edge,crest,scaleMid,dark),depth,4)
@@ -474,7 +497,7 @@ function insectArm(t,side){
  curve('M-30 -379 Q43 -274 12 -208 L-1 -238 -2 -192 -22 -156 -13 -125 24 -175 Q55 -272 -30 -379Z',bio)
  for(let i=0;i<4;i++)lightSpot(23-i*7,-155+i*20,5-i*.78)
 }
-function scarab(t){
+function scarab(t,face){
  c.save();c.translate(5+8*sin(t),-174+4*cos(t));c.rotate(.07*sin(t*1.51))
  curve('M-118 -39 Q-140 -102 -49 -109 Q0 -130 57 -106 Q136 -98 123 -21 L58 37 0 68 -56 41Z',dark,depth,5)
  both(side=>{
@@ -485,8 +508,8 @@ function scarab(t){
   curve('M0 -44 Q33 -110 146 -122 L118 -69 161 -84 124 -39 Q119 -14 57 -5 L22 8Z',scaleMid,depth,4)
   curve('M21 -37 Q33 -106 134 -114 L81 -83 47 -25Z',crest)
   horn(48,-71,37,93,.48,true)
-  eye(70,-43,1.23,-.55,t,1.23)
-  c.rotate(-.38*pow(.5+.5*sin(4*t+side*.34),4)+.075)
+  eye(70,-43,1.23,-.55,t,1.23,face)
+  c.rotate(-.38*pow(.5+.5*sin(4*t+side*.34),4)+.075+.29*(face?.guard||0))
   curve('M38 -15 C106 1 108 82 -12 69 Q45 61 28 49 L49 38 27 33 42 14 13 7Z',edge,depth,5)
   curve('M65 1 Q100 37 20 67 L56 44 48 30Z',scaleMid)
   for(let i=0;i<3;i++)lightSpot(105+i*12,-15-i*10,4)
@@ -496,14 +519,14 @@ function scarab(t){
  lightSpot(0,-56,12)
  c.restore()
 }
-function mothWings(t,side){
- if(recoil){
-  const fold=recoil.kick(.045+.03*side*recoil.dx)
-  c.scale(1-fold*(.14-.075*side*recoil.dx),1-.045*fold)
-  c.rotate(.04*fold)
- }
+function wingSpan(t,side){
  c.scale(.833+.149*sin(t*3.6+side*.1),1+.04*cos(t*3.6))
  c.rotate(.058*cos(t*3.6))
+}
+function mothWings(t,side,joint){
+ wingSpan(t,side)
+ joint?.(c.getTransform(),[98,-42])
+ joint?.(c.getTransform(),[324,-184])
  curve('M34 -43 C130 -269 240 -300 414 -315 C348 -218 437 -176 379 -81 L399 -57 Q355 14 295 18 Q383 88 329 161 L348 214 Q296 233 268 174 Q267 223 280 272 Q152 191 67 22Z',dark,depth,6)
  curve('M70 -51 C149 -253 291 -293 404 -308 Q366 -239 387 -165 Q317 -90 217 -51 Q318 -113 346 -223 Q266 -106 154 -84Z',grad(-300,-60,edge,crest,scaleMid))
  curve('M123 -104 Q232 -256 375 -284 L259 -211 191 -130 203 -168Z',dark)
@@ -530,7 +553,7 @@ function mothWings(t,side){
   glow(x,y,r,bio,.52)
  }
 }
-function mothHead(t){
+function mothHead(t,face){
  c.save();c.translate(0,-152+7*sin(t*2))
  oval(0,-27,113,91,dark)
  both(side=>{
@@ -540,29 +563,38 @@ function mothHead(t){
   c.restore()
   curve('M7 -64 Q59 -123 130 -60 Q113 51 60 37 L46 64 31 24Z',scaleMid,depth,4)
   oval(72,-26,39,58,depth,.66)
+  c.save();c.translate(72,-26);c.rotate(.66)
+  face?.trace?.(c.getTransform(),33,53,0)
+  const wince=face?.eyes?.[face.index++]
+  if(wince){
+   glow(0,0,85,red,.8*wince)
+   c.scale(1-.96*wince,1)
+  }
+  c.rotate(-.66);c.translate(-72,26)
   oval(72,-26,33,53,bio,.66)
   glow(72,-26,72,bio,.47)
   for(let j=0;j<21;j++){
    let v=j*2.4,r=7*sqrt(j)
    oval(72+(cos(v)-.6*sin(v))*r*.78,-26+sin(v)*r*1.17,4,6,crest,.57)
   }
+  c.restore()
   tendril([19,16],[51,99],[123,13],[211+20*sin(t),28],9,t*2+side,true)
  })
  curve('M-42 -86 L0 -131 42 -86 0 42Z',crest,depth,4)
  curve('M-18 -73 L0 -128 17 -72 0 -14Z',edge)
  c.restore()
 }
-function deepHead(t){
+function deepHead(t,face){
  c.save();c.translate(8,-170+sin(t*1.7)*8)
  both(side=>{
-  c.save();c.rotate(.09*sin(t+side))
+  c.save();c.rotate(.09*sin(t+side)-.24*(face?.wince||0))
   curve('M21 -54 Q155 -15 284 -160 Q308 -62 167 5 L243 -16 Q198 69 99 37 L159 85 Q57 73 32 18Z',scaleMid,depth,4)
   curve('M85 -16 Q164 -38 277 -145 Q227 -57 157 -33 L239 -71 148 -16Z',crest)
   for(let j=0;j<4;j++)lightSpot(143+j*19,-23-j*9,6-j*.7)
   c.restore()
  })
  curve('M-132 -24 Q-87 -137 -15 -142 Q85 -151 133 -17 L79 23 0 46 -79 24Z',grad(-145,27,edge,crest,scaleMid,depth),depth,5)
- for(let i=-2;i<=2;i++)eye(i*42,-49+5*i*i,.51,sin(t)*.05*i,t,.79)
+ for(let i=-2;i<=2;i++)eye(i*42,-49+5*i*i,.51,sin(t)*.05*i,t,.79,face)
  both(side=>{
   horn(66,-69,38,91,.73)
   for(let j=0;j<3;j++){
@@ -570,15 +602,15 @@ function deepHead(t){
    tendril([18+j*26,11],[58,133],[147,43],[161+22*cos(v),81+23*sin(v)],16,v,j===1)
   }
  })
- eye(0,-32,1.6,0,t)
+ eye(0,-32,1.6,0,t,1,face)
  c.restore()
 }
-function duskHead(t){
+function duskHead(t,face){
  c.save();c.translate(0,-191+6*cos(t*1.7))
  both(side=>{
   for(let j=0;j<6;j++){
    c.save();c.translate(26,-16)
-   c.rotate(.24+j*.27+.17*sin(t*2.44-j*.48))
+   c.rotate(.24+j*.27+.17*sin(t*2.44-j*.48)-.17*(face?.wince||0))
    c.scale(.92,1.19+.19*sin(t*2.2+side*.5+j*.41))
    curve('M-15 0 C-31 -56 -14 -105 0 -119 C16 -94 45 -41 8 -3Z',grad(-118,0,bio,crest,dark),depth,3)
    curve('M0 -115 Q-11 -38 3 -8',null,edge,1.8)
@@ -589,39 +621,46 @@ function duskHead(t){
   horn(39,-74,49,92,.21,true)
   curve('M9 -32 Q88 -58 133 -99 Q104 -29 51 9 L17 48Z',scaleMid,depth,4)
   curve('M0 -137 Q10 -67 80 -67 L86 -17 0 83Z',dark,depth,4)
-  for(let j=0;j<3;j++)eye(50-j*9,-33+24*j,.59-j*.08,-.29,t,1.11)
+  for(let j=0;j<3;j++)eye(50-j*9,-33+24*j,.59-j*.08,-.29,t,1.11,face)
   for(let j=0;j<3;j++)talon(50+j*21,9-j*13,.92-j*.13,.14)
  })
  curve('M0 -153 L26 -50 0 66 -26 -50Z',crest,depth,4)
- eye(0,-54,1.03,PI/2,t,1.13)
+ eye(0,-54,1.03,PI/2,t,1.13,face)
  c.restore()
 }
-function otherAlien(t){
- switch(stage){
-  case 1:
-   both(side=>{skirt(t,side);feelers(t,side)})
-   torso(t);flinch(bell,t)
+// These are the same pieces in the live walk, the hit masks and the
+// suspended pose. Order matters where the arms or wing lobes overlap.
+const heads=[riftHead,bell,scarab,mothHead,deepHead,duskHead]
+const anatomy=[
+ {leg:1,feeler:3,arm:1},
+ {frond:5,feeler:3},
+ {leg:1,feeler:3,claw:1},
+ {wing:1,frond:5},
+ {tentacle:8,frond:5},
+ {leg:1,feeler:3,arm:2}
+].map(parts=>[-1,1].flatMap(side=>Object.entries(parts).flatMap(([kind,count])=>
+ Array.from({length:count},(_,index)=>({kind,side,index,id:kind+':'+side+':'+index}))
+)).sort((a,b)=>(b.kind==='leg')-(a.kind==='leg')))
+function paintPart(t,{kind,side,index},pose){
+ c.save();c.scale(side,1)
+ switch(kind){
+  case 'arm':
+   if(stage===5){
+    if(index===0){c.translate(41,5);c.rotate(-.49);c.scale(.91,.91)}
+    else{c.translate(-19,65);c.scale(.94,.94);t+=2}
+   }
+   forelimb(t,side,pose)
    break
-  case 2:
-   both(side=>{feelers(t,side);insectArm(t,side)})
-   torso(t);flinch(scarab,t)
+  case 'claw':insectArm(t,side,pose?.joint);break
+  case 'wing':mothWings(t,side,pose?.joint);break
+  case 'frond':
+   if(stage===3)wingSpan(t,side)
+   skirt(t,side,index,pose?.trace)
    break
-  case 3:
-   both(side=>{mothWings(t,side);skirt(t,side)})
-   torso(t);flinch(mothHead,t)
-   break
-  case 4:
-   both(side=>{seaArm(t,side);skirt(t,side)})
-   torso(t);flinch(deepHead,t)
-   break
-  case 5:
-   both(side=>{
-    feelers(t,side)
-    c.save();c.translate(41,5);c.rotate(-.49);c.scale(.91,.91);forelimb(t,side);c.restore()
-    c.save();c.translate(-19,65);c.scale(.94,.94);forelimb(t+2,side);c.restore()
-   })
-   torso(t);flinch(duskHead,t)
+  case 'feeler':feeler(t,side,index,pose?.trace);break
+  case 'tentacle':seaArm(t,side,index,pose?.trace);break
  }
+ c.restore()
 }
 // Tile the skin in body space. The alpha mask still comes from the original limbs.
 let skinTile
@@ -644,14 +683,6 @@ function dapple(){
  c.save();c.globalCompositeOperation='source-atop';c.globalAlpha=.57
  c.scale(.68,.68);rect(-800,-700,1600,1400,skinTile)
  c.restore()
-}
-function flinch(head,t){
- if(!recoil)return head(t)
- const {dx,dy,kick}=recoil,p=kick(.04)
- c.save()
- c.translate(dx*p*12,-96+(dy*12-6)*p)
- c.rotate(dx*p*.086);c.translate(0,96)
- head(t);c.restore()
 }
 // The rooftop is stationary in world space. Cancel the entrance translation
 // until the supporting foot leaves the ground.

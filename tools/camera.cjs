@@ -18,6 +18,7 @@ async function verify(browser,width,height,deviceScaleFactor){
   }
  })
  await p.goto(url)
+ await p.evaluate(()=>{if(typeof startMode==='function')startMode('omnislash')})
  const cdp=await p.context().newCDPSession(p)
  const touch=(type,xy)=>cdp.send('Input.dispatchTouchEvent',{type:'touch'+type,touchPoints:xy?[{x:xy[0],y:xy[1]}]:[]})
  await p.evaluate(()=>{reset(0);tick(30)})

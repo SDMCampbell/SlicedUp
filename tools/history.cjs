@@ -81,6 +81,7 @@ async function verify(browser,viewport){
  assert.equal(+await p.inputValue('select'),history.current_best)
  await p.click('#best')
  await p.waitForURL(href('Kiru.html'))
+ await p.click('#through')
  await p.evaluate(()=>pause())
  await p.getByText('History',{exact:true}).click()
  await p.waitForURL(href('Kiru-History.html'))

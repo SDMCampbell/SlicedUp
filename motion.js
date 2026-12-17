@@ -82,6 +82,8 @@ function striking(l,age){
  if(pose.guard)pose.sheath=guardSheath(pose.guard)
  const dt=age-dash.entry-dash.cross
  if(dt>0&&l.variant)finishPose(pose,l,dt)
+ // Keep the animated limbs and rotation about the exact selected landing.
+ if(l.half){pose.x=x;pose.y=y}
  return pose
 }
 // The bend point of two links of equal length. Feet and hands are
@@ -103,13 +105,14 @@ function boots(p,t,ghost){
   const lift=sin(PI*phase)**2
   const travel=cycle<.4?180*cycle-36:36+108*phase-180*smooth(phase)
   let x=mix(j*(27+low*12),travel,run),y=55-low*20-lift*29*run
-  const rest=1-tuck-open-guard-dive-invert
+  const stance=p.grip?p.stance:guard
+  const rest=1-tuck-open-stance-dive-invert
   const forward=front?(-26-24*pass-8*swing+26*settle)*rest
-      -35*tuck-49*open-51*guard-34*dive-19*invert
-     :(41+16*swing-15*settle)*rest+17*tuck+26*open+41*guard+53*dive+29*invert
+      -35*tuck-49*open-51*stance-34*dive-19*invert
+     :(41+16*swing-15*settle)*rest+17*tuck+26*open+41*stance+53*dive+29*invert
   const height=front?(8+21*pass+10*settle)*rest
-      +6*tuck+12*open+43*guard+45*dive+16*invert
-     :(7+14*pass+12*settle)*rest+9*tuck+51*open+9*guard+38*dive+58*invert
+      +6*tuck+12*open+43*stance+45*dive+16*invert
+     :(7+14*pass+12*settle)*rest+9*tuck+51*open+9*stance+38*dive+58*invert
   x=mix(x,forward*side+j*13*(1-side),air)
   y=mix(y,height,air)
   const [a,b]=hinge(hip,-1,x,y,34,front?1:.89)
@@ -138,6 +141,17 @@ function joints(p,t){
  const sy=-37+2*sin(t*3)+low*10+air*3+twist*5
  const gap=belt.length*(1-sheath),width=.03+.97*side
  const pos=d=>[(belt.x+d*cos(belt.angle))*width,belt.y+d*sin(belt.angle)]
+ if(p.seal){
+  const {x,y,a}=p.seal
+  const handX=x-(gap+12)*cos(a),handY=y-(gap+12)*sin(a)
+  const backX=x+14*cos(a),backY=y+14*sin(a)
+  return {sx,sy,twist,handX,handY,backX,backY,blade:a,gap,width}
+ }
+ if(p.grip){
+  const {x:handX,y:handY,angle:blade}=p.grip
+  const backX=handX-17*cos(blade),backY=handY-17*sin(blade)
+  return {sx,sy,twist,handX,handY,backX,backY,blade,gap,width}
+ }
  const guard=p.guard||0
  const hold=pos(-belt.length*min(drawFraction,1-sheath)-11),rear=pos(16)
  const handX=mix(hold[0],(-46-4*sin(PI*guard))*width,guard)
@@ -165,7 +179,7 @@ function sleevePose(ax,ay,x,y,far,ghost,bend=-1){
 function scarf(p,t,sx,sy,ghost){
  const {face=1,angle=0,air=0,coil=0,run=0,swing=0}=p
  // Counter-rotate to world space so a shoulder roll does not kick the tail.
- c.save();c.translate(sx,sy);c.rotate(-angle);c.scale(face,1);c.rotate(-(p.roll||0))
+ c.save();c.translate(sx,sy);c.rotate(-angle);c.scale(face,1);if(!p.grip)c.rotate(-(p.roll||0))
  for(let j=0;j<(ghost?1:2);j++){
   const upper=[],lower=[],trim=[]
   let x=0,y=-4
@@ -201,7 +215,7 @@ function landPose(u){
  const y=mix(p.y,-61,weight)-lift*air
  const low=1.18*smooth(skid/.085)*(1-smooth((skid-.086)/.27))+.11*sin(skid*22)*Math.exp(-6*skid)
  const recover=smooth(u/.225)
- return {...transfer(p,recover),x,y:y+20*low,face:yaw<0?-1:1,yaw,side:abs(yaw),
+ const pose={...transfer(p,recover),x,y:y+20*low,face:yaw<0?-1:1,yaw,side:abs(yaw),
   angle:mix(p.angle||0,-.11*abs(yaw),weight)+air*.42*abs(yaw),
   air:mix(p.air??1,0,smooth((v-.52)/.48)),low,
   settle:(p.settle||0)*(1-weight),swing:(p.swing||0)*(1-weight),
@@ -209,4 +223,6 @@ function landPose(u){
   tail:p.gust??p.face,windTime:u-.12,
   sheath:p.guard&&recover<1?guardSheath(p.guard*(1-recover)):
    1-mix(1-p.sheath,drawFraction,smooth(u/.025))*gapAt(u)/366}
+ if(u>.34&&u<clickAt+.66)raiseSword(pose,u)
+ return pose
 }

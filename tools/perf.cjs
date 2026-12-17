@@ -6,6 +6,7 @@ let p=await browser.newPage({viewport:{width:1600,height:900}})
 p.on('pageerror',console.log)
 await p.goto(require('url').pathToFileURL(path.resolve('Kiru.html')).href)
 console.log(await p.evaluate(async()=>[!!window.VideoEncoder,!!window.AudioEncoder,await AudioEncoder.isConfigSupported({codec:'mp4a.40.2',sampleRate:48000,numberOfChannels:1,bitrate:128000}),await VideoEncoder.isConfigSupported({codec:'avc1.4d002a',width:1280,height:720,bitrate:6000000,framerate:60})]))
+await p.click('#through')
 await p.click('#watch')
 console.log(await p.evaluate(async()=>{
  let data={},t=performance.now(),last=t

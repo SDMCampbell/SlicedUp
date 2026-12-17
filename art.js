@@ -147,12 +147,14 @@ function fighter(p,t,ghost=false){
  }
  scarf(p,t,shoulder,sy,ghost)
  boots(p,t,ghost)
- sleevePose(shoulder+7+8*twist,sy+7-6*twist,backX,backY,true,ghost)
- c.save();c.scale(width,1);c.translate(belt.x,belt.y);c.rotate(belt.angle)
- rect(0,-4.5,belt.length,9,k)
- rect(24,-4,belt.length-24,1.6,'#848da1')
- rect(belt.length-3,-4.5,4,9,'#f4c783')
- c.restore()
+ if(!p.seal){
+  sleevePose(shoulder+7+8*twist,sy+7-6*twist,backX,backY,true,ghost)
+  c.save();c.scale(width,1);c.translate(belt.x,belt.y);c.rotate(belt.angle)
+  rect(0,-4.5,belt.length,9,k)
+  rect(24,-4,belt.length-24,1.6,'#848da1')
+  rect(belt.length-3,-4.5,4,9,'#f4c783')
+  c.restore()
+ }
  shape([shoulder-12,sy,shoulder+13+8*twist,sy-3-6*twist,22,-8,(39+12*air)*side,12,30,12,37,23,6,12,-18,19,-13,-5],r,k,2)
  shape([shoulder-12,sy,shoulder-1,sy+5,3,1,-15,6],k);line([shoulder+10+8*twist,sy-6*twist,16,-11],hi,3)
  if(!ghost){
@@ -162,7 +164,8 @@ function fighter(p,t,ghost=false){
  line([-15,0,19,-6],k,8);line([-13,-2,15,-7],'#f38b80',1.5)
  let hx=shoulder-3*side,hy=sy-17
  c.save()
- c.translate(hx,hy);c.rotate(-angle*.74+.11*coil-.12*(p.swing||0))
+ const bow=p.seal?p.seal.up*(.08+.18*smooth((p.seal.t+.56)/.48)-.2*smooth((p.seal.t-.09)/.26)):0
+ c.translate(hx,hy);c.rotate(-angle*.74+.11*coil-.12*(p.swing||0)-bow)
  c.translate(-hx,-hy)
  if(coil){
   c.save();c.translate(hx,hy)
@@ -171,12 +174,18 @@ function fighter(p,t,ghost=false){
   c.restore()
  }
  disk(hx,hy,14,k);line([hx-5-9*side,hy+3,hx+5-10*side,hy+2],rim,2.5);if(!ghost)glow(hx-11*side,hy+3,20,red,.64,3)
+ if(p.grip||p.seal){
+  shape([hx-14,hy+1,hx-4,hy+1,hx+4,hy-1,hx-4,hy+4],rim)
+  line([hx-14,hy+5,hx-6,hy+7,hx+7,hy+4],'#bd2e45',1.3)
+  glow(hx-10,hy+3,27,'#ff2433',.65,2)
+ }
  c.save();c.translate(hx,hy)
  c.rotate(.055*sin(t*3)+air*.084*sin((p.pass||0)*PI*2))
  c.translate(-hx,-hy)
  shape([hx-36,hy-1,hx-4,hy-21,hx+38,hy-5,hx+23,hy+1,hx-8,hy-2],k)
  line([hx-36,hy-1,hx-4,hy-21,hx+38,hy-5],'#a3b4d3',1.5)
  line([hx-34,hy-1,hx+34,hy-5],hi,2)
+ if(p.grip||p.seal)hatDetail(hx,hy)
  c.restore()
  line([hx-11,hy+14,hx+15,hy+9],r,8)
  if(!ghost){
@@ -191,6 +200,13 @@ function fighter(p,t,ghost=false){
   line([pin-2,py+2,pin+2,py-2],rim,1.2)
  }
  // Keep the short glint readable when the elbow crosses the waist.
+ if(p.seal){
+  sleevePose(shoulder+16,sy+5,backX,backY,true,false,-1)
+  sleevePose(shoulder-4,sy+6,handX,handY,false,false,-1)
+  drawSeal(p,gap)
+  c.restore()
+  return
+ }
  sleevePose(shoulder-4,sy+6,handX,handY,false,ghost,1.8*guard-1)
  c.save();c.scale(width,1);c.translate(belt.x,belt.y);c.rotate(belt.angle)
  rect(0,-5,17,10,k)
@@ -198,7 +214,8 @@ function fighter(p,t,ghost=false){
  c.restore()
  // Anchor the art to the leading glove, including the on-edge turn.
  c.save();c.translate(handX,handY);c.scale(width,1);c.rotate(blade);c.translate(11,0)
- if(gap>0){
+ if(p.grip)closeSteel(p)
+ else if(gap>0){
   const tip=guard*7
   shape([0,-2.6,gap*.7,-2.6,gap,-2.6-tip,gap-tip,2.6-tip*.4,gap*.7,2.6,0,2.6],ghost?'#ff6175':'#a9c4e4')
   line([0,-1.7,gap*.7,-1.7,gap,-1.7-tip],rim,1.7)

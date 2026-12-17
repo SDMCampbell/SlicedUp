@@ -11,17 +11,24 @@
     "min_directions_per_cycle": 2,
     "history_mode": "notes-only"
   },
-  "run_number": 2,
-  "run_start_version": 36,
-  "target_version": 74,
-  "last_completed_version": 74,
-  "strongest_version": 74,
+  "run_number": 5,
+  "run_start_version": 160,
+  "target_version": 200,
+  "last_completed_version": 200,
+  "strongest_version": 200,
   "in_progress_round": null,
-  "next_round_brief": "Continue from v74. Record notes only in versions/timeline.json. Keep the 122 ms crossing, five finishes, anchored camera, suspended pose, countdown and final click. Explore reacting to close calls and improving readability on small screens.",
-  "last_cycle_review": "The biggest gains came from matching movement across the transitions between running, turning, striking and landing. Small costume details matter less than the sweep and opponent reaction. A future pass should try genuinely different movement for each enemy during anticipation. Directions included core-interaction, visual-style, polish.",
+  "next_round_brief": "Use v200. Keep the live camera on the samurai through the flash and reserve the diagonal sheath cutaway for every Spotlight finish. Preserve the 0.40 and 0.28 second replay crossings, live dash and click timing.",
+  "last_cycle_review": "Video playback from the generated file, with the full-speed or Spotlight edit selected before capture, is the biggest win. Keep saving and supported sharing together, and avoid more prompts during playback. Start from v196 for real phone checks, then explore interactive arenas.",
   "unverified": [
-    "Through v74, phone input was emulated in Chrome. Physical phones and other browser engines have not been tested."
+    "The mobile viewport and touch input were emulated in Chrome. Physical phones, other browser engines and the MP4 fallback were not tested.",
+    "WebM video playback and non-silent decoded audio were verified in memory. Native share sheets, saving to disk, and perceived mix balance were not tested.",
+    "Device-specific recording performance and the cold-start stalls noted in run 3 remain unmeasured."
   ],
-  "next_run_starting_brief": "Continue from v74. Record notes only in versions/timeline.json. Keep the 122 ms crossing, five finishes, anchored camera, suspended pose, countdown and final click. Explore reacting to close calls and improving readability on small screens.",
-  "updated": "2026-12-16T00:38:26.497Z"
+  "next_run_starting_brief": "Start from v200. Protect the two modes, six encounters, 19 bounty routes, real cut geometry, original payout, 122 ms crossing, sheath click and both replay edits including the four approaches to the first slash, default Spotlight playback, faster featured slashes, blade burial, exit framing and separate live and Spotlight sheath finishes. Check the spotlight framing and audio on a physical phone. Can an arena redirect create a better second landing, and can the player predict its path without losing the alien silhouette? Prototype one redirect crystal on Riftmaw and include both legs of the redirected slash in the film. Keep notes only and leave generated media out of the repository.",
+  "immediately_after_physics": [
+    "Implemented in v160. All six Through enemies have their own anatomy objectives and interruptible attacks.",
+    "Interactive arenas with redirect crystals, sliceable structures, changing landings, portals and multi-enemy routes.",
+    "Implemented in v196. The cinematic replay director reconstructs real inputs, cuts between shots, recognizes styles and exports full-speed or Spotlight highlights. The v197 Spotlight follow-up tracks the blade through the skin and adds three exit flourishes. In v198 Replay opens in Spotlight and the sword stays buried until the exit. In v199 four replay entrances lead into the recorded first pose. In v200 the featured strikes are faster and the continuous live sheath shot and Spotlight cutaway share the same click."
+  ],
+  "updated": "2026-12-17T04:59:53.982Z"
 }

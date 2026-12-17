@@ -101,7 +101,7 @@ function encounterTitle(t){
  c.fillStyle='#ff224a';c.fillText(level().name.toUpperCase(),-1,14,378)
  c.fillStyle='#fff5e1';c.fillText(level().name.toUpperCase(),2,10,378)
  c.font='bold 17px Bahnschrift,Arial'
- c.fillText('BOUNTY   /   '+credits(baseScore()),-6,43)
+ c.fillText(fighting()?'FIGHT   /   DISABLE '+goals().length+' TARGETS':'BOUNTY   /   '+credits(baseScore()),-6,43)
  const x=-235+477*smooth((t-.16)/.45)
  glow(x,24,96,'#ff7132',1,6)
  star(x,24,19*sin(PI*smooth((t-.16)/.45)),rim,-.03)
