@@ -123,10 +123,13 @@ function planeLine(p){
 function* splitVictim(){
  const {skin,planes}=storm
  const saved=c
+ if(slashEffect==='ink')storm.print=slashFX.print(skin)
  const lit=storm.lit=surface(skin.width,skin.height)
  c=alienLayer(lit);c.drawImage(skin,-450,-705,900,735)
  c.globalCompositeOperation='source-atop'
- for(const [color,width] of [['#fc153e73',9],['#ff773c',3.6],['#fff4b0',1.6]]){
+ const edges=slashEffect==='classic'?[['#fc153e73',9],['#ff773c',3.6],['#fff4b0',1.6]]:
+  [['#07091a',4],[slashFX.edgeColor(),1.7]]
+ for(const [color,width] of edges){
   for(const p of planes)line(planeLine(p),color,width)
  }
  c.globalCompositeOperation='source-over';c=saved
@@ -134,6 +137,12 @@ function* splitVictim(){
  mask.clearRect(0,0,900,735);mask.drawImage(skin,0,0,900,735)
  const pixels=mask.getImageData(0,0,900,735).data
  const solidAt=([x,y])=>x>=-450&&x<450&&y>=-705&&y<30&&pixels[((y+705)*900+x+450)*4+3]>35
+ // Only the direct cuts emit jets and flashes. Echoes still divide the
+ // texture and remain visible on the same shards as in the classic finish.
+ if(slashEffect!=='classic'){
+  storm.strokes=planes.filter(p=>!p.echo).map(({x,y,theta},index)=>
+   slashFX.stroke({index,center:[x,y],theta,spans:[[-1024,1024]]},solidAt))
+ }
  let cells=[tissueBounds]
  // Every flash has a corresponding cut plane. Skip cells completely
  // outside each plane instead of cloning every polygon at every pass.
@@ -242,7 +251,11 @@ function drawBarrage(){
   }
   c.restore()
  }
- if(impact){
+ const custom=!active&&slashEffect!=='classic'&&u>=clickAt
+ if(impact&&custom){
+  if(slashEffect==='ink')rect(-1800,-1550,3600,1850,slashFX.paper)
+  if(slashEffect!=='pressure')slashFX.rays(u-breakAt)
+ }else if(impact){
   c.save();c.translate(0,-304)
   for(let i=0;i<97;i++){
    c.rotate(2.399)
@@ -251,7 +264,7 @@ function drawBarrage(){
   }
   c.restore()
  }
- c.drawImage(storm.skin,-450,-705,900,735)
+ c.drawImage(impact&&storm.print?storm.print:storm.skin,-450,-705,900,735)
  if(active){
   const wind=sin(PI*clamp((t-.19)/(rushAt-.19)))
   if(wind){
@@ -281,9 +294,19 @@ function drawBarrage(){
   }
   c.globalAlpha=1
  }
- if(storm.seams)c.drawImage(storm.seams,-450,-705,900,735)
+ if(storm.seams&&!custom)c.drawImage(storm.seams,-450,-705,900,735)
  if(active){
   for(const p of storm.planes)barrageStreak(p,t)
+ }else if(custom){
+  if(!impact||!storm.print){
+   c.globalAlpha=.24+.76*ignition
+   c.drawImage(storm.lit,-450,-705,900,735)
+   c.globalAlpha=1
+  }
+  for(const l of storm.strokes){
+   const age=u-clickAt-.54*l.index/storm.strokes.length
+   slashFX.pulse(l,age,u-breakAt)
+  }
  }else if(storm.lit){
   c.globalAlpha=.24+.76*ignition
   c.drawImage(storm.lit,-450,-705,900,735)

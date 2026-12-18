@@ -29,11 +29,11 @@ async function run(browser,phone){
  const press=k=>p.keyboard.press(k)
  const tick=n=>p.evaluate(n=>tick(n),n)
  const back=async()=>{
-  if(!await p.locator('dialog').isVisible())await press('Escape')
+  if(!await p.locator('dialog[open]').isVisible())await press('Escape')
   await tap(p.getByRole('button',{name:'Main menu'}))
   assert(await p.locator('#menu').isVisible())
  }
- assert.deepEqual(await p.locator('#modes button').evaluateAll(items=>items.map(b=>b.id)),['through','omnislash'])
+ assert.deepEqual(await p.locator('#modes>button').evaluateAll(items=>items.map(b=>b.id)),['through','omnislash'])
  const name='through'
  assert(await p.locator('main').isHidden())
  await tap(p.locator('#'+name))

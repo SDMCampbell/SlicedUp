@@ -15,23 +15,23 @@ canvas.targeting{cursor:none}
 #brand div{display:flex;align-items:center;gap:1.2em;font:700 clamp(10px,1.04vw,19px) Arial;letter-spacing:.55em;margin:4% 2% 0;color:#fff}
 #brand div:before,#brand div:after{content:'';height:2px;background:#ff3450;flex:1}
 #modes{width:min(34vw,59vh,565px);display:grid;gap:clamp(7px,1.25vh,16px)}
-#modes button{--accent:#81ffff;position:relative;justify-content:flex-start;gap:5%;padding:0 6%;height:clamp(61px,10vh,108px);text-align:left;transform:skewX(-10deg);border:1px solid #acccff61;border-left:4px solid var(--accent);background:linear-gradient(105deg,#11182df5,#0b1025cc);transition:transform .16s,background .16s}
-#modes button:hover,#modes button:focus-visible{color:white;transform:translateX(7px) skewX(-10deg);border-color:var(--accent);background:#1c314a}
+#modes>button{--accent:#81ffff;position:relative;justify-content:flex-start;gap:5%;padding:0 6%;height:clamp(61px,10vh,108px);text-align:left;transform:skewX(-10deg);border:1px solid #acccff61;border-left:4px solid var(--accent);background:linear-gradient(105deg,#11182df5,#0b1025cc);transition:transform .16s,background .16s}
+#modes>button:hover,#modes>button:focus-visible{color:white;transform:translateX(7px) skewX(-10deg);border-color:var(--accent);background:#1c314a}
 #modes #through{--accent:white;background:linear-gradient(104deg,#ff324b,#cc0d39);border-color:#ff7282;border-left-color:white;box-shadow:0 6px 36px #ff13412e}
 #modes #through:hover,#modes #through:focus-visible{background:#ff3456}
 #modes #omnislash{--accent:#ffafac}
-#modes button:after{content:'';width:8px;height:8px;border:2px solid var(--accent);border-left:0;border-bottom:0;transform:rotate(45deg);margin-left:auto}
-#modes svg{width:13%;height:auto;color:var(--accent);transform:skewX(10deg)}
-#modes span{font:italic 900 clamp(17px,min(1.8vw,3.1vh),32px)/1 Arial;letter-spacing:-.02em;transform:skewX(10deg)}
-#modes small{display:block;margin-top:.42em;text-transform:none;font:500 clamp(11px,min(1.08vw,1.84vh),18px)/1.1 'Segoe UI',Arial;letter-spacing:.01em;color:#d0dcf2}
+#modes>button:after{content:'';width:8px;height:8px;border:2px solid var(--accent);border-left:0;border-bottom:0;transform:rotate(45deg);margin-left:auto}
+#modes>button svg{width:13%;height:auto;color:var(--accent);transform:skewX(10deg)}
+#modes>button span{font:italic 900 clamp(17px,min(1.8vw,3.1vh),32px)/1 Arial;letter-spacing:-.02em;transform:skewX(10deg)}
+#modes>button small{display:block;margin-top:.42em;text-transform:none;font:500 clamp(11px,min(1.08vw,1.84vh),18px)/1.1 'Segoe UI',Arial;letter-spacing:.01em;color:#d0dcf2}
 #modes #through small{color:white}
 @media(max-height:500px) and (orientation:landscape){
- #menu{padding-left:6vw}#brand{margin-bottom:5vh;width:30vw}#brand div{font-size:9px}#modes{width:37vw}#modes button{height:16vh;padding-inline:4%;gap:4%}#modes span{font-size:15px}#modes small{font-size:10px}
+ #menu{padding-left:6vw}#brand{margin-bottom:5vh;width:30vw}#brand div{font-size:9px}#modes{width:37vw}#modes>button{height:16vh;padding-inline:4%;gap:4%}#modes>button span{font-size:15px}#modes>button small{font-size:10px}
 }
 @media(orientation:portrait){
  #menu{padding:5vh 0;align-items:center;justify-content:space-between;background:linear-gradient(#05061cc9,transparent 29%,transparent 52%,#04051bf0 84%)}
  #brand{width:min(68vw,34vh);margin:0}#brand div{font-size:clamp(8px,1.35vh,15px)}
- #modes{width:min(81vw,46vh);gap:1vh}#modes button{height:8.3vh}#modes span{font-size:clamp(15px,2.32vh,30px)}#modes small{font-size:clamp(10px,1.55vh,16px)}
+ #modes{width:min(81vw,46vh);gap:1vh}#modes>button{height:8.3vh}#modes>button span{font-size:clamp(15px,2.32vh,30px)}#modes>button small{font-size:clamp(10px,1.55vh,16px)}
 }
 main{pointer-events:none;transition:opacity .18s;--edge:clamp(18px,3.4vw,78px);text-shadow:0 2px 9px #030516}
 main.hidden{opacity:0}main.hidden button{pointer-events:none}
@@ -280,6 +280,116 @@ body:has(#cinema:not([hidden])) canvas{cursor:pointer}
 #clipStatus{line-height:1.45}
 @media(max-width:470px){#clipRow{gap:8px}#clipStatus{width:100%}#actions{column-gap:18px;row-gap:14px}}
 @media(max-height:570px){#clipRow{margin:6px auto}dialog #actions{margin-top:9px}}
+.slashEffect{--weapon:#ffce7d;background:#090e20e8;border:1px solid #acccff50;transform:skewX(-10deg)}
+.slashEffect:hover,.slashEffect:focus-within{border-color:var(--weapon);background:#141c33}
+.slashEffect button{width:100%;min-height:54px;padding:4px 5%;gap:4%;transform:skewX(10deg);text-align:left;color:white}
+.slashEffect canvas{width:min(48%,calc(100% - 123px));height:auto;pointer-events:none}
+.slashEffect strong{flex:1;font:italic 900 clamp(14px,1.21vw,19px)/1.1 Arial;letter-spacing:-.02em;text-transform:none}
+.slashEffect small{display:block;font:700 clamp(10px,.72vw,12px)/1 Arial;letter-spacing:.15em;text-transform:uppercase;color:var(--weapon);margin-bottom:5px}
+.slashEffect svg{color:var(--weapon);width:18px;height:18px;stroke-width:1.5}
+#modes .slashEffect{margin-top:1vh}
+dialog .slashEffect{width:min(340px,96%);margin:14px auto 0}
+dialog{touch-action:pan-y}
+@media(max-height:890px){
+ dialog{padding-block:14px}
+ dialog h1{font-size:clamp(30px,5.7vh,46px);margin:10px 0 14px}
+ #summary p{font-size:15px;line-height:1.46;margin:12px 0}
+ dialog #actions{margin-top:16px}
+}
+@media(max-height:720px){
+ dialog{padding-block:7px}
+ #summary p{font-size:14px;line-height:1.4;margin:9px 0}
+ .samples{margin-bottom:6px}
+ .samples canvas{width:min(22vw,12vh)}
+ #distinctions{margin-block:8px}
+ dialog .slashEffect,#clipRow{margin-top:8px}
+}
+@media(max-height:570px){dialog .slashEffect{margin-top:6px}}
+@media(max-height:420px),(max-width:760px){
+ .slashEffect button{min-height:44px;padding:2px 4%;gap:3%}
+ .slashEffect small{font-size:9px;letter-spacing:.1em}
+ .slashEffect strong{font-size:13px}
+ .slashEffect svg{width:15px}
+}
+/* The armory sits above the hunt or its existing pause / results panel. */
+#armory{--pad:clamp(14px,2.5vw,32px);--gap:clamp(7px,1vw,12px);width:min(940px,94vw,152vh);max-width:98vw;max-height:96dvh;padding:0;text-align:left;border:1px solid #627198;background:#090d1e;box-shadow:0 20px 90px #02030ebf;overscroll-behavior:contain}
+#armory::backdrop{background:#020513cf;backdrop-filter:blur(9px)}
+#armory h2{position:absolute;top:0;left:0;right:0;height:62px;margin:0;display:flex;align-items:center;padding:0 var(--pad);gap:12px;font:italic 900 18px Arial;letter-spacing:.045em;text-transform:uppercase;pointer-events:none;text-shadow:0 1px 5px #050610}
+#armory h2 svg{width:24px;height:24px;fill:var(--red);stroke:none}
+#closeArmory{position:absolute;right:10px;top:8px;width:46px;height:46px;color:#deebff}
+#closeArmory:hover{color:white;background:#fff2}
+#closeArmory svg{width:22px;height:22px;filter:drop-shadow(0 1px 3px #060815)}
+#showcase{width:100%;display:block;aspect-ratio:3.05;cursor:grab;touch-action:pan-y}
+#showcase:active{cursor:grabbing}
+#armoryInfo{padding:0 var(--pad);display:flex;align-items:center;gap:12px;margin:0 0 22px}
+#armoryInfo h3{font:italic 900 clamp(24px,3.4vw,44px)/1 Arial;letter-spacing:-.045em;text-transform:uppercase;margin:0}
+#armoryInfo p{font-size:clamp(13px,1.28vw,16px);margin:7px 0 0;line-height:1.3;color:#c4cfe7}
+#testSlash,#doneArmory{border:1px solid #93a5cc88;padding:0 20px;min-height:44px;letter-spacing:.065em;font:bold 13px Arial;transform:skewX(-9deg)}
+#testSlash{margin-left:auto;color:var(--weapon);background:#18213977}
+#testSlash svg{width:23px;fill:currentColor;stroke:none}
+#testSlash:hover{border-color:var(--weapon);background:#1e2a46}
+#rack{padding:0 var(--pad);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
+#rack button{position:relative;display:grid;justify-items:start;justify-content:stretch;gap:6px;padding:14px 10px 12px;background:linear-gradient(135deg,color-mix(in srgb,var(--tone) 14%,#121728),#101526 75%);border:1px solid #7585a864;color:#d4daec;font:italic 900 clamp(12px,1.22vw,16px) Arial;text-transform:none;letter-spacing:0}
+#rack canvas{width:100%;height:auto;pointer-events:none;transition:transform .17s}
+#rack button:hover{border-color:#afbbd4;color:white}
+#rack button:hover canvas{transform:translateY(-3px)}
+#rack button[aria-checked=true]{border-color:var(--tone);color:white;box-shadow:inset 0 0 0 1px var(--tone);background:linear-gradient(135deg,color-mix(in srgb,var(--tone) 27%,#11192e),#13192e)}
+#rack button[aria-checked=true]:after{content:'';position:absolute;right:10px;bottom:15px;width:10px;height:5px;transform:rotate(-45deg);border:solid var(--tone);border-width:0 0 2px 2px}
+#armoryTail{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px var(--pad)}
+#armoryTail span{display:flex;align-items:center;gap:9px;color:#bdc9e0;font:14px 'Segoe UI',sans-serif}
+#armoryTail kbd{color:white;font-size:15px;padding:0 8px}
+#doneArmory{min-width:158px;color:white;border-color:#ff6679;background:linear-gradient(100deg,#ff304a,#d70939)}
+#doneArmory:hover{background:#ff3456}
+@media(max-width:700px),(max-height:550px){
+ #armory{--pad:16px;--gap:8px;width:min(94vw,160vh)}
+ #armory h2{height:48px;font-size:14px;gap:8px}
+ #armory h2 svg{width:18px}
+ #closeArmory{top:1px;right:1px}
+ #armoryInfo{margin-bottom:13px}
+ #armoryInfo h3{font-size:24px}
+ #armoryInfo p{font-size:13px;margin-top:4px}
+ #rack button{font-size:12px;padding:8px;gap:4px}
+ #rack button[aria-checked=true]:after{right:8px;bottom:12px;width:7px;height:4px}
+ #armoryTail{margin:12px var(--pad)}
+ #testSlash,#doneArmory{font-size:12px;padding-inline:12px}
+}
+@media(max-width:620px) and (orientation:portrait){
+ #armory{width:94vw;--pad:14px}
+ #armory[open]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;padding-bottom:15px}
+ #armoryInfo,#armoryTail{display:contents}
+ #showcase,#armoryInfo>div,#rack{grid-column:1/-1}
+ #showcase{aspect-ratio:2.05;max-height:32vh}
+ #armoryInfo>div{margin:0 var(--pad) 13px}
+ #armoryInfo h3{font-size:clamp(21px,6.4vw,32px)}
+ #rack{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:15px}
+ #rack button{font-size:clamp(12px,3.64vw,15px);padding:11px 9px}
+ #rack canvas{max-height:9vh;object-fit:contain}
+ #rack button[aria-checked=true]:after{bottom:16px}
+ #armoryTail span{display:none}
+ #testSlash,#doneArmory{grid-row:4;min-width:0;padding:0}
+ #testSlash{margin-left:var(--pad)}
+ #doneArmory{margin-right:var(--pad)}
+}
+@media(max-width:360px){
+ #armory h2{font-size:12px}
+ .slashEffect button{padding-inline:3%}
+ .slashEffect strong{font-size:12px}
+}
+@media(orientation:landscape) and (max-height:500px){
+ #armory{width:min(96vw,180vh);--pad:13px;--gap:6px}
+ #showcase{height:42vh;aspect-ratio:auto}
+ #armory h2{font-size:12px;height:35px}
+ #armoryInfo{margin:0 0 8px}
+ #armoryInfo h3{font-size:20px}
+ #armoryInfo p{font-size:12px}
+ #armoryTail{margin:8px var(--pad)}
+ #rack button{font-size:12px;padding:6px;gap:3px}
+ #rack button[aria-checked=true]:after{right:6px;bottom:10px}
+ #armoryTail span{font-size:12px}
+ #testSlash,#doneArmory{min-height:38px}
+}
+@media(pointer:coarse){#armoryTail span{display:none}#armoryTail{justify-content:flex-end}}
+@media(prefers-reduced-motion:reduce){#rack canvas{transition:none}#rack button:hover canvas{transform:none}}
 </style>
 <canvas aria-label="Kiru. Slice around the glowing organs inside each alien to earn credits."></canvas>
 <nav id="menu" aria-label="Choose a game mode">
@@ -287,6 +397,13 @@ body:has(#cinema:not([hidden])) canvas{cursor:pointer}
 <div id="modes">
 <button id="through"><svg viewBox="0 0 48 40" aria-hidden="true"><circle cx="23" cy="20" r="9" opacity=".75"/><path d="M6 34L42 5M32 6l10-1-2 10M6 31l3 3-3 3-3-3Z"/></svg><span>Through<small>Fight first, then harvest</small></span></button>
 <button id="omnislash"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M2 33L31 4 17 22ZM13 37L46 3 31 24ZM28 37L45 16 39 27Z" stroke="none" fill="currentColor"/></svg><span>Omnislash<small>Instant harvest · Free aim</small></span></button>
+<div class="slashEffect">
+ <button type="button" aria-haspopup="dialog" aria-controls="armory" title="Change katana">
+  <canvas width="656" height="184" aria-hidden="true"></canvas>
+  <strong><small>Change katana</small><span></span></strong>
+  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z"/></svg>
+ </button>
+</div>
 </div>
 </nav>
 <main hidden>
@@ -348,6 +465,20 @@ body:has(#cinema:not([hidden])) canvas{cursor:pointer}
  <button id="shareClip" hidden>Share</button>
  <button id="newClip" hidden>New clip</button>
 </div><div class="flex" id="actions"></div></dialog>
+<dialog id="armory" aria-labelledby="armoryTitle">
+ <canvas id="showcase" aria-hidden="true"></canvas>
+ <h2 id="armoryTitle"><svg viewBox="0 0 34 36" aria-hidden="true"><path d="M0 36L15 4 25 0 9 30ZM12 36L27 6 37 0 22 30Z"/></svg>Katana armory</h2>
+ <button id="closeArmory" aria-label="Close armory"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
+ <div id="armoryInfo">
+  <div aria-live="polite"><h3></h3><p></p></div>
+  <button id="testSlash"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M2 33L31 4 17 22ZM13 37L46 3 31 24ZM28 37L45 16 39 27Z"/></svg>Test slash</button>
+ </div>
+ <div id="rack" role="radiogroup" aria-label="Equipped katana"></div>
+ <div id="armoryTail">
+  <span aria-hidden="true"><kbd>←</kbd><kbd>→</kbd> Switch katana</span>
+  <button id="doneArmory">Done <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-9"/></svg></button>
+ </div>
+</dialog>
 <script>
 // Layered Web Audio foley. All transients use the audio clock.
 let ac,master,airBus,noiseBank,gameMix,muted=false,offline=false
@@ -720,9 +851,7 @@ function fighter(p,t,ghost=false){
  if(!p.seal){
   sleevePose(shoulder+7+8*twist,sy+7-6*twist,backX,backY,true,ghost)
   c.save();c.scale(width,1);c.translate(belt.x,belt.y);c.rotate(belt.angle)
-  rect(0,-4.5,belt.length,9,k)
-  rect(24,-4,belt.length-24,1.6,'#848da1')
-  rect(belt.length-3,-4.5,4,9,'#f4c783')
+  katana.sheath(belt.length)
   c.restore()
  }
  shape([shoulder-12,sy,shoulder+13+8*twist,sy-3-6*twist,22,-8,(39+12*air)*side,12,30,12,37,23,6,12,-18,19,-13,-5],r,k,2)
@@ -785,24 +914,19 @@ function fighter(p,t,ghost=false){
  }
  sleevePose(shoulder-4,sy+6,handX,handY,false,ghost,1.8*guard-1)
  c.save();c.scale(width,1);c.translate(belt.x,belt.y);c.rotate(belt.angle)
- rect(0,-5,17,10,k)
- rect(0,-5,3,10,'#d2985d')
+ katana.sheath(belt.length,true)
  c.restore()
  // Anchor the art to the leading glove, including the on-edge turn.
  c.save();c.translate(handX,handY);c.scale(width,1);c.rotate(blade);c.translate(11,0)
  if(p.grip)closeSteel(p)
  else if(gap>0){
-  const tip=guard*7
-  shape([0,-2.6,gap*.7,-2.6,gap,-2.6-tip,gap-tip,2.6-tip*.4,gap*.7,2.6,0,2.6],ghost?'#ff6175':'#a9c4e4')
-  line([0,-1.7,gap*.7,-1.7,gap,-1.7-tip],rim,1.7)
+  katana.blade(gap,guard>.58)
   if(!ghost){
-   glow(gap*.5,0,gap+5,'#b6edff',.4,6)
-   if(guard>.7)star(gap-4,-tip,17*smooth((guard-.7)/.3),rim,.13)
+   glow(gap*.5,0,gap+5,katana.glint,.34,6)
+   if(guard>.7)star(gap-4,-7,17*smooth((guard-.7)/.3),rim,.13)
   }
  }
- rect(-37,-3.5,36,7,k)
- for(let j=0;j<5;j++)line([-35+j*6,2,-31+j*6,-3],hi,2)
- rect(-4,-10,4,20,'#ffce89')
+ katana.hilt()
  c.restore()
  if(guard>0){
   const size=smooth(guard)*6.6
@@ -2964,7 +3088,9 @@ function advance(dt){
   let interval=(breakAt-igniteAt-.08)/cuts.length
   while(nextPulse<cuts.length&&u>igniteAt+nextPulse*interval){
    let l=cuts[nextPulse];l.burn=now
-   impactSound(nextPulse++);shake=9;flash=.13
+   impactSound(nextPulse++);shake=9;flash=slashEffect==='classic'?.13:.045
+   // Each new treatment carries its own directional hit and spray.
+   if(slashEffect!=='classic')continue
    const state=injuryState()
    for(let p of [l.center,...l.crosses]){
     if(reacting(state))p=mapPoint(collapseFrame(state),p)
@@ -3126,6 +3252,8 @@ function showPanel(tag,title,html,buttons){
  $('#actions').replaceChildren()
  const honors=$('#distinctions')
  honors.hidden=!buttons.some(([,run])=>run===replay)
+ // The finish textures are baked during the return or barrage.
+ panelEffect.hidden=!['live','focus','done'].includes(mode)
  $('#clipRow').hidden=honors.hidden||!filmFormat()
  honors.replaceChildren()
  if(!honors.hidden)for(const trait of readStyle().traits){
@@ -3175,7 +3303,11 @@ function finish(){
  result?(last?'Hunt complete':'Harvest secured'):broken.some(Boolean)?'Organ damaged':'Incomplete cut',
  result?breakdown+(last?'<p>Combined best payouts · '+credits(campaignTotal())+'</p>':''):'<p>'+advice(carve)+'</p>',
  result?[['Main menu',openMenu],['Retry',()=>reset()],['Replay',replay],[last?'Play again':'Next hunt',()=>reset(stage+1)]]:[['Main menu',openMenu],['Retry',()=>reset()]])
- if(result)showCutouts()
+ if(result){
+  showCutouts()
+  // In short landscape views the samples can push Replay below the fold.
+  $('#actions').scrollIntoView({block:'nearest'})
+ }
 }
 function pause(){
  if(paused||mode==='menu'||counter?.fatalAt!==undefined)return
@@ -3290,7 +3422,7 @@ function aimKeys(e){
  return true
 }
 onkeydown=e=>{
- if(paused)return
+ if(armory.open||paused)return
  if(mode==='menu'){
   if(e.code==='Enter'&&!e.repeat&&!menu.contains(document.activeElement))$('#through').click()
   return
@@ -4276,12 +4408,13 @@ function loosePose(piece,t){
  if(bottom>0)m.f-=bottom
  return m
 }
-function drawLoose(state,pose,t,front=false){
+function drawLoose(state,pose,t,front=false,tiles){
  for(const p of state.loose){
   if(!!p.front!==front)continue
-  if(limbBodies.has(p)){drawMesh(limbBodies.get(p));continue}
+  const tile=tiles?.get(p)||p.tile
+  if(limbBodies.has(p)){drawMesh(limbBodies.get(p),tile);continue}
   const frame=loosePose(p,t),age=t-p.born
-  c.save();useMatrix(frame);drawLimb(p);c.restore()
+  c.save();useMatrix(frame);c.drawImage(tile,p.x,p.y,p.w,p.h);c.restore()
   const root=limbFrame(p,pose)
   if(age<=0||age>.41||mode==='fall')continue
   for(let i=0;i<p.bridges.length;i++){
@@ -4389,6 +4522,7 @@ function collapseFrame(state,age=now-finAt-clickAt){
 }
 function placeFragments(state){
  const m=collapseFrame(state),angle=atan2(m.b,m.a)
+ if(spill)spill.releaseFrame=m
  for(const b of [...chunks,...cutouts]){
   const [x,y]=mapPoint(m,[b.x,b.y])
   b.x=x;b.y=y
@@ -4720,7 +4854,7 @@ function relaxStrip(w,age){
 function lips(l,w,open){
  // The click leaves a thin, pressurized line until its own flash passes.
  // Loose tissue is only exposed by the space between moving fragments.
- if(spill&&mode==='return'&&now-finAt>=clickAt){
+ if(spill&&(mode==='return'||mode==='impact')&&now-finAt>=clickAt){
   const age=l.burn===undefined?-1:now-l.burn
   return cutLining(l,w,age)
  }
@@ -5023,14 +5157,38 @@ function cutLining(l,w,age,detached=false){
  const d=detached?null:tissueShift(),axis=[],left=[],right=[]
  for(const {q,t,width} of w.nodes){
   const [x,y]=detached?q:skinPoint(q,d)
-  const grain=.82+.12*sin(17*t+w.phase)+.09*sin(35*t+w.phase)
-  const s=1.6+grain*width*(.16+.74*wide)
   axis.push(x,y)
+  if(slashEffect==='silver'||slashEffect==='ink')continue
+  const grain=.82+.12*sin(17*t+w.phase)+.09*sin(35*t+w.phase)
+  let s=1.6+grain*width*(.16+.74*wide)
+  if(slashEffect==='pressure'){
+   // The opening travels with the jet, then relaxes under surface tension.
+   const along=mix(w.a,w.b,t),start=l.spans[0][0],end=l.spans.at(-1)[1]
+   const a=age-.076*(along-start+22)/(end-start+48)
+   const pulse=detached?.36:.24*smooth(a/.11)+.66*sin(PI*clamp(a/.25))
+   s=.85+grain*width*pulse
+  }
   left.push(x-l.dy*s,y+l.dx*s)
   right.push(x+l.dy*s,y-l.dx*s)
  }
+ if(!left.length){
+  line(axis,'#07091a',hot?5:3.2)
+  line(axis,hot?slashFX.edgeColor():bio,hot?2.2:1)
+  return
+ }
  const edge=left.slice()
  for(let i=right.length-2;i>=0;i-=2)edge.push(right[i],right[i+1])
+ if(slashEffect==='pressure'){
+  shape(edge,depth,'#07091a',2)
+  line(left,hot?bio:fluid,hot?2.1:1)
+  line(right,fluid,1.6)
+  if(hot)for(let i=4;i<left.length-2;i+=8){
+   const side=sin(i+w.phase)>0?left:right,r=1.4+1.8*cos(i+w.phase)**2
+   oval(side[i],side[i+1],1.6*r,r,bio,l.theta)
+   disk(side[i]-.6,side[i+1]-.6,r*.49,rim)
+  }
+  return
+ }
  shape(edge,'#310f2b','#0f1028',2.5)
  c.save();c.clip()
  line(left,'#822546',2+wide*8)
@@ -5066,9 +5224,14 @@ function cutLining(l,w,age,detached=false){
  }
 }
 function paintCutEdge(l,points){
- line(points,'#270f29',9)
- line(points,'#f16761',4)
- line(points,'#ffedd1',1.4)
+ if(slashEffect==='classic'){
+  line(points,'#270f29',9)
+  line(points,'#f16761',4)
+  line(points,'#ffedd1',1.4)
+ }else{
+  line(points,'#07091a',5)
+  line(points,slashFX.edgeColor(),2.3)
+ }
  for(const w of l.wounds)cutLining(l,w,0,true)
 }
 function tetherPoint(end){
@@ -5211,6 +5374,13 @@ function drawFold(lump,points,width){
  }
  c.save()
  c.beginPath();arc(outer);arc(inner.reverse());c.closePath()
+ if(slashEffect==='pressure'){
+  c.fillStyle=fluid;c.fill();c.clip()
+  stripe(glint,bio,width*.67)
+  stripe(glint,rim,1.1)
+  c.restore()
+  return
+ }
  c.fillStyle='#76204a';c.fill();c.lineWidth=2;c.strokeStyle='#170f2d';c.stroke();c.clip()
  stripe(outer,'#3c1337',width*.76)
  stripe(ridge,'#b63860',width*.48)
@@ -5249,7 +5419,7 @@ function drawTethers(){
  for(const lump of spill.lumps){
   const age=spill.elapsed-lump.delay
   if(age<=0)continue
-  const p=lump.chain,w=lump.width*ease(age/.18)*(.95+.08*sin(17*age+lump.phase))
+  const p=lump.chain,w=lump.width*ease(age/.18)*(.95+.08*sin(17*age+lump.phase))*(slashEffect==='pressure'?.65:1)
   if(lump.torn){
    const a=p[5],b=p[6],t=(age-lump.snapAt)/.24
    if(t<1){
@@ -5288,6 +5458,236 @@ function drawDrops(){
   oval(d.x-r*.21,d.y-r*.34,l*.55,r*.3,rim,a)
  }
 }
+
+</script>
+<script>
+// Only the release after the click uses these effects. Work in the stroke's
+// local coordinates, using the same occupied intervals as the original dash.
+const slashFX=(()=>{
+ const black='#070919',paper='#fff1d3',scarlet='#ef1939',ice='#acf1ff',gold='#ffbc62'
+ const grain=k=>{const x=sin(k*73.164+87.7)*14113.2;return x-floor(x)}
+ // A severed arm may have left the original contact interval by the
+ // time the sheath closes. Clip the flash to the remaining skin once.
+ function stroke({center,theta,index,spans,crosses=[]},solidAt){
+  const dx=cos(theta),dy=sin(theta),visible=[]
+  for(const [a,b] of spans){
+   let start
+   for(let k=a;;k=min(b,k+2)){
+    const hit=k<b&&solidAt([round(center[0]+dx*k),round(center[1]+dy*k)])
+    if(hit&&start===undefined)start=k
+    if(!hit&&start!==undefined){
+     if(k-start>4)visible.push([start,k])
+     start=undefined
+    }
+    if(k>=b)break
+   }
+  }
+  return {index,center,dx,dy,theta,spans:visible,crosses}
+ }
+ function taper(x,y,u,v,w,col,peak=.64){
+  const dx=u-x,dy=v-y,k=w/(hypot(dx,dy)||1),a=x+dx*peak,b=y+dy*peak
+  shape([x,y,a-dy*k,b+dx*k,u,v,a+dy*k,b-dx*k],col)
+ }
+ // Render the print once while the scabbard closes. A small repeating dot
+ // screen brings out the middle tones without reading back on impact.
+ function print(source,w=900,h=735){
+  const out=surface(w,h),g=out.getContext('2d',{willReadFrequently:true})
+  g.drawImage(source,0,0,w,h)
+  const pixels=g.getImageData(0,0,w,h),d=pixels.data
+  const raster=Array.from({length:6},(_,i)=>cos(i*TAU/6)*20)
+  for(let y=0,i=0;y<h;y++)for(let x=0;x<w;x++,i+=4){
+   if(!d[i+3])continue
+   const v=.3*d[i]+.58*d[i+1]+.12*d[i+2]
+   const hot=d[i]>135&&d[i+1]<135,light=v>83+raster[x%6]+raster[y%6]
+   d[i]=hot?239:light?255:7
+   d[i+1]=hot?25:light?241:9
+   d[i+2]=hot?57:light?211:25
+  }
+  g.putImageData(pixels,0,0)
+  return out
+ }
+ // Leave space for the organ on dense harvests and the fifteen direct
+ // Thousand Cuts planes. Keep the leading edge bright on every pass.
+ const weight=()=>storm?.5:clamp(sqrt(4/cuts.length),.53,1)
+ function sparks(origin,age,count,seed){
+  if(age<=0||age>.35)return
+  for(let j=0;j<count;j++){
+   const h=seed+7*j,t=age/(.132+grain(h)*.214)
+   if(t>=1)continue
+   const a=(grain(h+1)-.5)*2.8+(j%5===2?PI:0),d=(55+grain(h+2)*153)*ease(t)
+   const x=origin+cos(a)*d,y=sin(a)*d+31*t*t,len=(1-t)*(7+34*grain(h+3))
+   taper(x-cos(a)*len,y-sin(a)*len,x,y,(1-t)*2.5,j%3?gold:rim,.82)
+   if(j%6===0)star(x,y,11*(1-t),rim,a)
+  }
+ }
+ function silver(a,b,age,post,seed,hits){
+  const fade=1-smooth((age-.066)/.131)
+  if(fade>0){
+   const x=mix(a-60,b+60,clamp(age/.087)),tail=max(a-420,x-680)
+   c.save();c.globalAlpha*=fade
+   taper(tail,0,x+151,0,6,black,.74)
+   taper(tail-60,0,x+151,0,3.9,ice,.76)
+   taper(tail-40,0,x+134,0,2.5,rim,.78)
+   for(let i=0;i<5;i++){
+    const f=grain(i+seed),h=(i%2?1:-1)*(5+17*f)
+    taper(x-488*f-165,h*2,x-22-190*f,h*.4,1.45,i%2?gold:ice)
+   }
+   c.globalCompositeOperation='lighter'
+   glow(x,0,150,ice,.95,49);star(x,0,132,rim,.022);star(x,0,58,gold,1.02)
+   c.restore()
+  }
+  for(const x of hits){
+   const t=age-.087*(x-a+60)/(b-a+120)
+   if(t<=0||t>.35)continue
+   sparks(x,t,storm?4:x===b?17:9,seed+x)
+   const glint=1-smooth(t/.127)
+   glow(x,0,76,gold,.9*glint,48);star(x,0,58*glint,rim,-.24)
+  }
+  if(post<0)return
+  c.save();c.globalAlpha*=1-smooth(post/.197)
+  const w=7*weight()
+  taper(a-300,0,b+300,0,w,ice)
+  taper(a-300,0,b+300,0,w*.65,rim)
+  for(const x of hits){
+   const size=(57+grain(x)*48)*(1-post/.218)*weight()
+   glow(x,0,size*1.34,gold,.9,size);star(x,0,size,rim,.34*grain(seed+x))
+   sparks(x,post,storm?3:11,seed+3*x)
+  }
+  c.restore()
+ }
+ function brush(a,b,age,post,seed){
+  const stamp=post>=0,fade=stamp?1:1-smooth((age-.058)/.2)
+  if(!fade)return
+  const pct=clamp(age/.062),end=stamp?b+470:mix(a-155,b+245,pct)
+  const start=a-(stamp?470:272)
+  c.save();c.globalAlpha*=fade
+  if(stamp||storm)c.scale(1,weight())
+  taper(start,7,end,-5,stamp?11:9,black,.39+grain(seed)*.24)
+  for(let j=0;j<(storm?10:34);j++){
+   const h=j*7+seed,u=grain(h),side=j%2?1:-1
+   const y=(3+pow(u,2.6)*48)*side
+   const x=mix(start,end,.8*grain(h+2)),z=min(end,x+92+grain(h+3)*455)
+   taper(x,y,z,y*.32+side*2,1+3.5*(1-u),j%7===0?scarlet:black,.35)
+  }
+  taper(start+53,-2,end+90,1,3.3,scarlet,.68)
+  taper(start+53,0,end+95,0,stamp?1.8:2.1,stamp?scarlet:paper,.57)
+  for(let j=0;j<(storm?12:56);j++){
+   const h=4*j+seed,x=mix(a-72,b+128,grain(h+56)),sign=j%2?1:-1
+   if(x>end)continue
+   const u=ease((stamp?post+.063:age-.062*(x-a)/(b-a))/.213)
+   const y=sign*u*(10+143*pow(grain(h+6),2.55)),r=(1.4+6*grain(h+7)**4)*(1-.61*u)
+   const pos=x+u*94*grain(h+8)
+   oval(pos,y,r*(1.3+3*grain(h+9)),r,j%3===1?scarlet:black,sign*.42)
+   if(j%5===0)taper(pos-51,y*.48,pos,y,r*.82,black)
+  }
+  if(!stamp&&pct<1)star(end-65,0,69,paper,-.21)
+  c.restore()
+ }
+ function pressure(l,a,b,age,post,seed,hits){
+  const tip=mix(a-22,b+26,clamp(age/.076))
+  if(age<.083){glow(tip,0,73,bio,.85,38);star(tip,0,44,rim,.08)}
+  if(age<.56)for(const [k,[from,to]] of l.spans.entries()){
+   if(tip<from||to-from<10)continue
+   const n=storm?3:Math.ceil((to-from)/25)+4
+   for(let j=0;j<n;j++){
+    const h=seed+k*77+j*11,exit=j<(storm?2:4)
+    const x=exit?(j%2?from:to):mix(from,to,grain(h))
+    const t=(age-.076*(x-a+22)/(b-a+48)-grain(h+33)*.023)/(.217+grain(h+8)*.226)
+    if(t<=0||t>=1)continue
+    const v=1-(1-t)**2,side=grain(h+6)>.5?1:-1
+    const vx=(exit?104:51)*(grain(h+1)*2-1)+29,vy=side*(42+grain(h+2)*115)*(exit?1.26:1)
+    const u=x+vx*v+l.dy*56*t*t,y=vy*v+l.dx*56*t*t
+    const r=((exit?5.5:2)+grain(h+3)*3.4)*(1-t*t)
+    const angle=atan2(vy*(1-t)+l.dx*56*t,vx*(1-t)+l.dy*56*t)
+    if(t<.38&&j%3!==1){
+     c.beginPath();c.moveTo(x+vx*v*t,y*t);c.quadraticCurveTo(x+vx*v*.42,vy*v*.67,u,y)
+     c.lineWidth=r*(1-t/.38);c.strokeStyle=bio;c.stroke()
+    }
+    oval(u,y,r*(2.35-1.34*t),r,fluid,angle)
+    oval(u,y,r*(2-.97*t),r*.8,bio,angle)
+    oval(u-1,y-1,r*.8,r*.35,rim,angle)
+   }
+  }
+  if(post<0)return
+  for(let x of hits){
+   star(x,0,42*(1-smooth(post/.135)),rim)
+   for(let j=0;j<(storm?3:9);j++){
+    const h=j*64+seed+x,t=clamp((post-.094*grain(h+6))/(.274+grain(h)*.139))
+    if(!t)continue
+    const r=(1-t*t)*(1.6+4.9*grain(h+1))
+    const u=(j%2?-1:1)*ease(t)*(50+116*grain(h+2)),v=(grain(h+4)-.35)*139*ease(t)
+    oval(x+v+l.dy*61*t*t,u+l.dx*61*t*t,r*(1.9-t),r,j%3?bio:edge,atan2(u,v))
+   }
+  }
+ }
+ // Freeze the dust pattern on pause. Strong hits are limited to entry,
+ // exit and the real crossings that are on the body, even on a long chain.
+ function pulse(l,age,post=-1){
+  if(!l.spans.length||age<0||(post<0&&age>.56))return
+  const a=l.spans[0][0],b=l.spans.at(-1)[1],seed=22+l.index*119
+  const hits=[a,b]
+  for(const p of l.crosses){
+   const d=alongLine(l,p)
+   if(hits.length<6&&l.spans.some(([u,v])=>d>=u&&d<=v)&&hits.every(x=>abs(x-d)>20))hits.push(d)
+  }
+  c.save();c.translate(...l.center);c.rotate(l.theta)
+  if(slashEffect==='silver')silver(a,b,age,post,seed,hits)
+  else if(slashEffect==='ink')brush(a,b,age,post,seed)
+  else pressure(l,a,b,age,post,seed,hits)
+  c.restore()
+ }
+ // Let the last airborne beads clear the separating skin. The new pieces
+ // own the wet edges and tethers, so only the spray carries across the cut.
+ function sprayTail(post){
+  c.save()
+  if(spill?.releaseFrame)useMatrix(spill.releaseFrame)
+  const strokes=storm?storm.strokes:spill.strokes
+  for(const l of strokes){
+   const age=storm?post+breakAt-clickAt-.54*l.index/strokes.length:now-cuts[l.index].burn
+   pulse(l,age,post)
+  }
+  c.restore()
+ }
+ function rays(post){
+  const inked=slashEffect==='ink'
+  c.save();c.translate(0,-310)
+  c.globalAlpha*=inked?.93:.51*(1-smooth(post/.15))
+  for(let j=0;j<92;j++){
+   c.rotate(2.399)
+   const r=(inked?358:419)+(grain(j)-.33)*245
+   taper(r,0,1480,36,1.8+grain(j+17)**2*30,inked?black:ice,.76)
+  }
+  c.restore()
+ }
+ function impact(state,hurt,post){
+  const inked=slashEffect==='ink'
+  if(inked)rect(-3500,-2200,7500,4400,paper)
+  else atmosphere()
+  c.save();c.translate(offsetX,0)
+  if(slashEffect!=='pressure')rays(post)
+  if(hurt)drawLoose(state,injuryPose(state),injuryTime,false,spill.inkLimbs)
+  c.save()
+  if(hurt)useMatrix(collapseFrame(state))
+  if(inked){
+   c.drawImage(spill.print,-450,-705,900,735)
+   for(const l of cuts)pulse(spill.strokes[l.index],now-l.burn,post)
+  }else{
+   if(hurt){
+    paintInjured(recoilLayer,state,false)
+    c.drawImage(recoilLayer,-450,-705,900,735)
+   }else drawAlien()
+   organs.forEach((_,i)=>drawOrgan(i,sceneTime))
+   if(slashEffect==='silver')rect(-1800,-1500,3600,2000,'#07091a6a')
+   if(hurt)drawInjuryScars(state)
+   else scars()
+  }
+  c.restore()
+  if(hurt)drawLoose(state,injuryPose(state),injuryTime,true,spill.inkLimbs)
+  fighter(hero,sceneTime);c.restore()
+ }
+ const edgeColor=()=>slashEffect==='ink'?scarlet:slashEffect==='silver'?ice:bio
+ return {pulse,impact,print,rays,edgeColor,stroke,sprayTail,paper}
+})()
 
 </script>
 <script>
@@ -5785,7 +6185,7 @@ function advanceFlex(){
 
 // Render each triangular patch from the original piece. A narrow overlap
 // hides canvas clip antialiasing along the interior of the mesh.
-function drawMesh(piece){
+function drawMesh(piece,tile=piece.tile){
  const {dx,dy,cells}=piece.mesh
  const rx=1.8/dx,ry=1.8/dy
  function patch(cell,a,b,d,reverse){
@@ -5802,7 +6202,7 @@ function drawMesh(piece){
   }
   c.closePath();c.clip()
   const {sx,sy,sw,sh}=cell
-  c.drawImage(piece.tile,sx-rx*sw,sy-ry*sh,sw*(1+2*rx),sh*(1+2*ry),-rx,-ry,1+2*rx,1+2*ry)
+  c.drawImage(tile,sx-rx*sw,sy-ry*sh,sw*(1+2*rx),sh*(1+2*ry),-rx,-ry,1+2*rx,1+2*ry)
   c.restore()
  }
  for(const cell of cells){
@@ -5813,10 +6213,274 @@ function drawMesh(piece){
 
 </script>
 <script>
+// All props use the same joint. The guard stops at x=0, the blade points
+// right, and the sheath starts at x=0 when closed. Only the artwork changes.
+const katana=(()=>{
+ const black='#080b1a',pearl='#fff3d7',brass='#ffca71',azure='#27528d',jade='#48ffe4'
+ const sets={
+  classic:{light:'#ffce7d',flare:'#ff4923',glint:'#aeeaff',wrap:'#16192c',braid:'#ef344e',metal:['#9c4923','#ffe298','#fffbd4','#a95222','#efad59']},
+  silver:{light:'#c8f7ff',flare:'#358bff',glint:'#91eaff',wrap:'#e6fbff',braid:'#28598b',metal:['#5183bd','#d9f8ff','#ffffff','#678bbe','#b2edff']},
+  ink:{light:'#ff6870',flare:'#f60b35',glint:'#ff684b',wrap:'#0d0a18',braid:'#fff0cb',metal:['#631629','#ff5748','#ff2940','#7d071e','#f94139']},
+  pressure:{light:jade,flare:'#06c5aa',glint:'#49ffdb',wrap:'#22334f',braid:jade,metal:['#267485','#7bffe2','#22cab9','#093c52','#15999b']}
+ }
+ let id,kit,handle,caseArt,straight,drawn
+ const finish=(a,b)=>grad(a,b,...kit.metal)
+ function gem(x,y,w,h,color){
+  shape([x-w,y,x,y-h,x+w,y,x,y+h],color)
+ }
+ // Draw once at macro-shot resolution. The short belt view and afterimages
+ // then need only a few texture draws, even for the ribbed alien shell.
+ const density=12
+ function paint(x,y,w,h,fn){
+  const saved=c,tile=surface(w*density,h*density)
+  c=tile.getContext('2d')
+  c.setTransform(density,0,0,density,-x*density,-y*density)
+  c.lineCap='round';c.lineJoin='round'
+  fn()
+  c=saved
+  return tile
+ }
+ function guard(){
+  const trim=finish(-11,11)
+  for(const side of [-1,1]){
+   c.save();c.scale(1,side)
+   if(id==='classic'){
+    // Rounded gilt guard with pierced diamonds.
+    shape([-6,-.25,-5.6,8,-4.6,10,-2.3,10.6,-.8,9.3,-.6,-.25],trim,black,.42)
+    shape([-5,.1,-4.6,8.4,-3,9.6,-1.6,8.9,-1.4,.1],'#231931')
+    gem(-3.2,6.85,1.1,1.65,brass)
+    line([-4.9,2,-4.6,8.7],'#ffebbc',.23)
+   }else if(id==='silver'){
+    // A swept wing and a gold spine taper to a single point.
+    shape([-7,-.3,-7,5.1,-10,8.3,-6.4,7.6,-8.1,12.4,-3.9,10.1,-1.2,5.5,-.6,-.3],trim,black,.45)
+    shape([-6,3.6,-4,5.3,-7,10.8,-3.15,7,-2,2],azure)
+    line([-6.8,11,-2.9,6.4,-2.5,2],brass,.5)
+    gem(-4.4,5.9,1.05,1.65,rim)
+   }else if(id==='ink'){
+    // Square iron guard, vermilion border and a little ivory seal.
+    shape([-6.8,-.4,-6.8,10.6,-1.2,10.6,-1.2,-.4],black,'#da1b36',.53)
+    line([-5.9,3,-5.9,9.6,-2,9.6,-2,4],pearl,.28)
+    rect(-5.3,5.5,2.7,3.1,'#ee2636')
+    line([-4.55,8,-4.55,6.1,-3.34,6.1,-3.34,7.2,-4,7.2],pearl,.36)
+   }else{
+    // Two swept mandibles curl up beside the flat of the blade.
+    shape([-7.8,-.4,-8.4,4.1,-5,7.7,-5.1,11.7,-1.8,9.3,3.5,12.2,1.2,7.6,-2,5,-1,-.4],
+     grad(0,12,'#060e28','#1a3851','#46c0af','#d6ffcc'),black,.5)
+    shape([-6,3.6,-4.1,7.8,.1,8.4,2.8,11.5,.4,7.6,-3.9,4.4],'#092238')
+    line([-6,3,-3.9,6.6,.1,7.7,2,10.2],jade,.56)
+   }
+   c.restore()
+  }
+  if(id==='classic'){
+   rect(-5.8,-1.1,5,2.2,trim)
+   rect(-4.8,-1.3,3.4,2.6,'#231931')
+   line([-4.9,-4,-4.9,4],'#ffebbc',.23)
+  }else if(id==='silver'){
+   rect(-7,-1.6,6.2,3.2,trim)
+   gem(-4.3,0,2.7,3.6,azure);gem(-4.3,0,1.8,2.5,brass)
+   star(-4.3,0,2.5,rim,.03)
+  }else if(id==='ink'){
+   rect(-6.54,-1.5,5.1,3,black)
+   disk(-4,0,1.56,'#fd2443')
+  }
+  rect(-1.55,-4.8,1.55,9.6,finish(-4.8,4.8))
+  if(id==='pressure'){
+   oval(-5,0,3.5,5.2,black)
+   oval(-4.9,0,2.5,4.3,jade)
+   oval(-5,0,.88,3.4,'#063044')
+   disk(-4.2,-2,.83,rim)
+  }
+ }
+ function grip(){
+  rect(-37,-4,33,8,black)
+  rect(-36.5,-3.5,31.5,7,kit.braid)
+  for(let n=0;n<6;n++){
+   const x=-36.6+n*4.9
+   shape([x,-3.6,x+2.8,-3.6,x+6.8,3.6,x+3.8,3.6],kit.wrap)
+   shape([x,3.6,x+2.8,3.6,x+6.8,-3.6,x+3.8,-3.6],kit.wrap)
+   line([x+.6,3.5,x+4.5,-3.45],id==='silver'?azure:'#606284',.34)
+   if(id==='ink'&&n%2===0)line([x+1,3.45,x+4.9,-3.45],'#ef1639',.67)
+  }
+  const cap=finish(-4,4)
+  rect(-38,-4,2.4,8,cap);rect(-8,-4,3,8,cap)
+  rect(-36.3,-4,.4,8,black);rect(-7.2,-4,.38,8,black)
+  guard()
+ }
+ function scabbard(){
+  const trim=finish(-5,5)
+  rect(0,-5,110,10,black)
+  if(id==='classic'){
+   rect(1,-4.6,108,9.2,grad(-5,5,'#a5b4d9','#283350','#080d1e','#170a1f','#962947'))
+   line([6,-3.2,103,-3.2],'#818fb3',.39)
+   for(let j=0;j<8;j++){
+    const x=28+2*j
+    shape([x,-4.8,x+1.65,-4.8,x-.1,4.8,x-1.8,4.8],grad(-5,5,'#ff9891','#e51a37','#790f31','#ca233f'))
+   }
+   rect(44,-5,1.3,10,trim)
+   gem(54,0,5.5,3.6,brass);gem(54,0,4,2.6,'#3d1b2b');gem(54,0,2.4,1.5,'#ff3847')
+   line([61,0,100,0],'#de3447',.44)
+   rect(101,-5,1.6,10,'#ec2945')
+  }else if(id==='silver'){
+   rect(1,-4.65,108,9.3,grad(-5,5,'#5083c8','#ffffff','#e5fbff','#83caee','#28448b'))
+   for(const side of [-1,1]){
+    c.save();c.scale(1,side)
+    shape([3,0,18,4.6,6,4.6],azure)
+    shape([28,4.65,35,.2,61,.2,46,1.65,37,1.9,34,4.65],azure)
+    shape([63,0,92,1.1,99,4.6,103,4.6,97,0],'#4266a2')
+    line([39,3.4,55,1.5,75,1.2,94,2.6],'#ce892f',.41)
+    c.restore()
+   }
+   for(const x of [30,33,95,99]){
+    rect(x,-4.85,1.4,9.7,azure);rect(x+.47,-4.8,.54,9.6,brass)
+   }
+   for(const x of [45,63,81]){
+    gem(x,0,7,4.6,'#153867');gem(x,0,5.1,3.9,brass);star(x,0,5,rim,.06)
+   }
+  }else if(id==='ink'){
+   rect(1,-4.65,108,9.3,grad(-5,5,'#513845','#130e19','#090815','#391021'))
+   shape([28,-4.5,90,-4.5,80,-2,101,-1.4,91,0,95,1.1,77,4.5,26,4.5],
+    grad(-5,5,'#9c7058','#fff3df','#f4deb1','#bb8562'))
+   disk(48,0,4.25,'#e81832')
+   shape([28,4.3,45,1,52,-2.6,56,-1.2,69,-4.2,58,1,53,.2,46,2.9,42,2.5,37,4.4],black)
+   shape([50,4.4,66,.5,76,-4.5,73,-1,88,-3.6,71,2.8,67,1.1,61,4.4],black)
+   for(let j=0;j<26;j++)disk(33+(j*7.19)%49,3.57*sin(j*51),.13+.39*sin(j*16)**4,black)
+   for(const x of [6,25,28,96,101])rect(x,-5,1.7,10,trim)
+   line([75,3.3,104,-1.2],'#fc213c',.74)
+  }else{
+   rect(1,-4.85,108,9.7,grad(-5,5,'#285877','#09112e','#132644','#061327','#276877'))
+   for(let j=0;j<8;j++){
+    const x=12+j*12
+    for(const side of [-1,1]){
+     c.save();c.scale(1,side)
+     shape([x-6,4.7,x+1,6,x+4,3.8,x+9,.3,x+2,1.6],grad(1,6,'#112740','#1f777a','#8fe4cf'),black,.36)
+     line([x-5,4.3,x+.6,2.1,x+4,1.1],jade,.68)
+     c.restore()
+    }
+    oval(x-.7,0,2.15,1.28,jade)
+    disk(x-1,-.22,.5,rim)
+   }
+   oval(43,0,9.4,5.65,'#072038',-.06)
+   oval(43,0,7,3.56,jade)
+   oval(43,0,1.54,3.55,black)
+   disk(44.7,-1.15,1.08,rim)
+  }
+  rect(0,-5.35,3.8,10.7,trim);rect(1.1,-5.35,.62,10.7,black)
+  rect(4.7,-4.8,.64,9.6,trim)
+  rect(104,-5,1,10,trim);rect(106,-5,4,10,trim)
+ }
+ function steel(curved){
+  const y=x=>curved?-.00043*x*x:0
+  const colors={
+   classic:['#fffdf1','#85a6c8','#263158','#c2eaff'],
+   silver:['#ffffff','#8bcdfc','#eefeff','#4e8dd5'],
+   ink:['#e82941','#2c162a','#090714','#2a2239'],
+   pressure:['#99ffd8','#148b9a','#053344','#0cbf97']
+  }[id]
+  const upper=[],lower=[]
+  for(let i=0;i<=22;i++){
+   const x=5*i,h=y(x),tip=curved?max(0,i-19):0
+   upper.push(x,h-3-.31*tip)
+   lower.unshift(x,h+3-6.85*(tip/3)**2)
+  }
+  shape(upper.concat(lower),black,black,.65)
+  c.save();c.clip()
+  for(let j=0;j<22;j++){
+   const x=j*5
+   c.save();c.translate(x,y(x));c.rotate(atan2(y(x+5)-y(x),5))
+   rect(-.25,-4,5.5,8,grad(-3,3,...colors))
+   c.restore()
+  }
+  if(id==='classic'){
+   for(let x=2;x<102;x+=6)line([x,y(x)+.87,x+3,y(x+3),x+6,y(x+6)+.87],'#d9faff',.49)
+   line([0,-1.74,28,y(28)-1.74,44,y(44)-1.84],'#801d36',.49)
+  }else if(id==='silver'){
+   for(let x=6;x<99;x+=12){
+    gem(x,y(x),4,1.3,azure);gem(x,y(x),2.5,.88,brass)
+    line([x+4,y(x),x+8,y(x+8)],'#f5b34e',.44)
+   }
+  }else if(id==='ink'){
+   for(let x=0;x<106;x+=6){
+    const h=y(x)
+    shape([x,h+2.8,x+8,h+.52+.8*sin(x),x+3,h+1.88,x+12,h+1.1,x+7,h+3],pearl)
+   }
+   rect(4,-1.8,3.2,3.2,'#ff2840')
+   line([4.9,.71,4.9,-1,6.4,-1,6.4,0,5.7,0],pearl,.39)
+  }else{
+   for(let x=0;x<106;x+=10){
+    line([x,y(x),x+3,y(x+3)-.63,x+6,y(x+6)+.22,x+10,y(x+10)],jade,.62)
+    shape([x+5,y(x+5),x+1,y(x+1)+2.7,x+8,y(x+8)],'#42eec6')
+    oval(x+2.8,y(x+3)-.56,.99,.77,'#eaffdf')
+   }
+  }
+  c.restore()
+  line(upper,id==='ink'?'#ff3348':id==='classic'?brass:kit.glint,.68)
+  line(lower,id==='ink'?pearl:id==='pressure'?jade:rim,1.13)
+ }
+ const textures=new Map()
+ function equip(value){
+  if(value===id)return
+  id=value;kit=sets[id]
+  if(!textures.has(value))textures.set(value,{
+   handle:paint(-39,-13,39,26,grip),
+   caseArt:paint(0,-7,110,14,scabbard),
+   straight:paint(0,-4,110,8,()=>steel(false)),
+   drawn:paint(0,-10,110,14,()=>steel(true))
+  })
+  ;({handle,caseArt,straight,drawn}=textures.get(value))
+ }
+ function sheath(length=110,lip=false){
+  if(lip)c.drawImage(caseArt,0,0,17*density,caseArt.height,0,-7,17,14)
+  else c.drawImage(caseArt,0,-7,length,14)
+ }
+ function hilt(){c.drawImage(handle,-39,-13,39,26)}
+ function blade(length,free=false){
+  if(length<=0)return
+  if(free)c.drawImage(drawn,0,-10,length,14)
+  else c.drawImage(straight,0,0,length*density,straight.height,0,-4,length,8)
+ }
+ function preview(target){
+  const saved=c
+  c=target.getContext('2d')
+  c.clearRect(0,0,target.width,target.height)
+  c.save();c.scale(target.width/164,target.height/46)
+  c.translate(44,15);c.rotate(-.043)
+  blade(110,true);hilt()
+  c.translate(-13,16);sheath()
+  c.restore()
+  c=saved
+ }
+ return {equip,preview,sheath,hilt,blade,get light(){return kit.light},get glint(){return kit.glint},get flare(){return kit.flare}}
+})()
+
+</script>
+<script>
 // Use the live actors, skyline and wet roof for the title screen.
 const menu=$('#menu')
+const effectKey='kiru.slashEffect'
+const menuEffect=menu.querySelector('.slashEffect'),panelEffect=menuEffect.cloneNode(true)
+$('#clipRow').before(panelEffect)
+const armory=$('#armory')
+const loadouts={
+ classic:['Classic red','Crimson beams flare along every cut.'],
+ silver:['Silver flash','A white edge scatters sparks of gold.'],
+ ink:['Ink strike','Black ink tears across a flash of ivory.'],
+ pressure:['Pressure split','The cut bursts into strands of alien fluid.']
+}
+let slashEffect='classic'
+function chooseEffect(value){
+ slashEffect=Object.hasOwn(loadouts,value)?value:'classic'
+ katana.equip(slashEffect)
+ for(const entry of [menuEffect,panelEffect]){
+  const name=loadouts[slashEffect][0]
+  entry.querySelector('span').textContent=name
+  entry.querySelector('button').setAttribute('aria-label','Change katana, '+name+' equipped')
+  entry.style.setProperty('--weapon',katana.light)
+  katana.preview(entry.querySelector('canvas'))
+ }
+}
+try{chooseEffect(localStorage.getItem(effectKey))}catch{chooseEffect('classic')}
 $('#brand').prepend($('header .logo').cloneNode(true))
-for(const button of menu.querySelectorAll('button')){
+for(const button of menu.querySelectorAll('#through,#omnislash')){
  button.onclick=e=>{
   enableAudio()
   startMode(button.id,0,e.pointerType==='mouse'?pointerLocation(e):null)
@@ -5859,6 +6523,205 @@ function menuScene(){
  c.drawImage(world,(canvas.width-w)*.5,(canvas.height-h)*.5)
  rect(0,0,canvas.width,canvas.height,shade)
 }
+
+</script>
+<script>
+// Equip immediately, just like the original selector. The display and
+// test strokes have their own clock and never enter the recorded hunt.
+;(()=>{
+ const rack=$('#rack'),view=$('#showcase'),ctx=view.getContext('2d',{alpha:false})
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ const keys=Object.keys(loadouts)
+ const cards=keys.map(key=>{
+  const card=document.createElement('button')
+  card.type='button';card.value=key;card.setAttribute('role','radio')
+  const art=surface(656,184)
+  art.setAttribute('aria-hidden','true')
+  card.append(art,loadouts[key][0])
+  card.onclick=()=>key===slashEffect?show(true):select(key)
+  rack.append(card)
+  return card
+ })
+ // Paint each thumbnail once, on first use, with the same textures as
+ // the close-ups. Restore the worn set before returning to the game.
+ function fillRack(){
+  try{
+   for(const card of cards){
+    katana.equip(card.value)
+    katana.preview(card.firstChild)
+    card.style.setProperty('--tone',katana.light)
+   }
+  }finally{katana.equip(slashEffect)}
+ }
+ function select(key){
+  if(slashEffect!==key){
+   chooseEffect(key)
+   try{localStorage.setItem(effectKey,key)}catch{}
+  }
+  for(const card of cards){
+   const active=card.value===key
+   card.setAttribute('aria-checked',active)
+   card.tabIndex=active?0:-1
+   if(active)card.focus({preventScroll:true})
+  }
+  armory.style.setProperty('--weapon',katana.light)
+  const [name,description]=loadouts[key]
+  $('#armoryInfo h3').textContent=name
+  $('#armoryInfo p').textContent=description
+  show()
+ }
+ function cycle(n){select(keys[(keys.indexOf(slashEffect)+n+keys.length)%keys.length])}
+ function open(){
+  if(!rack.firstChild.hasAttribute('aria-checked'))fillRack()
+  armory.showModal()
+  select(slashEffect)
+ }
+ for(const entry of [menuEffect,panelEffect])entry.querySelector('button').onclick=open
+ $('#closeArmory').onclick=$('#doneArmory').onclick=()=>armory.close()
+ $('#testSlash').onclick=()=>show(true)
+ armory.onkeydown=e=>{
+  if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){
+   e.preventDefault()
+   const vertical=e.key==='ArrowUp'||e.key==='ArrowDown'
+   const twoRows=cards[2].offsetTop!==cards[0].offsetTop
+   cycle((vertical&&twoRows?2:1)*(e.key==='ArrowLeft'||e.key==='ArrowUp'?-1:1))
+  }
+ }
+ let startX
+ view.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0)return
+  startX=e.clientX;view.setPointerCapture(e.pointerId)
+ }
+ view.onpointerup=e=>{
+  if(!e.isPrimary||startX==null)return
+  const dx=e.clientX-startX
+  if(abs(dx)>34)cycle(dx<0?1:-1)
+  else if(abs(dx)<9)show(true)
+  startX=null
+ }
+ view.onpointercancel=()=>{startX=null}
+ armory.onclick=e=>{
+  if(e.target!==armory)return
+  const box=armory.getBoundingClientRect()
+  if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)armory.close()
+ }
+ armory.onclose=()=>{
+  if(armory.open)return
+  cancelAnimationFrame(animation)
+  startX=null
+  if(mode==='menu')render()
+ }
+ window.addEventListener('resize',()=>{if(armory.open)show()})
+
+ // The silhouette of the pass stays fixed as the player changes swords.
+ // Use a local pattern so browsing never advances the world's random seed.
+ function landscape(h){
+  const flare=katana.flare,light=katana.light
+  const mx=595,my=h*.46,r=min(h*.42,170)
+  rect(0,0,1000,h,grad(0,h,'#060919','#172441','#313552','#090d1e'))
+  glow(mx,my,735,flare,.62,h*1.27)
+  glow(mx,my,428,light,.29,h*.77)
+  ring(mx,my,r+11,alpha(light,.43),1.35)
+  ring(mx,my,r+19,alpha(light,.24),2.1,-.8,2.4)
+  ring(mx,my,r+25,alpha(light,.37),.8,3.5,5.6)
+  disk(mx,my,r,grad(my-r,my+r,light,flare,alpha(flare,.08)))
+  for(let i=0;i<47;i++){
+   const x=500+sin(9.67*i+3)*478,y=(.12+(i*37%83)*.009)*h,w=45+127*(1+cos(4.23*i))
+   shape([x-w,y,x+w,y-1,x+.35*w,y+(i%6)*.85],i%4===0?alpha(light,.17):'#17163238')
+  }
+  for(let j=0;j<3;j++){
+   const ridge=[0,h]
+   for(let x=0;x<=1000;x+=5){
+    const a=x*.007+j*5
+    const y=.67+.112*j-.25*abs(x-535)/535+.075*sin(a*2)+.04*cos(a*7)+.025*sin(a*17)+.012*cos(x+j)
+    ridge.push(x,y*h)
+   }
+   shape(ridge.concat(1000,h),['#181c3a70','#10162db0','#0c1126'][j])
+  }
+  // A distant gate on the ridge to the right of the scabbard.
+  c.save();c.translate(877,h*.77);c.scale(h/334,h/334)
+  const ink='#0a1023'
+  for(const side of [-1,1]){
+   c.save();c.scale(side,1)
+   shape([31,-97,39,-97,45,36,32,36],ink)
+   c.restore()
+  }
+  rect(-55,-70,110,7,ink);rect(-4,-91,8,24,ink)
+  shape([-75,-105,-42,-98,42,-98,75,-105,63,-93,24,-87,-24,-87,-63,-93],ink)
+  c.restore()
+  const shade=c.createLinearGradient(0,0,1000,0)
+  shade.addColorStop(0,'#060919cd');shade.addColorStop(.42,'#080b1c00');shade.addColorStop(.77,'#080b1c00');shade.addColorStop(1,'#060919ad')
+  rect(0,0,1000,h,shade)
+  rect(0,h*.58,1000,h*.42,grad(h*.58,h,'#090d1e00','#090d1e5a','#090d1e'))
+  for(let i=0;i<92;i++){
+   const x=(i*377.71)%1000,y=(i*i*41.7)%(.87*h)+h*.06,s=1+i%6
+   if(i%8===0)glow(x,y,15,flare,.8)
+   shape([x-s,y+s*.35,x+s,y-s*.61,x+s*.38,y],alpha(light,.32+.1*(i%6)))
+  }
+ }
+ function display(h,t){
+  const size=min(5.65,h/49),draw=1-ease(t/.32)
+  c.save();c.translate(500,h*.53+3);c.rotate(-min(.265,h*.00041))
+  c.scale(size,size);c.translate(-36,-5)
+  c.save();c.translate(-16+13*draw,16+2*draw)
+  katana.sheath();c.restore()
+  c.translate(-12*draw,0)
+  katana.blade(110,true);katana.hilt()
+  const shine=sin(PI*clamp((t-.1)/.52)),x=7+96*clamp((t-.1)/.52)
+  if(shine>0){
+   const y=2.1-7*(x/110)**2
+   c.globalCompositeOperation='lighter'
+   glow(x,y,18,katana.glint,shine*.86,7)
+   star(x,y,12*shine,'#ffffff',-.05)
+   star(x,y,5*shine,katana.light,.72)
+  }
+  c.restore()
+ }
+ // Sample the actual release renderers in isolation, slowing the two
+ // short strokes down so the different edges and debris are readable.
+ function demoSlash(h,t){
+  const age=t*.53,post=age-.225
+  if(slashEffect==='ink'&&age<.21){
+   rect(0,0,1000,h,alpha('#fff1d3',.88*(1-smooth((age-.14)/.07))))
+  }else if(slashEffect==='silver'||slashEffect==='pressure'){
+   rect(0,0,1000,h,alpha('#05081b',.54*(1-smooth(post/.31))))
+  }
+  for(let i=0;i<2;i++){
+   const a=age-i*.112
+   if(a<0)continue
+   const theta=(i?.62:-.95)*h/1000
+   const cut={theta,index:i,center:[500,h*.53],spans:[[-310,310]],dx:cos(theta),dy:sin(theta),crosses:[]}
+   if(slashEffect==='classic')beam(cut,a,true)
+   else if(slashEffect==='pressure'||(slashEffect==='silver'&&post<.2))slashFX.pulse(cut,a,post)
+   else slashFX.pulse(cut,a)
+  }
+ }
+ let animation
+ function show(test=false){
+  cancelAnimationFrame(animation)
+  const w=round(view.clientWidth*min(devicePixelRatio,2)),height=round(view.clientHeight*min(devicePixelRatio,2))
+  if(!w||!height)return
+  if(view.width!==w||view.height!==height){view.width=w;view.height=height}
+  const h=height*1000/w,back=surface(w,height),saved=c
+  try{
+   c=back.getContext('2d',{alpha:false});c.scale(w/1000,w/1000)
+   landscape(h)
+  }finally{c=saved}
+  const start=performance.now()
+  function draw(ms){
+   if(!armory.open)return
+   const t=max(0,(ms-start)/1000),old=c
+   c=ctx;c.save()
+   try{
+    c.drawImage(back,0,0);c.scale(w/1000,w/1000)
+    display(h,test||reduced.matches?1:t)
+    if(test)demoSlash(h,t)
+   }finally{c.restore();c=old}
+   if(t<(test?1.3:reduced.matches?0:.63))animation=requestAnimationFrame(draw)
+  }
+  draw(start)
+ }
+})()
 
 </script>
 <script>
@@ -5963,8 +6826,8 @@ function shadeSeal(p){
  glow(x+22,y-29,88,'#8652a1',shadow*.32,69)
  if(t>0){
   const spill=1-smooth((t-.11)/.31)
-  glow(x,-1,178,'#ff763d',spill,15)
-  glow(x,y,245,'#ff3f17',spill*.84,143)
+  glow(x,-1,178,katana.light,spill,15)
+  glow(x,y,245,katana.flare,spill*.84,143)
  }
 }
 // The chest turns towards the camera as the weight settles on the rear knee.
@@ -5983,41 +6846,18 @@ function sealCoat(p,x,y){
 }
 function drawSeal(p,gap){
  const {x,y,a,t,up,length}=p.seal
- const ink='#060917',gold=grad(-5,5,'#874124','#ffe5a1','#fffbea','#c57534','#65321c')
  c.save();c.translate(x,y);c.rotate(a)
- // Lacquer and the cord just beyond the fingers.
- rect(0,-5,length,10,ink)
- rect(0,-4.6,length-2,9.1,grad(-5,5,'#afc2ed','#2b3657','#080e20','#190a20','#8f2945'))
- line([28,-3.2,length-10,-3.2],'#889ccc',.48)
- rect(0,-5.5,4.5,11,gold);rect(1.25,-5.5,.69,11,ink)
- rect(length-5,-4.65,4.5,9.3,gold)
- for(let i=0;i<7;i++){
-  const d=26+i*2.2
-  shape([d,-4.8,d+1.8,-4.8,d+.1,4.8,d-1.7,4.8],grad(-5,5,'#ff8383','#dc1437','#460924','#b22c43'))
- }
- rect(43,-5,1.35,10,gold)
- // In sword space the exposed edge always ends at the mouth, x = 0.
+ // Foreshorten the sheath, keeping the mouth and both wrists on the same axis.
+ katana.sheath(length)
  c.save();c.translate(-gap,0)
- if(gap>0){
-  rect(0,-2.6,gap,5.2,grad(-2.6,2.6,'#ffffff','#a2d6ff','#476198','#cdfaff'))
-  rect(0,1.65,gap,.84,'#fffff6')
- }
- rect(-38,-4,35,8,ink);rect(-37,-3.5,31,7,'#af1931')
- for(let i=0;i<7;i++){
-  const k=-37+i*4.3
-  shape([k,-3.6,k+2.8,-3.6,k+7,3.6,k+4,3.6],ink)
-  line([k,3.5,k+4.4,-3.5],'#424968',1.25)
- }
- rect(-38,-4,2.7,8,gold)
- shape([-6,-6,-5,-10,-2,-10,-.8,-8,-.8,9,-3,10,-5,9,-6,6],grad(-10,10,'#ffc87c','#505571','#090b1c','#381626','#d99551'),ink,.9)
- line([-4,-9,-4,9],'#ffd689',.48)
- rect(-1.65,-5.1,1.65,10.2,gold)
+ katana.blade(gap)
+ katana.hilt()
  c.save();c.translate(-3,1.3);c.scale(-.084,.098);glove();c.restore()
  c.restore()
  c.save();c.translate(2,1.3);c.scale(.094,.098);glove();c.restore()
  if(t<0){
   const shine=up*(.38+.62*smooth((t+.34)/.26))
-  glow(-gap*.5,0,32,'#85ccff',shine,7)
+  glow(-gap*.5,0,32,katana.glint,shine,7)
   star(-gap,-2,(3+6*shine)*up,rim,.16)
   const charge=smooth((t+.18)/.175)
   glow(-gap*.5,0,5,'#fffad1',charge,24)
@@ -6026,7 +6866,7 @@ function drawSeal(p,gap){
     const a=i*2.4,r=(23+17*cos(i*13))*(1-charge)+4
     line([r*cos(a),r*sin(a),(r+4)*cos(a),(r+4)*sin(a)],alpha('#fff6c3',.84*sin(PI*charge)),.9)
    }
-   glow(0,0,4,'#ffe1a3',charge,52)
+   glow(0,0,4,katana.light,charge,52)
   }
  }else if(!p.seal.ink&&t<.56){
   c.rotate(-a-p.angle)
@@ -6041,34 +6881,34 @@ function sealBurst(t){
  const front=ease(v/.215)
  c.save()
  c.globalCompositeOperation='lighter'
- glow(0,0,262,'#ff4923',power*.88,133)
- glow(0,0,127,'#ffad40',hot*.85,98)
+ glow(0,0,262,katana.flare,power*.88,133)
+ glow(0,0,127,katana.light,hot*.85,98)
  for(let j=0;j<35;j++){
   const a=TAU*j/35+.18*sin(j*43)
   const radius=(56+42*(1+cos(j*9.8)))*(1+front*.99)
   const base=front*radius*.92,w=(j%5?2.3:6.2)*(1-.75*front)
   c.save();c.rotate(a)
-  shape([base,-w,radius,0,base,w],alpha(j%4?'#ffae45':'#ffffdb',hot*(j%3?.62:.92)))
+  shape([base,-w,radius,0,base,w],alpha(j%4?katana.light:'#ffffdb',hot*(j%3?.62:.92)))
   c.restore()
  }
  // The blast crosses the screen along the horizontal plane of the guard.
  const extent=268+238*front
- glow(0,0,extent,'#ffb946',power,6+hot*13)
+ glow(0,0,extent,katana.light,power,6+hot*13)
  shape([-extent,0,-16,-2*power,0,-7*hot,19,-2*power,extent,0,23,2*power,0,6*hot,-16,2*power],alpha('#fffbd8',power))
  glow(0,0,66+hot*30,'#fff0b5',hot)
  star(0,0,142*hot+36*power,rim,.11)
- star(0,0,105*hot+26*power,'#ffe68c',1.48)
+ star(0,0,105*hot+26*power,katana.light,1.48)
  const wave=29+152*front
  if(hot){
   ring(0,0,wave,alpha('#ffe7ab',hot*.77),1.2+hot)
-  ring(0,0,wave*1.08,alpha('#ff7c35',hot*.67),.8)
+  ring(0,0,wave*1.08,alpha(katana.flare,hot*.67),.8)
  }
  for(let j=0;j<57;j++){
   const a=j*2.4,life=clamp((v+.02)/(.175+.05*(j%7)))
   if(life===1)continue
   const r=(89+85*(1+sin(j*19)))*(1-(1-life)**2)
   const tail=r-(4+14*hot)*(1-life),dx=cos(a),dy=sin(a),fall=life*life*48
-  line([dx*tail,dy*tail+fall,dx*r,dy*r+fall],alpha(j%3?'#ffd064':'#fffde0',1-life),.75+.85*(1-life))
+  line([dx*tail,dy*tail+fall,dx*r,dy*r+fall],alpha(j%3?katana.light:'#fffde0',1-life),.75+.85*(1-life))
   if(j%6===0)star(dx*r,dy*r+fall,6*(1-life),rim,a)
  }
  c.restore()
@@ -6202,62 +7042,38 @@ function closeUp(u){
  shape([-207,102,-47,105,207,211,32,151,66,189],'#bd1632')
  shape([-384,127,-291,28,267,-17,222,71],'#060818')
  c.translate(d*.44,0)
- let gilt=grad(-38,38,'#6d3f26','#ffdc8f','#ffffed','#bc7840','#643326','#ffb95a')
- // Blade and wrapped hilt move left of the fixed mouth.
+ // Keep both fittings on opposite sides of the original gap. This lens
+ // shows 6 screen units of steel for every unit visible in the world.
  c.save();c.translate(-d,0)
- rect(0,-16,d+12,32,grad(-16,16,'#ffffff','#8eb9df','#5c7194','#e3fdff'))
- rect(0,-16,d+12,3,'#fffefe')
- rect(0,9,d+12,4,'#bfccef')
+ c.save();c.scale(6,5.4);katana.blade(d/6);c.restore()
  if(d>0){
   c.save();c.beginPath();c.rect(0,-16,d,32);c.clip()
-  let gleam=d*(1-smooth((u-.54)/.52))
-  shape([gleam-34,16,gleam-14,-16,gleam+29,-16,gleam+5,16],'#edfcffcc')
+  const gleam=d*(1-smooth((u-.54)/.52))
+  shape([gleam-34,16,gleam-14,-16,gleam+29,-16,gleam+5,16],alpha(katana.glint,.63))
   c.restore()
  }
- rect(-505,-24,476,48,grad(-24,24,'#e75c54','#9d1d35','#3a0d22'))
- for(let i=0;i<15;i++){
-  let x=-498+i*31
-  shape([x,-24,x+12,-24,x+39,24,x+25,24],'#0c0c1b')
-  shape([x,24,x+14,24,x+39,-24,x+25,-24],'#151a2e')
-  line([x,22,x+25,-23],'#3e4054',2)
- }
- rect(-66,-26,30,52,gilt)
- rect(-55,-26,6,52,'#431d1b')
- // Guard in profile, lit by the sliding blade.
- shape([-47,-46,-39,-91,-17,-95,-6,-85,-3,76,-13,94,-42,90,-47,55],grad(-96,94,'#e1a55f','#384060','#090b19','#242941','#080910','#db8139'),'#060812',5)
- line([-32,-88,-30,87],'#ffb96e',3)
- line([-11,-80,-9,74],'#dfac61',2)
- for(let y of [-62,61])shape([-29,y,-20,y-9,-12,y,-20,y+9],'#ffce80')
- rect(-11,-29,11,58,gilt)
+ c.save();c.scale(10.5,7.35);katana.hilt();c.restore()
  c.translate(-24,0);sleeve(-1);c.restore()
- // Lacquered scabbard. Its rim meets the guard at x = 0.
- rect(1,-28,1015,56,grad(-28,28,'#91a5cb','#1e2848','#070a15','#050617','#652740'))
- rect(0,-31,25,62,gilt);rect(8,-31,4,62,'#61392c');rect(32,-28,5,56,gilt)
- for(let j=0;j<7;j++){
-  let x=248+j*12
-  shape([x,-28,x+10,-28,x-2,28,x-12,28],grad(-28,28,'#fe4255','#76132c','#3b1024'))
- }
- rect(340,-27,9,55,gilt)
- line([351,-18,742,-18],'#566784',1.5)
+ c.save();c.scale(8.5,5.7);katana.sheath();c.restore()
  sleeve(1)
  if(t<0){
-  glow(-d,-14,64,'#73ceff',.8,18)
+  glow(-d,-14,64,katana.glint,.8,18)
   star(-d,-14,17+18*smooth((u-.91)/.2),rim,.07)
  }else{
   const accent=1-smooth((t-.046)/.116)
   rect(-1300,-520,2600,1040,alpha('#090315',accent*.87))
   ring(0,0,13+ease(t/.19)*124,alpha('#ffe5b7',accent),3)
-  ring(0,0,31+ease(t/.22)*165,alpha('#ff3451',accent),1.3)
+  ring(0,0,31+ease(t/.22)*165,alpha(katana.flare,accent),1.3)
   const power=1-smooth(t/.39)
   if(t<.036)rect(-1300,-500,2600,1000,'#fff5d24d')
-  glow(0,0,318,'#ff4b1f',power)
-  glow(0,0,970,'#ffd581',power,16)
+  glow(0,0,318,katana.flare,power)
+  glow(0,0,970,katana.light,power,16)
   star(0,0,201*power,rim,.12)
-  ring(0,0,16+540*ease(t/.52),alpha('#ffcb92',power),1+6*power)
+  ring(0,0,16+540*ease(t/.52),alpha(katana.light,power),1+6*power)
   for(let i=0;i<61;i++){
    let a=rng()*TAU,r=(100+470*rng())*ease(t/.5),k=6+55*rng()*power
    let x=cos(a)*r,y=sin(a)*r+420*t*t
-   line([x,y,x+cos(a)*k,y+sin(a)*k],alpha(i%2?'#ffac42':'#fff7da',power),1+rng()*2)
+   line([x,y,x+cos(a)*k,y+sin(a)*k],alpha(i%2?katana.light:'#fff7da',power),1+rng()*2)
   }
  }
  c.restore()
@@ -6390,10 +7206,13 @@ function planeLine(p){
 function* splitVictim(){
  const {skin,planes}=storm
  const saved=c
+ if(slashEffect==='ink')storm.print=slashFX.print(skin)
  const lit=storm.lit=surface(skin.width,skin.height)
  c=alienLayer(lit);c.drawImage(skin,-450,-705,900,735)
  c.globalCompositeOperation='source-atop'
- for(const [color,width] of [['#fc153e73',9],['#ff773c',3.6],['#fff4b0',1.6]]){
+ const edges=slashEffect==='classic'?[['#fc153e73',9],['#ff773c',3.6],['#fff4b0',1.6]]:
+  [['#07091a',4],[slashFX.edgeColor(),1.7]]
+ for(const [color,width] of edges){
   for(const p of planes)line(planeLine(p),color,width)
  }
  c.globalCompositeOperation='source-over';c=saved
@@ -6401,6 +7220,12 @@ function* splitVictim(){
  mask.clearRect(0,0,900,735);mask.drawImage(skin,0,0,900,735)
  const pixels=mask.getImageData(0,0,900,735).data
  const solidAt=([x,y])=>x>=-450&&x<450&&y>=-705&&y<30&&pixels[((y+705)*900+x+450)*4+3]>35
+ // Only the direct cuts emit jets and flashes. Echoes still divide the
+ // texture and remain visible on the same shards as in the classic finish.
+ if(slashEffect!=='classic'){
+  storm.strokes=planes.filter(p=>!p.echo).map(({x,y,theta},index)=>
+   slashFX.stroke({index,center:[x,y],theta,spans:[[-1024,1024]]},solidAt))
+ }
  let cells=[tissueBounds]
  // Every flash has a corresponding cut plane. Skip cells completely
  // outside each plane instead of cloning every polygon at every pass.
@@ -6509,7 +7334,11 @@ function drawBarrage(){
   }
   c.restore()
  }
- if(impact){
+ const custom=!active&&slashEffect!=='classic'&&u>=clickAt
+ if(impact&&custom){
+  if(slashEffect==='ink')rect(-1800,-1550,3600,1850,slashFX.paper)
+  if(slashEffect!=='pressure')slashFX.rays(u-breakAt)
+ }else if(impact){
   c.save();c.translate(0,-304)
   for(let i=0;i<97;i++){
    c.rotate(2.399)
@@ -6518,7 +7347,7 @@ function drawBarrage(){
   }
   c.restore()
  }
- c.drawImage(storm.skin,-450,-705,900,735)
+ c.drawImage(impact&&storm.print?storm.print:storm.skin,-450,-705,900,735)
  if(active){
   const wind=sin(PI*clamp((t-.19)/(rushAt-.19)))
   if(wind){
@@ -6548,9 +7377,19 @@ function drawBarrage(){
   }
   c.globalAlpha=1
  }
- if(storm.seams)c.drawImage(storm.seams,-450,-705,900,735)
+ if(storm.seams&&!custom)c.drawImage(storm.seams,-450,-705,900,735)
  if(active){
   for(const p of storm.planes)barrageStreak(p,t)
+ }else if(custom){
+  if(!impact||!storm.print){
+   c.globalAlpha=.24+.76*ignition
+   c.drawImage(storm.lit,-450,-705,900,735)
+   c.globalAlpha=1
+  }
+  for(const l of storm.strokes){
+   const age=u-clickAt-.54*l.index/storm.strokes.length
+   slashFX.pulse(l,age,u-breakAt)
+  }
  }else if(storm.lit){
   c.globalAlpha=.24+.76*ignition
   c.drawImage(storm.lit,-450,-705,900,735)
@@ -7241,16 +8080,9 @@ function closeSteel(p){
   c.bezierCurveTo(reach+4,surface-5,reach-5,surface-3,reach,surface+2)
   c.lineTo(reach-3,32);c.lineTo(-8,32);c.clip()
  }
- shape([0,-3,60,-3.5,98,-6,111,-9,104,-3,93,-1,64,1.7,0,3.4],
-  grad(-5,3,'#fcf8ef','#85a6c8','#263158','#c2eaff'),'#0a0818',1.6)
- line([0,2.8,60,1.2,94,-1.5,105,-4.5,110,-8],rim,1.7)
- line([3,-2.9,58,-3.3,98,-6,109,-8.7],'#ffdb9b',.88)
- for(let i=0;i<13;i++){
-  const x=7*i+5,y=-.00042*x*x
-  line([x,y+.34,x+3,y-.74,x+6,y-.21],'#cef3ffba',.58)
- }
+ katana.blade(belt.length,true)
  const q=p.shine,x=min(reach-6,8+88*q)
- glow(x,-x*x*.0004,36,'#aeedff',.82,7)
+ glow(x,-x*x*.0004,36,katana.glint,.82,7)
  star(x,-x*x*.0004,7+7*sin(PI*q),rim,.22)
  if(pressure>0){
   const shade=c.createLinearGradient(reach-13,0,reach,0)
@@ -7273,8 +8105,6 @@ function closeSteel(p){
   disk(-2,6,1.65,rim)
   c.restore()
  }
- oval(-1,0,3,11,'#251227',0)
- oval(-.6,0,1.9,10,'#ffbf70',0)
 }
 // Pull a triangular patch of the actual skin outward on each side. Pin the
 // two ends and outer point. Each half shares the same displaced inner point.
@@ -7472,9 +8302,9 @@ function drawFlourish(frame){
    core.unshift(...bladePoint(prev,103+6*k))
    inside.unshift(...bladePoint(prev,33+76*k))
   }
-  shape([...edge,...inside],alpha('#fe144b',power*.44))
-  shape([...edge,...core],alpha('#ff7851',power*.94))
-  line(edge,alpha('#ffe7ba',power*.91),2.1)
+  shape([...edge,...inside],alpha(slashEffect==='classic'?'#fe144b':katana.glint,power*.44))
+  shape([...edge,...core],alpha(slashEffect==='classic'?'#ff7851':katana.light,power*.94))
+  line(edge,alpha(slashEffect==='classic'?'#ffe7ba':rim,power*.91),2.1)
  }
  // Drops shed by the wrist flick inherit tip velocity, then fall.
  for(let j=0;j<13;j++){
@@ -7491,7 +8321,7 @@ function drawFlourish(frame){
  fighter(p,sceneTime+.2*q)
  const catchLight=sin(PI*clamp((q-.67)/.26))
  if(catchLight>0){
-  glow(...a,72,'#96faff',catchLight,13)
+  glow(...a,72,katana.glint,catchLight,13)
   star(...a,36*catchLight,rim,-.26*l.sign)
  }
 }
@@ -8038,6 +8868,7 @@ function cutTexture(){
   c.drawImage(injuryLayer,-450,-705,900,735)
  }else drawAlien()
  organs.forEach((_,i)=>drawOrgan(i,sceneTime,injuryTime+1))
+ if(slashEffect==='ink')spill.print=slashFX.print(layers)
  c.globalCompositeOperation='source-atop'
  c.drawImage(seams,-450,-705,900,735)
  c=saved
@@ -8047,6 +8878,13 @@ function* explode(){
  // Use the exact regions tested during aim. Never add decorative fractures.
  cutouts=[]
  const texture=cutTexture()
+ if(slashEffect==='ink'){
+  spill.inkLimbs=new Map()
+  for(const p of injuryState().loose){
+   yield
+   spill.inkLimbs.set(p,slashFX.print(p.tile,p.tile.width,p.tile.height))
+  }
+ }
  const centers=organs.map((_,i)=>organForm(i,injuryTime+1).center)
  let occupiedAt=solid
  if(reacting(injuryState())){
@@ -8056,6 +8894,7 @@ function* explode(){
   occupiedAt=([x,y])=>x>=-450&&x<450&&y>=-705&&y<30&&image[(floor(x+450)+floor(y+705)*900)*4+3]>96
  }
  if(spill)bindSpill(occupiedAt)
+ if(slashEffect!=='classic')spill.strokes=cuts.map(l=>slashFX.stroke(l,occupiedAt))
  if(softness()&&injuryState()?.loose.length)prepareTorso(texture,occupiedAt)
  yield
  for(let cell of spill?spill.cells:carve.cells){
@@ -8251,6 +9090,11 @@ function scars(woundsOnly,state){
   if(woundsOnly){
    if(clipping)c.restore()
    if(l.index===state.eye?.index)shieldScars(state)
+   continue
+  }
+  if(slashEffect!=='classic'&&((mode==='return'&&u>clickAt)||mode==='impact')){
+   if(l.burn!==undefined)slashFX.pulse(spill.strokes[l.index],now-l.burn,mode==='impact'?u-breakAt:-1)
+   if(clipping)c.restore()
    continue
   }
   if(mode==='return'&&u>clickAt){
@@ -8532,6 +9376,7 @@ function render(){
  const beat=sealImpactBeat()
  if(beat)drawSealImpact(beat)
  else if(detail)detailBackdrop(detail,state)
+ else if(mode==='impact'&&!storm&&slashEffect!=='classic')slashFX.impact(state,hurt,post)
  else if(mode==='impact'&&!storm){
   rect(-3500,-2200,7500,4400,'#050409')
   c.save();c.translate(offsetX,0)
@@ -8581,9 +9426,10 @@ function render(){
    }
    if(hurt)drawLoose(state,injuryPose(state),injuryTime,true)
    if(spill)drawFluid()
+   if(mode==='fall'&&post<.51&&slashEffect==='pressure')slashFX.sprayTail(post)
    collected(post)
    if(storm)speedLines(0,-310,1-smooth((post-.15)/.53))
-   else if(post<.52)beam(cuts.at(-1),post,true)
+   else if(post<.52&&slashEffect==='classic')beam(cuts.at(-1),post,true)
   }else if(storm?.skin){
    drawBarrage()
   }else{
@@ -8635,7 +9481,7 @@ function render(){
   if(mode==='return'&&hero.seal)shadeSeal(hero)
   if(!lowLanding&&!entrance)fighter(hero,sceneTime)
   particles()
-  if(mode==='fall')stamp(post)
+  if(mode==='fall'&&slashEffect==='classic')stamp(post)
   if(freeAngle()&&aim)drawAim()
   c.restore()
  }
@@ -8680,7 +9526,7 @@ let lastTime=0
 function frame(ms){
  let dt=min(.05,(ms-lastTime)*.001)
  lastTime=ms
- if(!paused&&!review?.held){advance(dt);render()}
+ if(!paused&&!review?.held&&!armory.open){advance(dt);render()}
  requestAnimationFrame(frame)
 }
 function prepareEffects(){

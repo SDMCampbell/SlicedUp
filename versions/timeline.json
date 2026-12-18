@@ -1,5 +1,5 @@
 {
-  "current_best": 203,
+  "current_best": 206,
   "versions": [
     {
       "version": 0,
@@ -5755,6 +5755,57 @@
         "stage": 1,
         "scene": "slash",
         "checks": "Forced draws on either side of 0.5 in both modes on desktop and emulated phone. Verified a single click, auto-sheathing, full and half speed replays, Spotlight, Thousand Cuts and clip export."
+      }
+    },
+    {
+      "version": 204,
+      "cycle": 30,
+      "title": "Slash effects",
+      "direction": "visual-style",
+      "outcome": "kept",
+      "featured": true,
+      "date": "2026-12-18",
+      "hypothesis": "Players can judge the sharpness and weight of the post-sheathe strikes by replaying the same cuts with different effects.",
+      "note": "Keep Classic red as the default and offer Silver flash, Ink strike and Pressure split on the menu, during a pause before the finish, and on results. The choice follows both modes, replay edits and Thousand Cuts. The sheath pose remains independent.",
+      "tested": {
+        "against": 203,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Compared 48 desktop and 16 emulated phone finishes in Chrome across both modes. Each set of four matched on cut geometry, timing, payout and piece count. Checked changing the look on results, replay, Thousand Cuts and unavailable storage."
+      }
+    },
+    {
+      "version": 205,
+      "cycle": 30,
+      "title": "Katana sets",
+      "direction": "visual-style",
+      "outcome": "kept",
+      "featured": true,
+      "date": "2026-12-18",
+      "hypothesis": "Distinctive guards, blade markings and scabbards can identify the chosen slash effect before the first cut.",
+      "note": "Pair the four effects with four matching weapon sets. Show the equipped blade and scabbard in the selector, preserve saved choices and reuse the same artwork in gameplay, kneeling finishes and replay close-ups.",
+      "tested": {
+        "against": 204,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Compared the blades, grips, scabbards, previews and vertical seals independently. Verified concealed steel, unchanged poses and timing, 64 finishes, Thousand Cuts, replay and in-memory clip playback in Chrome on desktop and emulated phone layouts."
+      }
+    },
+    {
+      "version": 206,
+      "cycle": 30,
+      "title": "Katana armory",
+      "direction": "navigation",
+      "outcome": "kept",
+      "featured": true,
+      "date": "2026-12-18",
+      "hypothesis": "Seeing all four sets together and trying a sample cut can make the choice easier before a hunt.",
+      "note": "Replace the dropdown with four illustrated cards, a large blade and scabbard, and a two-cut preview. Equip immediately by card, swipe or arrow key. Leave the hunt and replay clocks alone and keep the player's saved choice.",
+      "tested": {
+        "against": 205,
+        "stage": 1,
+        "scene": "pause",
+        "checks": "Checked main menu, Pause and results in Chrome. Verified touch swipes, keyboard navigation, saved and unavailable storage, all four preview animations and nested Escape. Rechecked 64 finishes, timing, scoring, replay and Thousand Cuts on desktop and emulated phone layouts."
       }
     }
   ],

@@ -29,6 +29,7 @@ function cutTexture(){
   c.drawImage(injuryLayer,-450,-705,900,735)
  }else drawAlien()
  organs.forEach((_,i)=>drawOrgan(i,sceneTime,injuryTime+1))
+ if(slashEffect==='ink')spill.print=slashFX.print(layers)
  c.globalCompositeOperation='source-atop'
  c.drawImage(seams,-450,-705,900,735)
  c=saved
@@ -38,6 +39,13 @@ function* explode(){
  // Use the exact regions tested during aim. Never add decorative fractures.
  cutouts=[]
  const texture=cutTexture()
+ if(slashEffect==='ink'){
+  spill.inkLimbs=new Map()
+  for(const p of injuryState().loose){
+   yield
+   spill.inkLimbs.set(p,slashFX.print(p.tile,p.tile.width,p.tile.height))
+  }
+ }
  const centers=organs.map((_,i)=>organForm(i,injuryTime+1).center)
  let occupiedAt=solid
  if(reacting(injuryState())){
@@ -47,6 +55,7 @@ function* explode(){
   occupiedAt=([x,y])=>x>=-450&&x<450&&y>=-705&&y<30&&image[(floor(x+450)+floor(y+705)*900)*4+3]>96
  }
  if(spill)bindSpill(occupiedAt)
+ if(slashEffect!=='classic')spill.strokes=cuts.map(l=>slashFX.stroke(l,occupiedAt))
  if(softness()&&injuryState()?.loose.length)prepareTorso(texture,occupiedAt)
  yield
  for(let cell of spill?spill.cells:carve.cells){
@@ -242,6 +251,11 @@ function scars(woundsOnly,state){
   if(woundsOnly){
    if(clipping)c.restore()
    if(l.index===state.eye?.index)shieldScars(state)
+   continue
+  }
+  if(slashEffect!=='classic'&&((mode==='return'&&u>clickAt)||mode==='impact')){
+   if(l.burn!==undefined)slashFX.pulse(spill.strokes[l.index],now-l.burn,mode==='impact'?u-breakAt:-1)
+   if(clipping)c.restore()
    continue
   }
   if(mode==='return'&&u>clickAt){
@@ -523,6 +537,7 @@ function render(){
  const beat=sealImpactBeat()
  if(beat)drawSealImpact(beat)
  else if(detail)detailBackdrop(detail,state)
+ else if(mode==='impact'&&!storm&&slashEffect!=='classic')slashFX.impact(state,hurt,post)
  else if(mode==='impact'&&!storm){
   rect(-3500,-2200,7500,4400,'#050409')
   c.save();c.translate(offsetX,0)
@@ -572,9 +587,10 @@ function render(){
    }
    if(hurt)drawLoose(state,injuryPose(state),injuryTime,true)
    if(spill)drawFluid()
+   if(mode==='fall'&&post<.51&&slashEffect==='pressure')slashFX.sprayTail(post)
    collected(post)
    if(storm)speedLines(0,-310,1-smooth((post-.15)/.53))
-   else if(post<.52)beam(cuts.at(-1),post,true)
+   else if(post<.52&&slashEffect==='classic')beam(cuts.at(-1),post,true)
   }else if(storm?.skin){
    drawBarrage()
   }else{
@@ -626,7 +642,7 @@ function render(){
   if(mode==='return'&&hero.seal)shadeSeal(hero)
   if(!lowLanding&&!entrance)fighter(hero,sceneTime)
   particles()
-  if(mode==='fall')stamp(post)
+  if(mode==='fall'&&slashEffect==='classic')stamp(post)
   if(freeAngle()&&aim)drawAim()
   c.restore()
  }
@@ -671,7 +687,7 @@ let lastTime=0
 function frame(ms){
  let dt=min(.05,(ms-lastTime)*.001)
  lastTime=ms
- if(!paused&&!review?.held){advance(dt);render()}
+ if(!paused&&!review?.held&&!armory.open){advance(dt);render()}
  requestAnimationFrame(frame)
 }
 function prepareEffects(){

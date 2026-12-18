@@ -98,14 +98,38 @@ function cutLining(l,w,age,detached=false){
  const d=detached?null:tissueShift(),axis=[],left=[],right=[]
  for(const {q,t,width} of w.nodes){
   const [x,y]=detached?q:skinPoint(q,d)
-  const grain=.82+.12*sin(17*t+w.phase)+.09*sin(35*t+w.phase)
-  const s=1.6+grain*width*(.16+.74*wide)
   axis.push(x,y)
+  if(slashEffect==='silver'||slashEffect==='ink')continue
+  const grain=.82+.12*sin(17*t+w.phase)+.09*sin(35*t+w.phase)
+  let s=1.6+grain*width*(.16+.74*wide)
+  if(slashEffect==='pressure'){
+   // The opening travels with the jet, then relaxes under surface tension.
+   const along=mix(w.a,w.b,t),start=l.spans[0][0],end=l.spans.at(-1)[1]
+   const a=age-.076*(along-start+22)/(end-start+48)
+   const pulse=detached?.36:.24*smooth(a/.11)+.66*sin(PI*clamp(a/.25))
+   s=.85+grain*width*pulse
+  }
   left.push(x-l.dy*s,y+l.dx*s)
   right.push(x+l.dy*s,y-l.dx*s)
  }
+ if(!left.length){
+  line(axis,'#07091a',hot?5:3.2)
+  line(axis,hot?slashFX.edgeColor():bio,hot?2.2:1)
+  return
+ }
  const edge=left.slice()
  for(let i=right.length-2;i>=0;i-=2)edge.push(right[i],right[i+1])
+ if(slashEffect==='pressure'){
+  shape(edge,depth,'#07091a',2)
+  line(left,hot?bio:fluid,hot?2.1:1)
+  line(right,fluid,1.6)
+  if(hot)for(let i=4;i<left.length-2;i+=8){
+   const side=sin(i+w.phase)>0?left:right,r=1.4+1.8*cos(i+w.phase)**2
+   oval(side[i],side[i+1],1.6*r,r,bio,l.theta)
+   disk(side[i]-.6,side[i+1]-.6,r*.49,rim)
+  }
+  return
+ }
  shape(edge,'#310f2b','#0f1028',2.5)
  c.save();c.clip()
  line(left,'#822546',2+wide*8)
@@ -141,9 +165,14 @@ function cutLining(l,w,age,detached=false){
  }
 }
 function paintCutEdge(l,points){
- line(points,'#270f29',9)
- line(points,'#f16761',4)
- line(points,'#ffedd1',1.4)
+ if(slashEffect==='classic'){
+  line(points,'#270f29',9)
+  line(points,'#f16761',4)
+  line(points,'#ffedd1',1.4)
+ }else{
+  line(points,'#07091a',5)
+  line(points,slashFX.edgeColor(),2.3)
+ }
  for(const w of l.wounds)cutLining(l,w,0,true)
 }
 function tetherPoint(end){
@@ -286,6 +315,13 @@ function drawFold(lump,points,width){
  }
  c.save()
  c.beginPath();arc(outer);arc(inner.reverse());c.closePath()
+ if(slashEffect==='pressure'){
+  c.fillStyle=fluid;c.fill();c.clip()
+  stripe(glint,bio,width*.67)
+  stripe(glint,rim,1.1)
+  c.restore()
+  return
+ }
  c.fillStyle='#76204a';c.fill();c.lineWidth=2;c.strokeStyle='#170f2d';c.stroke();c.clip()
  stripe(outer,'#3c1337',width*.76)
  stripe(ridge,'#b63860',width*.48)
@@ -324,7 +360,7 @@ function drawTethers(){
  for(const lump of spill.lumps){
   const age=spill.elapsed-lump.delay
   if(age<=0)continue
-  const p=lump.chain,w=lump.width*ease(age/.18)*(.95+.08*sin(17*age+lump.phase))
+  const p=lump.chain,w=lump.width*ease(age/.18)*(.95+.08*sin(17*age+lump.phase))*(slashEffect==='pressure'?.65:1)
   if(lump.torn){
    const a=p[5],b=p[6],t=(age-lump.snapAt)/.24
    if(t<1){

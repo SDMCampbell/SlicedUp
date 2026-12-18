@@ -59,7 +59,7 @@ async function verify(browser,viewport){
   }
   if(v.tested?.scene==='pause'){
    await frame.evaluate(()=>pause())
-   assert(await frame.locator('dialog').isVisible())
+   assert(await frame.locator('dialog[open]').isVisible())
    await press('Escape')
   }
   await press('p')

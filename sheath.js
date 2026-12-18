@@ -99,8 +99,8 @@ function shadeSeal(p){
  glow(x+22,y-29,88,'#8652a1',shadow*.32,69)
  if(t>0){
   const spill=1-smooth((t-.11)/.31)
-  glow(x,-1,178,'#ff763d',spill,15)
-  glow(x,y,245,'#ff3f17',spill*.84,143)
+  glow(x,-1,178,katana.light,spill,15)
+  glow(x,y,245,katana.flare,spill*.84,143)
  }
 }
 // The chest turns towards the camera as the weight settles on the rear knee.
@@ -119,41 +119,18 @@ function sealCoat(p,x,y){
 }
 function drawSeal(p,gap){
  const {x,y,a,t,up,length}=p.seal
- const ink='#060917',gold=grad(-5,5,'#874124','#ffe5a1','#fffbea','#c57534','#65321c')
  c.save();c.translate(x,y);c.rotate(a)
- // Lacquer and the cord just beyond the fingers.
- rect(0,-5,length,10,ink)
- rect(0,-4.6,length-2,9.1,grad(-5,5,'#afc2ed','#2b3657','#080e20','#190a20','#8f2945'))
- line([28,-3.2,length-10,-3.2],'#889ccc',.48)
- rect(0,-5.5,4.5,11,gold);rect(1.25,-5.5,.69,11,ink)
- rect(length-5,-4.65,4.5,9.3,gold)
- for(let i=0;i<7;i++){
-  const d=26+i*2.2
-  shape([d,-4.8,d+1.8,-4.8,d+.1,4.8,d-1.7,4.8],grad(-5,5,'#ff8383','#dc1437','#460924','#b22c43'))
- }
- rect(43,-5,1.35,10,gold)
- // In sword space the exposed edge always ends at the mouth, x = 0.
+ // Foreshorten the sheath, keeping the mouth and both wrists on the same axis.
+ katana.sheath(length)
  c.save();c.translate(-gap,0)
- if(gap>0){
-  rect(0,-2.6,gap,5.2,grad(-2.6,2.6,'#ffffff','#a2d6ff','#476198','#cdfaff'))
-  rect(0,1.65,gap,.84,'#fffff6')
- }
- rect(-38,-4,35,8,ink);rect(-37,-3.5,31,7,'#af1931')
- for(let i=0;i<7;i++){
-  const k=-37+i*4.3
-  shape([k,-3.6,k+2.8,-3.6,k+7,3.6,k+4,3.6],ink)
-  line([k,3.5,k+4.4,-3.5],'#424968',1.25)
- }
- rect(-38,-4,2.7,8,gold)
- shape([-6,-6,-5,-10,-2,-10,-.8,-8,-.8,9,-3,10,-5,9,-6,6],grad(-10,10,'#ffc87c','#505571','#090b1c','#381626','#d99551'),ink,.9)
- line([-4,-9,-4,9],'#ffd689',.48)
- rect(-1.65,-5.1,1.65,10.2,gold)
+ katana.blade(gap)
+ katana.hilt()
  c.save();c.translate(-3,1.3);c.scale(-.084,.098);glove();c.restore()
  c.restore()
  c.save();c.translate(2,1.3);c.scale(.094,.098);glove();c.restore()
  if(t<0){
   const shine=up*(.38+.62*smooth((t+.34)/.26))
-  glow(-gap*.5,0,32,'#85ccff',shine,7)
+  glow(-gap*.5,0,32,katana.glint,shine,7)
   star(-gap,-2,(3+6*shine)*up,rim,.16)
   const charge=smooth((t+.18)/.175)
   glow(-gap*.5,0,5,'#fffad1',charge,24)
@@ -162,7 +139,7 @@ function drawSeal(p,gap){
     const a=i*2.4,r=(23+17*cos(i*13))*(1-charge)+4
     line([r*cos(a),r*sin(a),(r+4)*cos(a),(r+4)*sin(a)],alpha('#fff6c3',.84*sin(PI*charge)),.9)
    }
-   glow(0,0,4,'#ffe1a3',charge,52)
+   glow(0,0,4,katana.light,charge,52)
   }
  }else if(!p.seal.ink&&t<.56){
   c.rotate(-a-p.angle)
@@ -177,34 +154,34 @@ function sealBurst(t){
  const front=ease(v/.215)
  c.save()
  c.globalCompositeOperation='lighter'
- glow(0,0,262,'#ff4923',power*.88,133)
- glow(0,0,127,'#ffad40',hot*.85,98)
+ glow(0,0,262,katana.flare,power*.88,133)
+ glow(0,0,127,katana.light,hot*.85,98)
  for(let j=0;j<35;j++){
   const a=TAU*j/35+.18*sin(j*43)
   const radius=(56+42*(1+cos(j*9.8)))*(1+front*.99)
   const base=front*radius*.92,w=(j%5?2.3:6.2)*(1-.75*front)
   c.save();c.rotate(a)
-  shape([base,-w,radius,0,base,w],alpha(j%4?'#ffae45':'#ffffdb',hot*(j%3?.62:.92)))
+  shape([base,-w,radius,0,base,w],alpha(j%4?katana.light:'#ffffdb',hot*(j%3?.62:.92)))
   c.restore()
  }
  // The blast crosses the screen along the horizontal plane of the guard.
  const extent=268+238*front
- glow(0,0,extent,'#ffb946',power,6+hot*13)
+ glow(0,0,extent,katana.light,power,6+hot*13)
  shape([-extent,0,-16,-2*power,0,-7*hot,19,-2*power,extent,0,23,2*power,0,6*hot,-16,2*power],alpha('#fffbd8',power))
  glow(0,0,66+hot*30,'#fff0b5',hot)
  star(0,0,142*hot+36*power,rim,.11)
- star(0,0,105*hot+26*power,'#ffe68c',1.48)
+ star(0,0,105*hot+26*power,katana.light,1.48)
  const wave=29+152*front
  if(hot){
   ring(0,0,wave,alpha('#ffe7ab',hot*.77),1.2+hot)
-  ring(0,0,wave*1.08,alpha('#ff7c35',hot*.67),.8)
+  ring(0,0,wave*1.08,alpha(katana.flare,hot*.67),.8)
  }
  for(let j=0;j<57;j++){
   const a=j*2.4,life=clamp((v+.02)/(.175+.05*(j%7)))
   if(life===1)continue
   const r=(89+85*(1+sin(j*19)))*(1-(1-life)**2)
   const tail=r-(4+14*hot)*(1-life),dx=cos(a),dy=sin(a),fall=life*life*48
-  line([dx*tail,dy*tail+fall,dx*r,dy*r+fall],alpha(j%3?'#ffd064':'#fffde0',1-life),.75+.85*(1-life))
+  line([dx*tail,dy*tail+fall,dx*r,dy*r+fall],alpha(j%3?katana.light:'#fffde0',1-life),.75+.85*(1-life))
   if(j%6===0)star(dx*r,dy*r+fall,6*(1-life),rim,a)
  }
  c.restore()
@@ -338,62 +315,38 @@ function closeUp(u){
  shape([-207,102,-47,105,207,211,32,151,66,189],'#bd1632')
  shape([-384,127,-291,28,267,-17,222,71],'#060818')
  c.translate(d*.44,0)
- let gilt=grad(-38,38,'#6d3f26','#ffdc8f','#ffffed','#bc7840','#643326','#ffb95a')
- // Blade and wrapped hilt move left of the fixed mouth.
+ // Keep both fittings on opposite sides of the original gap. This lens
+ // shows 6 screen units of steel for every unit visible in the world.
  c.save();c.translate(-d,0)
- rect(0,-16,d+12,32,grad(-16,16,'#ffffff','#8eb9df','#5c7194','#e3fdff'))
- rect(0,-16,d+12,3,'#fffefe')
- rect(0,9,d+12,4,'#bfccef')
+ c.save();c.scale(6,5.4);katana.blade(d/6);c.restore()
  if(d>0){
   c.save();c.beginPath();c.rect(0,-16,d,32);c.clip()
-  let gleam=d*(1-smooth((u-.54)/.52))
-  shape([gleam-34,16,gleam-14,-16,gleam+29,-16,gleam+5,16],'#edfcffcc')
+  const gleam=d*(1-smooth((u-.54)/.52))
+  shape([gleam-34,16,gleam-14,-16,gleam+29,-16,gleam+5,16],alpha(katana.glint,.63))
   c.restore()
  }
- rect(-505,-24,476,48,grad(-24,24,'#e75c54','#9d1d35','#3a0d22'))
- for(let i=0;i<15;i++){
-  let x=-498+i*31
-  shape([x,-24,x+12,-24,x+39,24,x+25,24],'#0c0c1b')
-  shape([x,24,x+14,24,x+39,-24,x+25,-24],'#151a2e')
-  line([x,22,x+25,-23],'#3e4054',2)
- }
- rect(-66,-26,30,52,gilt)
- rect(-55,-26,6,52,'#431d1b')
- // Guard in profile, lit by the sliding blade.
- shape([-47,-46,-39,-91,-17,-95,-6,-85,-3,76,-13,94,-42,90,-47,55],grad(-96,94,'#e1a55f','#384060','#090b19','#242941','#080910','#db8139'),'#060812',5)
- line([-32,-88,-30,87],'#ffb96e',3)
- line([-11,-80,-9,74],'#dfac61',2)
- for(let y of [-62,61])shape([-29,y,-20,y-9,-12,y,-20,y+9],'#ffce80')
- rect(-11,-29,11,58,gilt)
+ c.save();c.scale(10.5,7.35);katana.hilt();c.restore()
  c.translate(-24,0);sleeve(-1);c.restore()
- // Lacquered scabbard. Its rim meets the guard at x = 0.
- rect(1,-28,1015,56,grad(-28,28,'#91a5cb','#1e2848','#070a15','#050617','#652740'))
- rect(0,-31,25,62,gilt);rect(8,-31,4,62,'#61392c');rect(32,-28,5,56,gilt)
- for(let j=0;j<7;j++){
-  let x=248+j*12
-  shape([x,-28,x+10,-28,x-2,28,x-12,28],grad(-28,28,'#fe4255','#76132c','#3b1024'))
- }
- rect(340,-27,9,55,gilt)
- line([351,-18,742,-18],'#566784',1.5)
+ c.save();c.scale(8.5,5.7);katana.sheath();c.restore()
  sleeve(1)
  if(t<0){
-  glow(-d,-14,64,'#73ceff',.8,18)
+  glow(-d,-14,64,katana.glint,.8,18)
   star(-d,-14,17+18*smooth((u-.91)/.2),rim,.07)
  }else{
   const accent=1-smooth((t-.046)/.116)
   rect(-1300,-520,2600,1040,alpha('#090315',accent*.87))
   ring(0,0,13+ease(t/.19)*124,alpha('#ffe5b7',accent),3)
-  ring(0,0,31+ease(t/.22)*165,alpha('#ff3451',accent),1.3)
+  ring(0,0,31+ease(t/.22)*165,alpha(katana.flare,accent),1.3)
   const power=1-smooth(t/.39)
   if(t<.036)rect(-1300,-500,2600,1000,'#fff5d24d')
-  glow(0,0,318,'#ff4b1f',power)
-  glow(0,0,970,'#ffd581',power,16)
+  glow(0,0,318,katana.flare,power)
+  glow(0,0,970,katana.light,power,16)
   star(0,0,201*power,rim,.12)
-  ring(0,0,16+540*ease(t/.52),alpha('#ffcb92',power),1+6*power)
+  ring(0,0,16+540*ease(t/.52),alpha(katana.light,power),1+6*power)
   for(let i=0;i<61;i++){
    let a=rng()*TAU,r=(100+470*rng())*ease(t/.5),k=6+55*rng()*power
    let x=cos(a)*r,y=sin(a)*r+420*t*t
-   line([x,y,x+cos(a)*k,y+sin(a)*k],alpha(i%2?'#ffac42':'#fff7da',power),1+rng()*2)
+   line([x,y,x+cos(a)*k,y+sin(a)*k],alpha(i%2?katana.light:'#fff7da',power),1+rng()*2)
   }
  }
  c.restore()

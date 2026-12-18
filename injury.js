@@ -470,12 +470,13 @@ function loosePose(piece,t){
  if(bottom>0)m.f-=bottom
  return m
 }
-function drawLoose(state,pose,t,front=false){
+function drawLoose(state,pose,t,front=false,tiles){
  for(const p of state.loose){
   if(!!p.front!==front)continue
-  if(limbBodies.has(p)){drawMesh(limbBodies.get(p));continue}
+  const tile=tiles?.get(p)||p.tile
+  if(limbBodies.has(p)){drawMesh(limbBodies.get(p),tile);continue}
   const frame=loosePose(p,t),age=t-p.born
-  c.save();useMatrix(frame);drawLimb(p);c.restore()
+  c.save();useMatrix(frame);c.drawImage(tile,p.x,p.y,p.w,p.h);c.restore()
   const root=limbFrame(p,pose)
   if(age<=0||age>.41||mode==='fall')continue
   for(let i=0;i<p.bridges.length;i++){
@@ -583,6 +584,7 @@ function collapseFrame(state,age=now-finAt-clickAt){
 }
 function placeFragments(state){
  const m=collapseFrame(state),angle=atan2(m.b,m.a)
+ if(spill)spill.releaseFrame=m
  for(const b of [...chunks,...cutouts]){
   const [x,y]=mapPoint(m,[b.x,b.y])
   b.x=x;b.y=y

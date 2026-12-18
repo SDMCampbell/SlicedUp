@@ -281,7 +281,7 @@ function relaxStrip(w,age){
 function lips(l,w,open){
  // The click leaves a thin, pressurized line until its own flash passes.
  // Loose tissue is only exposed by the space between moving fragments.
- if(spill&&mode==='return'&&now-finAt>=clickAt){
+ if(spill&&(mode==='return'||mode==='impact')&&now-finAt>=clickAt){
   const age=l.burn===undefined?-1:now-l.burn
   return cutLining(l,w,age)
  }

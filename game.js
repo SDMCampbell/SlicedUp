@@ -358,7 +358,9 @@ function advance(dt){
   let interval=(breakAt-igniteAt-.08)/cuts.length
   while(nextPulse<cuts.length&&u>igniteAt+nextPulse*interval){
    let l=cuts[nextPulse];l.burn=now
-   impactSound(nextPulse++);shake=9;flash=.13
+   impactSound(nextPulse++);shake=9;flash=slashEffect==='classic'?.13:.045
+   // Each new treatment carries its own directional hit and spray.
+   if(slashEffect!=='classic')continue
    const state=injuryState()
    for(let p of [l.center,...l.crosses]){
     if(reacting(state))p=mapPoint(collapseFrame(state),p)
@@ -520,6 +522,8 @@ function showPanel(tag,title,html,buttons){
  $('#actions').replaceChildren()
  const honors=$('#distinctions')
  honors.hidden=!buttons.some(([,run])=>run===replay)
+ // The finish textures are baked during the return or barrage.
+ panelEffect.hidden=!['live','focus','done'].includes(mode)
  $('#clipRow').hidden=honors.hidden||!filmFormat()
  honors.replaceChildren()
  if(!honors.hidden)for(const trait of readStyle().traits){
@@ -569,7 +573,11 @@ function finish(){
  result?(last?'Hunt complete':'Harvest secured'):broken.some(Boolean)?'Organ damaged':'Incomplete cut',
  result?breakdown+(last?'<p>Combined best payouts · '+credits(campaignTotal())+'</p>':''):'<p>'+advice(carve)+'</p>',
  result?[['Main menu',openMenu],['Retry',()=>reset()],['Replay',replay],[last?'Play again':'Next hunt',()=>reset(stage+1)]]:[['Main menu',openMenu],['Retry',()=>reset()]])
- if(result)showCutouts()
+ if(result){
+  showCutouts()
+  // In short landscape views the samples can push Replay below the fold.
+  $('#actions').scrollIntoView({block:'nearest'})
+ }
 }
 function pause(){
  if(paused||mode==='menu'||counter?.fatalAt!==undefined)return
@@ -684,7 +692,7 @@ function aimKeys(e){
  return true
 }
 onkeydown=e=>{
- if(paused)return
+ if(armory.open||paused)return
  if(mode==='menu'){
   if(e.code==='Enter'&&!e.repeat&&!menu.contains(document.activeElement))$('#through').click()
   return

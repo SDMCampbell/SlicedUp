@@ -321,7 +321,7 @@ function advanceFlex(){
 
 // Render each triangular patch from the original piece. A narrow overlap
 // hides canvas clip antialiasing along the interior of the mesh.
-function drawMesh(piece){
+function drawMesh(piece,tile=piece.tile){
  const {dx,dy,cells}=piece.mesh
  const rx=1.8/dx,ry=1.8/dy
  function patch(cell,a,b,d,reverse){
@@ -338,7 +338,7 @@ function drawMesh(piece){
   }
   c.closePath();c.clip()
   const {sx,sy,sw,sh}=cell
-  c.drawImage(piece.tile,sx-rx*sw,sy-ry*sh,sw*(1+2*rx),sh*(1+2*ry),-rx,-ry,1+2*rx,1+2*ry)
+  c.drawImage(tile,sx-rx*sw,sy-ry*sh,sw*(1+2*rx),sh*(1+2*ry),-rx,-ry,1+2*rx,1+2*ry)
   c.restore()
  }
  for(const cell of cells){

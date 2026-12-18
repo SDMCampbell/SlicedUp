@@ -197,16 +197,9 @@ function closeSteel(p){
   c.bezierCurveTo(reach+4,surface-5,reach-5,surface-3,reach,surface+2)
   c.lineTo(reach-3,32);c.lineTo(-8,32);c.clip()
  }
- shape([0,-3,60,-3.5,98,-6,111,-9,104,-3,93,-1,64,1.7,0,3.4],
-  grad(-5,3,'#fcf8ef','#85a6c8','#263158','#c2eaff'),'#0a0818',1.6)
- line([0,2.8,60,1.2,94,-1.5,105,-4.5,110,-8],rim,1.7)
- line([3,-2.9,58,-3.3,98,-6,109,-8.7],'#ffdb9b',.88)
- for(let i=0;i<13;i++){
-  const x=7*i+5,y=-.00042*x*x
-  line([x,y+.34,x+3,y-.74,x+6,y-.21],'#cef3ffba',.58)
- }
+ katana.blade(belt.length,true)
  const q=p.shine,x=min(reach-6,8+88*q)
- glow(x,-x*x*.0004,36,'#aeedff',.82,7)
+ glow(x,-x*x*.0004,36,katana.glint,.82,7)
  star(x,-x*x*.0004,7+7*sin(PI*q),rim,.22)
  if(pressure>0){
   const shade=c.createLinearGradient(reach-13,0,reach,0)
@@ -229,8 +222,6 @@ function closeSteel(p){
   disk(-2,6,1.65,rim)
   c.restore()
  }
- oval(-1,0,3,11,'#251227',0)
- oval(-.6,0,1.9,10,'#ffbf70',0)
 }
 // Pull a triangular patch of the actual skin outward on each side. Pin the
 // two ends and outer point. Each half shares the same displaced inner point.
@@ -428,9 +419,9 @@ function drawFlourish(frame){
    core.unshift(...bladePoint(prev,103+6*k))
    inside.unshift(...bladePoint(prev,33+76*k))
   }
-  shape([...edge,...inside],alpha('#fe144b',power*.44))
-  shape([...edge,...core],alpha('#ff7851',power*.94))
-  line(edge,alpha('#ffe7ba',power*.91),2.1)
+  shape([...edge,...inside],alpha(slashEffect==='classic'?'#fe144b':katana.glint,power*.44))
+  shape([...edge,...core],alpha(slashEffect==='classic'?'#ff7851':katana.light,power*.94))
+  line(edge,alpha(slashEffect==='classic'?'#ffe7ba':rim,power*.91),2.1)
  }
  // Drops shed by the wrist flick inherit tip velocity, then fall.
  for(let j=0;j<13;j++){
@@ -447,7 +438,7 @@ function drawFlourish(frame){
  fighter(p,sceneTime+.2*q)
  const catchLight=sin(PI*clamp((q-.67)/.26))
  if(catchLight>0){
-  glow(...a,72,'#96faff',catchLight,13)
+  glow(...a,72,katana.glint,catchLight,13)
   star(...a,36*catchLight,rim,-.26*l.sign)
  }
 }

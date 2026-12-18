@@ -13,18 +13,18 @@
   },
   "run_number": 5,
   "run_start_version": 160,
-  "target_version": 203,
-  "last_completed_version": 203,
-  "strongest_version": 203,
+  "target_version": 206,
+  "last_completed_version": 206,
+  "strongest_version": 206,
   "in_progress_round": null,
-  "next_round_brief": "Use v203. Keep both live finishes equally likely, preserve the original finish at full and half speed, and retain the Spotlight cutaway.",
+  "next_round_brief": "Use v206. Keep the armory and its test slashes separate from the hunt clock. Preserve each katana and scabbard with its matching slash effect, Classic red as the default, equal odds for the two live sheath poses and the guaranteed Spotlight cutaway.",
   "last_cycle_review": "Video playback from the generated file, with the full-speed or Spotlight edit selected before capture, is the biggest win. Keep saving and supported sharing together, and avoid more prompts during playback. Start from v196 for real phone checks, then explore interactive arenas.",
   "unverified": [
     "The mobile viewport and touch input were emulated in Chrome. Physical phones, other browser engines and the MP4 fallback were not tested.",
     "WebM video playback and non-silent decoded audio were verified in memory. Native share sheets, saving to disk, and perceived mix balance were not tested.",
     "Device-specific recording performance and the cold-start stalls noted in run 3 remain unmeasured."
   ],
-  "next_run_starting_brief": "Start from v203. Protect the two modes, six encounters, 19 bounty routes, real cut geometry, original payout, 122 ms crossing, sheath click and both replay edits including the four approaches to the first slash, default Spotlight playback, faster featured slashes, blade burial, exit framing and the 50/50 live sheath choice and the guaranteed Spotlight cutaway. Check the spotlight framing and audio on a physical phone. Can an arena redirect create a better second landing, and can the player predict its path without losing the alien silhouette? Prototype one redirect crystal on Riftmaw and include both legs of the redirected slash in the film. Keep notes only and leave generated media out of the repository.",
+  "next_run_starting_brief": "Start from v206. Protect armory controls and test slashes, the four katana sets and matching slash effects, two modes, six encounters, 19 bounty routes, real cut geometry, original payout, 122 ms crossing, sheath click and both replay edits including the four approaches to the first slash, default Spotlight playback, faster featured slashes, blade burial, exit framing and the 50/50 live sheath choice and the guaranteed Spotlight cutaway. Check the spotlight framing and audio on a physical phone. Can an arena redirect create a better second landing, and can the player predict its path without losing the alien silhouette? Prototype one redirect crystal on Riftmaw and include both legs of the redirected slash in the film. Keep notes only and leave generated media out of the repository.",
   "immediately_after_physics": [
     "Implemented in v160. All six Through enemies have their own anatomy objectives and interruptible attacks.",
     "Interactive arenas with redirect crystals, sliceable structures, changing landings, portals and multi-enemy routes.",

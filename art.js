@@ -150,9 +150,7 @@ function fighter(p,t,ghost=false){
  if(!p.seal){
   sleevePose(shoulder+7+8*twist,sy+7-6*twist,backX,backY,true,ghost)
   c.save();c.scale(width,1);c.translate(belt.x,belt.y);c.rotate(belt.angle)
-  rect(0,-4.5,belt.length,9,k)
-  rect(24,-4,belt.length-24,1.6,'#848da1')
-  rect(belt.length-3,-4.5,4,9,'#f4c783')
+  katana.sheath(belt.length)
   c.restore()
  }
  shape([shoulder-12,sy,shoulder+13+8*twist,sy-3-6*twist,22,-8,(39+12*air)*side,12,30,12,37,23,6,12,-18,19,-13,-5],r,k,2)
@@ -215,24 +213,19 @@ function fighter(p,t,ghost=false){
  }
  sleevePose(shoulder-4,sy+6,handX,handY,false,ghost,1.8*guard-1)
  c.save();c.scale(width,1);c.translate(belt.x,belt.y);c.rotate(belt.angle)
- rect(0,-5,17,10,k)
- rect(0,-5,3,10,'#d2985d')
+ katana.sheath(belt.length,true)
  c.restore()
  // Anchor the art to the leading glove, including the on-edge turn.
  c.save();c.translate(handX,handY);c.scale(width,1);c.rotate(blade);c.translate(11,0)
  if(p.grip)closeSteel(p)
  else if(gap>0){
-  const tip=guard*7
-  shape([0,-2.6,gap*.7,-2.6,gap,-2.6-tip,gap-tip,2.6-tip*.4,gap*.7,2.6,0,2.6],ghost?'#ff6175':'#a9c4e4')
-  line([0,-1.7,gap*.7,-1.7,gap,-1.7-tip],rim,1.7)
+  katana.blade(gap,guard>.58)
   if(!ghost){
-   glow(gap*.5,0,gap+5,'#b6edff',.4,6)
-   if(guard>.7)star(gap-4,-tip,17*smooth((guard-.7)/.3),rim,.13)
+   glow(gap*.5,0,gap+5,katana.glint,.34,6)
+   if(guard>.7)star(gap-4,-7,17*smooth((guard-.7)/.3),rim,.13)
   }
  }
- rect(-37,-3.5,36,7,k)
- for(let j=0;j<5;j++)line([-35+j*6,2,-31+j*6,-3],hi,2)
- rect(-4,-10,4,20,'#ffce89')
+ katana.hilt()
  c.restore()
  if(guard>0){
   const size=smooth(guard)*6.6

@@ -1,6 +1,12 @@
 # KIRU / Alien Harvest · Agile Loops run 5
 
-**[Play v203, Two finishes](Kiru.html)** · [Replay guide](README.md#cinematic-replay) · [Timeline](Kiru-History.html)
+**[Play v206, Katana armory](Kiru.html)** · [Replay guide](README.md#cinematic-replay) · [Timeline](Kiru-History.html)
+
+**Follow-up v206** puts the four katanas side by side in the armory. Pick a card, swipe the weapon or use the arrow keys. The blade and scabbard appear against a matching sky. Test slash plays two sample cuts without spending a slash or advancing the hunt. Open the armory from the main menu, Pause or results.
+
+**Follow-up v205** pairs each slash effect with a distinct blade, guard, grip and scabbard. The Katana & effect selector previews the equipped set. Both sheath finishes and the Spotlight inserts use the same artwork as the samurai on the roof. Existing effect preferences carry over.
+
+**Follow-up v204** adds Classic red, Silver flash, Ink strike and Pressure split. Switch effects before a hunt, during a pause before sheathing, or on the results screen to compare the same cuts in Replay. Classic red remains the default. Chrome checks covered both modes and all six aliens, with matching results, timings and fragment counts across looks.
 
 **Follow-up v203** gives the kneeling finish and the diagonal close-up equal odds when a hunt ends. Each hunt gets one independent draw, including Thousand Cuts. Full-speed and half-speed playback preserve the choice. Spotlight keeps its signature cutaway. The bounty scan in Through stays clear of both finishes.
 

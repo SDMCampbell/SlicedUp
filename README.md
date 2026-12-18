@@ -9,6 +9,19 @@ Open **Kiru.html** in a modern browser to play offline. Select **Demo** or press
 
 Use **Esc** or the pause button to return to the main menu. Each mode has its own best scores and demos.
 
+## Choose a katana and slash effect
+
+Open **Change katana** on the main menu, in Pause before the finish begins, or on the results screen. Pick a card, swipe across the large blade, or use the arrow keys to equip a set immediately. **Test slash** plays two sample cuts at reduced speed. You can also tap the large blade or the selected card to test it again.
+
+Press **Done** or **Esc** to return with the new katana. Your choice carries over to Replay, Thousand Cuts and new clips. To compare sets on exactly the same hunt, change your katana on the results screen and select **Replay**. The game remembers your choice in this browser when local storage is available.
+
+- **Classic red** pairs a round gold guard and red cord over dark lacquer with the original glowing beams and seal. This is the default.
+- **Silver flash** has a winged guard and an icy blue scabbard with gold inlays. A narrow white edge travels along the cut and scatters gold sparks.
+- **Ink strike** pairs a black blade and square guard with a painted red sun. The impact freezes in black, ivory and red.
+- **Pressure split** has a hooked guard and a ribbed scabbard with a glowing eye. The cut sprays the alien’s own fluid as strands stretch and tear.
+
+All four effects use the original slash timing. The kneeling finish and the close-up still have equal chances in live play.
+
 ## Fight, then harvest
 
 All six Through encounters have two attacks. Any order of cuts works. The gold markers follow the actual limbs or eyes, and the glowing source shows which part is preparing the current attack.
@@ -148,6 +161,8 @@ Open index.html to run the source directly. Static hosting needs no build comman
 
 - game.js controls scoring, timing, demo gestures, replay and input.
 - director.js selects camera shots, style distinctions, titles and playback controls.
+- slashfx.js draws the post-sheathe effects using the recorded cuts and remaining skin.
+- weapons.js draws and caches the selected blade, hilt and scabbard for the preview, live poses and close-ups.
 - entrance.js animates the four approaches and moves the camera into position for the first recorded cut.
 - closecut.js plans the Spotlight inserts, maps film time to the original crossings and renders the blade, wound and follow-through.
 - clip.js records the canvas and post-limiter game mix, handles cancellation, and offers local download and optional file sharing.
@@ -175,6 +190,7 @@ Open index.html to run the source directly. Static hosting needs no build comman
 
 Optional tools require Chrome and Playwright. Run them from this directory with Node. The game itself has no package dependencies.
 
+- `node tools/slashfx.cjs` checks all four weapon sets, preview consistency, blade concealment, storage fallback, replays and Thousand Cuts on desktop and emulated mobile layouts.
 - `node tools/spotlight.cjs` checks the featured strokes across both modes and all six hunts at simulated display rates from 20 to 120 Hz, including blade alignment, audio cues, flourishes and payout.
 - `node tools/director.cjs` checks the kneel, vertical grip, scabbard clearance, framing, closure timing, impact frames, light burst and all four entrances from the roof and midair, then compares the original cuts, injuries, variants and rewards with both replay edits. It exercises keyboard, mouse and emulated touch controls, interrupts recording, and plays generated video and decodes game audio in memory.
 - `node tools/encounters.cjs` exercises the ten new attacks, interruptions, aim freeze, outcomes, all sixteen new bounties, replay and instant Omnislash on desktop and emulated phone.

@@ -15,23 +15,23 @@ canvas.targeting{cursor:none}
 #brand div{display:flex;align-items:center;gap:1.2em;font:700 clamp(10px,1.04vw,19px) Arial;letter-spacing:.55em;margin:4% 2% 0;color:#fff}
 #brand div:before,#brand div:after{content:'';height:2px;background:#ff3450;flex:1}
 #modes{width:min(34vw,59vh,565px);display:grid;gap:clamp(7px,1.25vh,16px)}
-#modes button{--accent:#81ffff;position:relative;justify-content:flex-start;gap:5%;padding:0 6%;height:clamp(61px,10vh,108px);text-align:left;transform:skewX(-10deg);border:1px solid #acccff61;border-left:4px solid var(--accent);background:linear-gradient(105deg,#11182df5,#0b1025cc);transition:transform .16s,background .16s}
-#modes button:hover,#modes button:focus-visible{color:white;transform:translateX(7px) skewX(-10deg);border-color:var(--accent);background:#1c314a}
+#modes>button{--accent:#81ffff;position:relative;justify-content:flex-start;gap:5%;padding:0 6%;height:clamp(61px,10vh,108px);text-align:left;transform:skewX(-10deg);border:1px solid #acccff61;border-left:4px solid var(--accent);background:linear-gradient(105deg,#11182df5,#0b1025cc);transition:transform .16s,background .16s}
+#modes>button:hover,#modes>button:focus-visible{color:white;transform:translateX(7px) skewX(-10deg);border-color:var(--accent);background:#1c314a}
 #modes #through{--accent:white;background:linear-gradient(104deg,#ff324b,#cc0d39);border-color:#ff7282;border-left-color:white;box-shadow:0 6px 36px #ff13412e}
 #modes #through:hover,#modes #through:focus-visible{background:#ff3456}
 #modes #omnislash{--accent:#ffafac}
-#modes button:after{content:'';width:8px;height:8px;border:2px solid var(--accent);border-left:0;border-bottom:0;transform:rotate(45deg);margin-left:auto}
-#modes svg{width:13%;height:auto;color:var(--accent);transform:skewX(10deg)}
-#modes span{font:italic 900 clamp(17px,min(1.8vw,3.1vh),32px)/1 Arial;letter-spacing:-.02em;transform:skewX(10deg)}
-#modes small{display:block;margin-top:.42em;text-transform:none;font:500 clamp(11px,min(1.08vw,1.84vh),18px)/1.1 'Segoe UI',Arial;letter-spacing:.01em;color:#d0dcf2}
+#modes>button:after{content:'';width:8px;height:8px;border:2px solid var(--accent);border-left:0;border-bottom:0;transform:rotate(45deg);margin-left:auto}
+#modes>button svg{width:13%;height:auto;color:var(--accent);transform:skewX(10deg)}
+#modes>button span{font:italic 900 clamp(17px,min(1.8vw,3.1vh),32px)/1 Arial;letter-spacing:-.02em;transform:skewX(10deg)}
+#modes>button small{display:block;margin-top:.42em;text-transform:none;font:500 clamp(11px,min(1.08vw,1.84vh),18px)/1.1 'Segoe UI',Arial;letter-spacing:.01em;color:#d0dcf2}
 #modes #through small{color:white}
 @media(max-height:500px) and (orientation:landscape){
- #menu{padding-left:6vw}#brand{margin-bottom:5vh;width:30vw}#brand div{font-size:9px}#modes{width:37vw}#modes button{height:16vh;padding-inline:4%;gap:4%}#modes span{font-size:15px}#modes small{font-size:10px}
+ #menu{padding-left:6vw}#brand{margin-bottom:5vh;width:30vw}#brand div{font-size:9px}#modes{width:37vw}#modes>button{height:16vh;padding-inline:4%;gap:4%}#modes>button span{font-size:15px}#modes>button small{font-size:10px}
 }
 @media(orientation:portrait){
  #menu{padding:5vh 0;align-items:center;justify-content:space-between;background:linear-gradient(#05061cc9,transparent 29%,transparent 52%,#04051bf0 84%)}
  #brand{width:min(68vw,34vh);margin:0}#brand div{font-size:clamp(8px,1.35vh,15px)}
- #modes{width:min(81vw,46vh);gap:1vh}#modes button{height:8.3vh}#modes span{font-size:clamp(15px,2.32vh,30px)}#modes small{font-size:clamp(10px,1.55vh,16px)}
+ #modes{width:min(81vw,46vh);gap:1vh}#modes>button{height:8.3vh}#modes>button span{font-size:clamp(15px,2.32vh,30px)}#modes>button small{font-size:clamp(10px,1.55vh,16px)}
 }
 main{pointer-events:none;transition:opacity .18s;--edge:clamp(18px,3.4vw,78px);text-shadow:0 2px 9px #030516}
 main.hidden{opacity:0}main.hidden button{pointer-events:none}
@@ -280,6 +280,116 @@ body:has(#cinema:not([hidden])) canvas{cursor:pointer}
 #clipStatus{line-height:1.45}
 @media(max-width:470px){#clipRow{gap:8px}#clipStatus{width:100%}#actions{column-gap:18px;row-gap:14px}}
 @media(max-height:570px){#clipRow{margin:6px auto}dialog #actions{margin-top:9px}}
+.slashEffect{--weapon:#ffce7d;background:#090e20e8;border:1px solid #acccff50;transform:skewX(-10deg)}
+.slashEffect:hover,.slashEffect:focus-within{border-color:var(--weapon);background:#141c33}
+.slashEffect button{width:100%;min-height:54px;padding:4px 5%;gap:4%;transform:skewX(10deg);text-align:left;color:white}
+.slashEffect canvas{width:min(48%,calc(100% - 123px));height:auto;pointer-events:none}
+.slashEffect strong{flex:1;font:italic 900 clamp(14px,1.21vw,19px)/1.1 Arial;letter-spacing:-.02em;text-transform:none}
+.slashEffect small{display:block;font:700 clamp(10px,.72vw,12px)/1 Arial;letter-spacing:.15em;text-transform:uppercase;color:var(--weapon);margin-bottom:5px}
+.slashEffect svg{color:var(--weapon);width:18px;height:18px;stroke-width:1.5}
+#modes .slashEffect{margin-top:1vh}
+dialog .slashEffect{width:min(340px,96%);margin:14px auto 0}
+dialog{touch-action:pan-y}
+@media(max-height:890px){
+ dialog{padding-block:14px}
+ dialog h1{font-size:clamp(30px,5.7vh,46px);margin:10px 0 14px}
+ #summary p{font-size:15px;line-height:1.46;margin:12px 0}
+ dialog #actions{margin-top:16px}
+}
+@media(max-height:720px){
+ dialog{padding-block:7px}
+ #summary p{font-size:14px;line-height:1.4;margin:9px 0}
+ .samples{margin-bottom:6px}
+ .samples canvas{width:min(22vw,12vh)}
+ #distinctions{margin-block:8px}
+ dialog .slashEffect,#clipRow{margin-top:8px}
+}
+@media(max-height:570px){dialog .slashEffect{margin-top:6px}}
+@media(max-height:420px),(max-width:760px){
+ .slashEffect button{min-height:44px;padding:2px 4%;gap:3%}
+ .slashEffect small{font-size:9px;letter-spacing:.1em}
+ .slashEffect strong{font-size:13px}
+ .slashEffect svg{width:15px}
+}
+/* The armory sits above the hunt or its existing pause / results panel. */
+#armory{--pad:clamp(14px,2.5vw,32px);--gap:clamp(7px,1vw,12px);width:min(940px,94vw,152vh);max-width:98vw;max-height:96dvh;padding:0;text-align:left;border:1px solid #627198;background:#090d1e;box-shadow:0 20px 90px #02030ebf;overscroll-behavior:contain}
+#armory::backdrop{background:#020513cf;backdrop-filter:blur(9px)}
+#armory h2{position:absolute;top:0;left:0;right:0;height:62px;margin:0;display:flex;align-items:center;padding:0 var(--pad);gap:12px;font:italic 900 18px Arial;letter-spacing:.045em;text-transform:uppercase;pointer-events:none;text-shadow:0 1px 5px #050610}
+#armory h2 svg{width:24px;height:24px;fill:var(--red);stroke:none}
+#closeArmory{position:absolute;right:10px;top:8px;width:46px;height:46px;color:#deebff}
+#closeArmory:hover{color:white;background:#fff2}
+#closeArmory svg{width:22px;height:22px;filter:drop-shadow(0 1px 3px #060815)}
+#showcase{width:100%;display:block;aspect-ratio:3.05;cursor:grab;touch-action:pan-y}
+#showcase:active{cursor:grabbing}
+#armoryInfo{padding:0 var(--pad);display:flex;align-items:center;gap:12px;margin:0 0 22px}
+#armoryInfo h3{font:italic 900 clamp(24px,3.4vw,44px)/1 Arial;letter-spacing:-.045em;text-transform:uppercase;margin:0}
+#armoryInfo p{font-size:clamp(13px,1.28vw,16px);margin:7px 0 0;line-height:1.3;color:#c4cfe7}
+#testSlash,#doneArmory{border:1px solid #93a5cc88;padding:0 20px;min-height:44px;letter-spacing:.065em;font:bold 13px Arial;transform:skewX(-9deg)}
+#testSlash{margin-left:auto;color:var(--weapon);background:#18213977}
+#testSlash svg{width:23px;fill:currentColor;stroke:none}
+#testSlash:hover{border-color:var(--weapon);background:#1e2a46}
+#rack{padding:0 var(--pad);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
+#rack button{position:relative;display:grid;justify-items:start;justify-content:stretch;gap:6px;padding:14px 10px 12px;background:linear-gradient(135deg,color-mix(in srgb,var(--tone) 14%,#121728),#101526 75%);border:1px solid #7585a864;color:#d4daec;font:italic 900 clamp(12px,1.22vw,16px) Arial;text-transform:none;letter-spacing:0}
+#rack canvas{width:100%;height:auto;pointer-events:none;transition:transform .17s}
+#rack button:hover{border-color:#afbbd4;color:white}
+#rack button:hover canvas{transform:translateY(-3px)}
+#rack button[aria-checked=true]{border-color:var(--tone);color:white;box-shadow:inset 0 0 0 1px var(--tone);background:linear-gradient(135deg,color-mix(in srgb,var(--tone) 27%,#11192e),#13192e)}
+#rack button[aria-checked=true]:after{content:'';position:absolute;right:10px;bottom:15px;width:10px;height:5px;transform:rotate(-45deg);border:solid var(--tone);border-width:0 0 2px 2px}
+#armoryTail{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px var(--pad)}
+#armoryTail span{display:flex;align-items:center;gap:9px;color:#bdc9e0;font:14px 'Segoe UI',sans-serif}
+#armoryTail kbd{color:white;font-size:15px;padding:0 8px}
+#doneArmory{min-width:158px;color:white;border-color:#ff6679;background:linear-gradient(100deg,#ff304a,#d70939)}
+#doneArmory:hover{background:#ff3456}
+@media(max-width:700px),(max-height:550px){
+ #armory{--pad:16px;--gap:8px;width:min(94vw,160vh)}
+ #armory h2{height:48px;font-size:14px;gap:8px}
+ #armory h2 svg{width:18px}
+ #closeArmory{top:1px;right:1px}
+ #armoryInfo{margin-bottom:13px}
+ #armoryInfo h3{font-size:24px}
+ #armoryInfo p{font-size:13px;margin-top:4px}
+ #rack button{font-size:12px;padding:8px;gap:4px}
+ #rack button[aria-checked=true]:after{right:8px;bottom:12px;width:7px;height:4px}
+ #armoryTail{margin:12px var(--pad)}
+ #testSlash,#doneArmory{font-size:12px;padding-inline:12px}
+}
+@media(max-width:620px) and (orientation:portrait){
+ #armory{width:94vw;--pad:14px}
+ #armory[open]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;padding-bottom:15px}
+ #armoryInfo,#armoryTail{display:contents}
+ #showcase,#armoryInfo>div,#rack{grid-column:1/-1}
+ #showcase{aspect-ratio:2.05;max-height:32vh}
+ #armoryInfo>div{margin:0 var(--pad) 13px}
+ #armoryInfo h3{font-size:clamp(21px,6.4vw,32px)}
+ #rack{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:15px}
+ #rack button{font-size:clamp(12px,3.64vw,15px);padding:11px 9px}
+ #rack canvas{max-height:9vh;object-fit:contain}
+ #rack button[aria-checked=true]:after{bottom:16px}
+ #armoryTail span{display:none}
+ #testSlash,#doneArmory{grid-row:4;min-width:0;padding:0}
+ #testSlash{margin-left:var(--pad)}
+ #doneArmory{margin-right:var(--pad)}
+}
+@media(max-width:360px){
+ #armory h2{font-size:12px}
+ .slashEffect button{padding-inline:3%}
+ .slashEffect strong{font-size:12px}
+}
+@media(orientation:landscape) and (max-height:500px){
+ #armory{width:min(96vw,180vh);--pad:13px;--gap:6px}
+ #showcase{height:42vh;aspect-ratio:auto}
+ #armory h2{font-size:12px;height:35px}
+ #armoryInfo{margin:0 0 8px}
+ #armoryInfo h3{font-size:20px}
+ #armoryInfo p{font-size:12px}
+ #armoryTail{margin:8px var(--pad)}
+ #rack button{font-size:12px;padding:6px;gap:3px}
+ #rack button[aria-checked=true]:after{right:6px;bottom:10px}
+ #armoryTail span{font-size:12px}
+ #testSlash,#doneArmory{min-height:38px}
+}
+@media(pointer:coarse){#armoryTail span{display:none}#armoryTail{justify-content:flex-end}}
+@media(prefers-reduced-motion:reduce){#rack canvas{transition:none}#rack button:hover canvas{transform:none}}
 </style>
 <canvas aria-label="Kiru. Slice around the glowing organs inside each alien to earn credits."></canvas>
 <nav id="menu" aria-label="Choose a game mode">
@@ -287,6 +397,13 @@ body:has(#cinema:not([hidden])) canvas{cursor:pointer}
 <div id="modes">
 <button id="through"><svg viewBox="0 0 48 40" aria-hidden="true"><circle cx="23" cy="20" r="9" opacity=".75"/><path d="M6 34L42 5M32 6l10-1-2 10M6 31l3 3-3 3-3-3Z"/></svg><span>Through<small>Fight first, then harvest</small></span></button>
 <button id="omnislash"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M2 33L31 4 17 22ZM13 37L46 3 31 24ZM28 37L45 16 39 27Z" stroke="none" fill="currentColor"/></svg><span>Omnislash<small>Instant harvest · Free aim</small></span></button>
+<div class="slashEffect">
+ <button type="button" aria-haspopup="dialog" aria-controls="armory" title="Change katana">
+  <canvas width="656" height="184" aria-hidden="true"></canvas>
+  <strong><small>Change katana</small><span></span></strong>
+  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z"/></svg>
+ </button>
+</div>
 </div>
 </nav>
 <main hidden>
@@ -348,6 +465,20 @@ body:has(#cinema:not([hidden])) canvas{cursor:pointer}
  <button id="shareClip" hidden>Share</button>
  <button id="newClip" hidden>New clip</button>
 </div><div class="flex" id="actions"></div></dialog>
+<dialog id="armory" aria-labelledby="armoryTitle">
+ <canvas id="showcase" aria-hidden="true"></canvas>
+ <h2 id="armoryTitle"><svg viewBox="0 0 34 36" aria-hidden="true"><path d="M0 36L15 4 25 0 9 30ZM12 36L27 6 37 0 22 30Z"/></svg>Katana armory</h2>
+ <button id="closeArmory" aria-label="Close armory"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19L19 5"/></svg></button>
+ <div id="armoryInfo">
+  <div aria-live="polite"><h3></h3><p></p></div>
+  <button id="testSlash"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M2 33L31 4 17 22ZM13 37L46 3 31 24ZM28 37L45 16 39 27Z"/></svg>Test slash</button>
+ </div>
+ <div id="rack" role="radiogroup" aria-label="Equipped katana"></div>
+ <div id="armoryTail">
+  <span aria-hidden="true"><kbd>←</kbd><kbd>→</kbd> Switch katana</span>
+  <button id="doneArmory">Done <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-9"/></svg></button>
+ </div>
+</dialog>
 <script src="sound.js"></script>
 <script src="art.js"></script>
 <script src="geometry.js"></script>
@@ -362,9 +493,12 @@ body:has(#cinema:not([hidden])) canvas{cursor:pointer}
 <script src="injury.js"></script>
 <script src="riftmaw.js"></script>
 <script src="release.js"></script>
+<script src="slashfx.js"></script>
 <script src="contacts.js"></script>
 <script src="softbody.js"></script>
+<script src="weapons.js"></script>
 <script src="menu.js"></script>
+<script src="armory.js"></script>
 <script src="sheath.js"></script>
 <script src="barrage.js"></script>
 <script src="focus.js"></script>

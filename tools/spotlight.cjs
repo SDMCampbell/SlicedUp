@@ -33,6 +33,7 @@ async function test(browser,width,height){
    stats.height=max(stats.height,v)
   }
   for(const name of ['through','omnislash'])for(let i=0;i<levels.length;i++){
+   chooseEffect(['classic','silver','ink','pressure'][(i+(name==='through'?0:2))%4])
    startMode(name,i);tick(99);focus();enterHarvest()
    const moves=freeAngle()?examples[i].map(pair=>pair.map(localPoint)):aimedDemo()
    for(const pair of moves){strike(...pair);tick(23)}

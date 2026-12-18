@@ -1,7 +1,30 @@
 // Use the live actors, skyline and wet roof for the title screen.
 const menu=$('#menu')
+const effectKey='kiru.slashEffect'
+const menuEffect=menu.querySelector('.slashEffect'),panelEffect=menuEffect.cloneNode(true)
+$('#clipRow').before(panelEffect)
+const armory=$('#armory')
+const loadouts={
+ classic:['Classic red','Crimson beams flare along every cut.'],
+ silver:['Silver flash','A white edge scatters sparks of gold.'],
+ ink:['Ink strike','Black ink tears across a flash of ivory.'],
+ pressure:['Pressure split','The cut bursts into strands of alien fluid.']
+}
+let slashEffect='classic'
+function chooseEffect(value){
+ slashEffect=Object.hasOwn(loadouts,value)?value:'classic'
+ katana.equip(slashEffect)
+ for(const entry of [menuEffect,panelEffect]){
+  const name=loadouts[slashEffect][0]
+  entry.querySelector('span').textContent=name
+  entry.querySelector('button').setAttribute('aria-label','Change katana, '+name+' equipped')
+  entry.style.setProperty('--weapon',katana.light)
+  katana.preview(entry.querySelector('canvas'))
+ }
+}
+try{chooseEffect(localStorage.getItem(effectKey))}catch{chooseEffect('classic')}
 $('#brand').prepend($('header .logo').cloneNode(true))
-for(const button of menu.querySelectorAll('button')){
+for(const button of menu.querySelectorAll('#through,#omnislash')){
  button.onclick=e=>{
   enableAudio()
   startMode(button.id,0,e.pointerType==='mouse'?pointerLocation(e):null)
