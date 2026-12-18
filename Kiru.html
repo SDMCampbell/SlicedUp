@@ -707,7 +707,7 @@ function fighter(p,t,ghost=false){
  const coil=p.coil||0,side=p.side??1
  const {sx:shoulder,sy,twist,handX,handY,backX,backY,blade,gap,width}=joints(p,t)
  if(!ghost){
-  glow(4,1,113,'#ec1e4b',.31,88)
+  if(!p.seal?.ink)glow(4,1,113,'#ec1e4b',.31,88)
   for(let j=0;j<2;j++){
    let end=(59+12*j+13*sin(4*t+j))*(.39+.61*side)
    let lift=7*sin(6*t+j)+14*air+12*coil+18*(p.swing||0)+22*(1-side)
@@ -731,13 +731,14 @@ function fighter(p,t,ghost=false){
   line([shoulder+5,sy+8,6+twist*6,-14,13,-11],'#9c1236',3.2)
   line([shoulder+12,sy+7-5*twist,10,-15],'#ff826e',1.35)
  }
+ if(p.seal)sealCoat(p,shoulder,sy)
  line([-15,0,19,-6],k,8);line([-13,-2,15,-7],'#f38b80',1.5)
  let hx=shoulder-3*side,hy=sy-17
  c.save()
- const bow=p.seal?p.seal.up*(.08+.18*smooth((p.seal.t+.56)/.48)-.2*smooth((p.seal.t-.09)/.26)):0
+ const bow=p.seal?p.seal.knee*(.13+.1*smooth((p.seal.t+.1)/.1)-.12*smooth((p.seal.t-.05)/.27)):0
  c.translate(hx,hy);c.rotate(-angle*.74+.11*coil-.12*(p.swing||0)-bow)
  c.translate(-hx,-hy)
- if(coil){
+ if(coil&&!p.seal?.ink){
   c.save();c.translate(hx,hy)
   glow(0,3,80,'#ff0f35',coil*.7,7)
   line([-57,5,-6,2,24,2],alpha('#ff3f52',coil*.85),1.4)
@@ -771,8 +772,13 @@ function fighter(p,t,ghost=false){
  }
  // Keep the short glint readable when the elbow crosses the waist.
  if(p.seal){
-  sleevePose(shoulder+16,sy+5,backX,backY,true,false,-1)
-  sleevePose(shoulder-4,sy+6,handX,handY,false,false,-1)
+  // Project the forward elbow across the chest while the other hand
+  // braces the scabbard. Both wrists stay anchored to the shared axis.
+  const {up,knee}=p.seal
+  const brace=[mix(shoulder+27,35,knee),mix(sy+21,-7,knee)]
+  const lead=[mix(shoulder-7,-26,knee),mix(sy+27,handY*.5+9,up)]
+  sleevePose(shoulder+16,sy+5,backX,backY,true,false,-1,brace)
+  sleevePose(shoulder-4-10*knee,sy+6,handX,handY,false,false,-1,lead)
   drawSeal(p,gap)
   c.restore()
   return
@@ -1771,7 +1777,7 @@ function hinge(ax,ay,bx,by,length,bend){
 function boots(p,t,ghost){
  const {air=0,low=0,run=0,pass=0,swing=0,settle=0,side=1,angle=0}=p
  const {tuck=0,open=0,guard=0,dive=0,invert=0}=p
- const stride=p.gait||0
+ const stride=p.gait||0,knee=p.seal?.knee||0
  c.save();c.rotate(-angle)
  for(const j of [1,-1]){
   const front=j<0,hip=j*7
@@ -1790,7 +1796,15 @@ function boots(p,t,ghost){
      :(7+14*pass+12*settle)*rest+9*tuck+51*open+9*stance+38*dive+58*invert
   x=mix(x,forward*side+j*13*(1-side),air)
   y=mix(y,height,air)
-  const [a,b]=hinge(hip,-1,x,y,34,front?1:.89)
+  let [a,b]=hinge(hip,-1,x,y,34,front?1:.89)
+  if(knee){
+   // Front shin stays upright. The other shin folds flat onto the roof.
+   const floor=p.seal.floor
+   x=mix(x,front?-39:48,knee)
+   y=floor-6
+   a=mix(a,front?-42:12,knee)
+   b=mix(b,front?floor-43:floor-10,knee)
+  }
   const shade=ghost?'#c41846':front?'#10132d':'#080a1d'
   const edge=ghost?'#ff5165':front?'#596080':'#33395c'
   c.lineJoin='round';c.lineCap='round'
@@ -1799,9 +1813,34 @@ function boots(p,t,ghost){
   line([hip-6,1,a-6,b-1],edge,2.5)
   line([a-5,b+1,x-5,y-1],edge,2.5)
   line([a-6,b,a+5,b+2],ghost?'#ff6266':'#bd244d',3.5)
+  if(knee){
+   c.save();c.globalAlpha*=knee
+   if(front){
+    // Broad folds over the lifted thigh taper into the shin guard.
+    shape([a-3,b-9,hip-3,-10,hip+7,-4,hip+5,9,a-2,b+10],'#131532','#090b1e',2)
+    line([a-3,b-8,hip-7,-8,hip+2,-5],'#575578',1.6)
+    shape([a+4,b+8,hip-5,0,hip-10,4],'#292b49')
+    c.save();c.translate(a,b);c.rotate(atan2(y-b,x-a))
+    const len=hypot(y-b,x-a)
+    for(let i=0;i<3;i++){
+     const d=8+i*len*.22
+     line([d,-6,d+3,6],i?'#313555':'#9b2145',2.4)
+    }
+    line([8,6,len-2,6],'#77799a',1.2)
+    c.restore()
+   }else{
+    shape([a-8,b+4,a+1,b-10,x+4,y-7,x+4,y+4],'#10132b','#08091f',1.3)
+    line([a+8,b-5,x-2,y-6],'#444f70',1.4)
+   }
+   shape([a-9,b-6,a+6,b-6,a+9,b-2,a+6,b+4,a-5,b+6,a-10,b+2],'#1c2141','#080a1e',1.4)
+   line([a-9,b-4,a-4,b-5,a+6,b-4],'#f6505c',1.9)
+   line([a-8,b-1,a+4,b-1],'#864251',1.35)
+   c.restore()
+  }
   c.save();c.translate(x,y);c.rotate(air*(front?-.22:-.9)+lift*run*.41-.56*(tuck+dive))
-  shape([-7,-6,6,-5,8,5,-16,6,-18,2,-7,0],shade)
-  line([-16,6,7,5],edge,2.2)
+  const rear=front?0:knee
+  shape([-7,-6,6,-5,8+10*rear,5,-16+9*rear,6,-18+11*rear,2,-7,0],shade)
+  line([-16+9*rear,6,7+11*rear,5],edge,2.2)
   line([-6,-4,5,-5],'#94889a',1.4)
   c.restore()
  }
@@ -1812,8 +1851,9 @@ const belt={x:-13,y:3,angle:-.22,length:110}
 function joints(p,t){
  const {air=0,low=0,side=1,pass=0,settle=0,sheath=1}=p
  const twist=air*sin(PI*(pass*1.3-.27))*(1-.73*settle)
- const sx=(-8-low*18-air*9+9*pass*air-10*twist)*side
- const sy=-37+2*sin(t*3)+low*10+air*3+twist*5
+ const knee=p.seal?.knee||0
+ const sx=mix((-8-low*18-air*9+9*pass*air-10*twist)*side,-3,knee)
+ const sy=-37+2*sin(t*3)+low*10+air*3+twist*5-knee
  const gap=belt.length*(1-sheath),width=.03+.97*side
  const pos=d=>[(belt.x+d*cos(belt.angle))*width,belt.y+d*sin(belt.angle)]
  if(p.seal){
@@ -1836,15 +1876,26 @@ function joints(p,t){
  const backY=mix(rear[1],handY-16*sin(blade),guard)
  return {sx,sy,twist,handX,handY,backX,backY,blade,gap,width}
 }
-function sleevePose(ax,ay,x,y,far,ghost,bend=-1){
- const [u,v]=hinge(ax,ay,x,y,24,bend)
+function sleevePose(ax,ay,x,y,far,ghost,bend=-1,elbow){
+ const [u,v]=elbow||hinge(ax,ay,x,y,24,bend)
  const outline=ghost?'#bb1137':'#0a0a1b',red=ghost?'#fa3550':far?'#8b1132':'#e61c42'
  c.save();c.lineCap='round';c.lineJoin='round'
  line([ax,ay,u,v,x,y],outline,14)
  line([ax,ay,u,v],red,11)
  line([ax-1,ay-4,u,v-3],far?'#a83746':'#ff8871',2.2)
  line([u,v,x,y],far?'#22142a':'#342542',8)
- for(let j=.24;j<.94;j+=.24){
+ if(elbow){
+  // Keep the bracer the same width as the arm changes its projected reach.
+  c.save();c.translate(u,v);c.rotate(atan2(y-v,x-u))
+  const d=hypot(x-u,y-v)
+  shape([0,-6,d-2,-5,d,5,1,7],grad(-6,7,'#4f526f','#1a203b','#0c0c21','#4f1936'),outline,1.4)
+  for(let j=0;j<4;j++){
+   const s=d*(.12+j*.205)
+   line([s,-5,s+2,5],j===3?'#f3b975':red,1.7)
+  }
+  line([0,-5,d-4,-4],far?'#ac4b54':'#ffc07b',1.1)
+  c.restore()
+ }else for(let j=.24;j<.94;j+=.24){
   const xx=mix(u,x,j),yy=mix(v,y,j)
   line([xx-(v-y)*.17,yy+(u-x)*.17,xx+(v-y)*.17,yy-(u-x)*.17],red,2)
  }
@@ -1863,8 +1914,9 @@ function scarf(p,t,sx,sy,ghost){
    const u=i/26
    const lag=p.windTime===undefined?(p.yaw??face):mix(p.tail,face,smooth((p.windTime+.12-u*.23)/.18))
    const flutter=sin(t*6.5-u*8+j*1.4)*(.22+u*.4+j*.03)
+   const gust=p.seal?clamp((p.seal.t-.12*u)/.27):0
    const lift=-.19+.25*j-.33*coil-.16*air+.13*swing+flutter
-     +.76*(p.tuck||0)*cos(PI*u)+.56*(p.invert||0)*u
+     +.76*(p.tuck||0)*cos(PI*u)+.56*(p.invert||0)*u-.39*sin(PI*gust)
    const turn=sin(PI*(lag+1)*.5)
    if(i){
     x+=reach*lag*cos(lift)
@@ -1898,7 +1950,7 @@ function landPose(u){
   tail:p.gust??p.face,windTime:u-.12,
   sheath:p.guard&&recover<1?guardSheath(p.guard*(1-recover)):
    1-mix(1-p.sheath,drawFraction,smooth(u/.025))*gapAt(u)/366}
- if(u>.34&&u<clickAt+.66)raiseSword(pose,u)
+ if(mode==='return'&&!cutawayFinish()&&u>.34&&u<clickAt+.66)raiseSword(pose,u)
  return pose
 }
 
@@ -2809,6 +2861,8 @@ function sheathe(){
  startReturn()
 }
 function startReturn(){
+ // Roll once at the final stroke. Spotlight always directs its own close-up.
+ cuts.at(-1).cutaway=review?review.speed===1||review.cuts.at(-1).cutaway:Math.random()<.5
  if(review&&review.cuts.at(-1).returnTime!==undefined)injuryTime=review.cuts.at(-1).returnTime
  else cuts.at(-1).returnTime=injuryTime
  mode='return';finAt=now;aim=null;buffered.length=0;autoAt=Infinity;focusFrom={...hero}
@@ -2901,6 +2955,7 @@ function advance(dt){
   if(u>=.53&&u-dt<.53)slideSound()
   if(u>=clickAt&&u-dt<clickAt){
    snapSound();shake=9;flash=.16
+   if(!cutawayFinish())rush(.17,.125,.085)
   }
   if(u>.36&&fragments){
    let batches=max(1,Math.ceil(dt*72))
@@ -2975,7 +3030,7 @@ function advance(dt){
 }
 function track(dt){
  if(mode==='barrage')return trackBarrage(dt)
- if(mode==='return')return frameSheath(now-finAt)
+ if(mode==='return')return cutawayFinish()?frameCutaway():frameSheath(now-finAt)
  let x=246,y=-278,z=1,r=0,k=4
  let l=cuts.at(-1),age=l?sceneTime-l.time:Infinity
  if(mode==='live'){
@@ -5809,6 +5864,9 @@ function menuScene(){
 <script>
 // Contact time shared by the hand animation, sound, camera kick and pulse.
 const clickAt=1.29, igniteAt=clickAt+.73
+function cutawayFinish(){
+ return mode==='return'&&cuts.at(-1).cutaway
+}
 function gapAt(u){
  const slide=smooth((u-.52)/.51)
  return (366-323*slide)*(1-smooth((u-clickAt+.064)/.064))
@@ -5849,19 +5907,27 @@ function glove(){
 
 // The hands, guard, scabbard and light all move on one axis in torso space.
 function raiseSword(p,u){
- const t=u-clickAt,up=smooth((u-.34)/.36)*(1-smooth((t-.28)/.38))
- const slide=smooth((u-.62)/.49),catchUp=smooth((t+.064)/.064)
- const recoil=t<0?0:sin(36*t)*Math.exp(-14*t)
- // Lift both hands apart, check the slide, then close the last gap on the click.
- const reach=mix(belt.length*drawFraction,33,smooth((u-.34)/.28))
- p.sheath=1-mix(reach,5.6,slide)*(1-catchUp)/belt.length
- p.angle+=up*(.08-.075*slide+.055*recoil)
- p.coil=up*(.32+.38*slide)
+ const t=u-clickAt
+ // The rear knee settles first. Lift the mouth before swinging the tip down.
+ const knee=smooth((u-.34)/.245)*(1-smooth((t-.36)/.30))
+ const lift=smooth((u-.36)/.24)*(1-smooth((t-.37)/.29))
+ const up=smooth((u-.395)/.30)*(1-smooth((t-.29)/.31))
+ const slide=smooth((u-.71)/.395),lock=smooth((t+.064)/.064)
+ const recoil=t<0?0:sin(34*t)*Math.exp(-10*t)
+ p.y=mix(p.y,-37+2.2*lock+1.4*recoil,knee)
+ p.low*=1-knee
+ p.angle*=1-knee
+ p.coil=knee*(.26+.45*slide)
+ // Leave a few millimetres of light, then drive the hilt home in one motion.
+ const reach=mix(belt.length*drawFraction,24,up)
+ p.sheath=1-mix(reach,6.5,slide)*(1-lock)/belt.length
  p.seal={
-  t,up,
-  x:mix(belt.x,3-16*slide-3*catchUp+1.8*recoil,up),
-  y:mix(belt.y,-14-3*slide+2*catchUp-1.5*recoil,up),
-  a:mix(belt.angle,.41-.09*slide+.056*recoil,up)
+  t,up,knee,floor:-p.y,
+  x:mix(belt.x,15,up),
+  y:mix(belt.y,-69-4*slide+2*lock+recoil-p.y,lift),
+  a:mix(belt.angle,PI/2,up),
+  // The scabbard turns towards the camera as the samurai faces us.
+  length:mix(belt.length,66,lift)
  }
 }
 function sealPoint(p){
@@ -5872,20 +5938,19 @@ function sealPoint(p){
 // before the first cut lights up. Frame size comes from the shorter axis.
 function frameSheath(u){
  const from=cam.departure,t=u-clickAt
- const land=smooth(u/.34),push=smooth((u-.31)/.55)
- const hold=smooth((u-.75)/.54),out=smooth((t-.12)/.51)
- const punch=t<0?0:.055*Math.exp(-t*17)
- const near=min(viewW/161,viewH/103)/scale
- const zoom=pow(near/1.1*(.8+.2*hold+punch),push)
+ const land=smooth(u/.34),push=smooth((u-.31)/.62)
+ const hold=smooth((u-.77)/.52),out=smooth((t-.12)/.51)
+ // Leave room above the brim for the raised hilt and below the knee for its reflection.
+ const near=min(viewW/268,viewH/218)/scale
+ const zoom=pow(near/1.1*(.87+.13*hold),push)
  const forward=mix(from.z,1.1,land)*zoom,end=review?1.055:1.045
  const z=forward*pow(end/forward,out)
  const wide=compact()?66:195
  const x=mix(from.x,home()-wide,land),y=mix(from.y,-224,land)
- // Retain a little screen space on the hilt side through the push.
- const dx=mix(x-home(),-20,push)
- const cx=home()+dx/zoom-16*push
- const cy=mix(y,-96,push)
- const r=mix(mix(from.r,.042,land),-.082,push)
+ const dx=mix(x-home(),-21,push)
+ const cx=home()+dx/zoom-14*push
+ const cy=mix(y,-67,push)
+ const r=mix(mix(from.r,.042,land),0,push)
  // Scale the pan with the widening field of view so the hands remain in frame.
  const pan=out*end/z
  frameShot(mix(cx,review?26:wide,pan),mix(cy,review?-303:-283,pan),z,mix(r,review?-.092:-.036,out))
@@ -5896,25 +5961,42 @@ function shadeSeal(p){
  const shadow=up*(1-smooth((t+.035)/.28))
  glow(x,y-16,208,'#07091b',shadow*.83,182)
  glow(x+22,y-29,88,'#8652a1',shadow*.32,69)
- if(t>0)glow(x,-1,104,'#ff7740',1-smooth(t/.36),9)
+ if(t>0){
+  const spill=1-smooth((t-.11)/.31)
+  glow(x,-1,178,'#ff763d',spill,15)
+  glow(x,y,245,'#ff3f17',spill*.84,143)
+ }
+}
+// The chest turns towards the camera as the weight settles on the rear knee.
+function sealCoat(p,x,y){
+ c.save();c.globalAlpha*=p.seal.knee;c.translate(x,y)
+ const shadow='#090a1f'
+ shape([-24,10,-18,2,-2,-5,17,0,25,9,20,20,19,33,-9,38,-12,24,-23,21],
+  grad(1,35,'#f62b41','#ab1533','#56102d'),shadow,2)
+ shape([-14,0,1,-5,15,0,-1,24],shadow)
+ shape([-16,2,-11,0,5,21,2,26],'#fb4350')
+ shape([14,0,19,3,-6,36,-10,29],'#6b1131')
+ line([15,1,0,20,-6,32],'#ff795e',1.6)
+ line([-21,8,-15,3,-9,2],'#ff976c',1.5)
+ shape([-16,22,-9,31,-13,33,-22,22],'#651131')
+ c.restore()
 }
 function drawSeal(p,gap){
- const {x,y,a,t,up}=p.seal
+ const {x,y,a,t,up,length}=p.seal
  const ink='#060917',gold=grad(-5,5,'#874124','#ffe5a1','#fffbea','#c57534','#65321c')
  c.save();c.translate(x,y);c.rotate(a)
  // Lacquer and the cord just beyond the fingers.
- rect(0,-5,110,10,ink)
- rect(0,-4.6,108,9.1,grad(-5,5,'#afc2ed','#2b3657','#080e20','#190a20','#8f2945'))
- line([28,-3.2,100,-3.2],'#889ccc',.48)
+ rect(0,-5,length,10,ink)
+ rect(0,-4.6,length-2,9.1,grad(-5,5,'#afc2ed','#2b3657','#080e20','#190a20','#8f2945'))
+ line([28,-3.2,length-10,-3.2],'#889ccc',.48)
  rect(0,-5.5,4.5,11,gold);rect(1.25,-5.5,.69,11,ink)
- rect(105,-4.65,4.5,9.3,gold)
+ rect(length-5,-4.65,4.5,9.3,gold)
  for(let i=0;i<7;i++){
   const d=26+i*2.2
   shape([d,-4.8,d+1.8,-4.8,d+.1,4.8,d-1.7,4.8],grad(-5,5,'#ff8383','#dc1437','#460924','#b22c43'))
  }
  rect(43,-5,1.35,10,gold)
- // The guard and wrapped hilt move in from the left as the right hand
- // guides the mouth onto the blade. The exposed edge ends exactly at x=0.
+ // In sword space the exposed edge always ends at the mouth, x = 0.
  c.save();c.translate(-gap,0)
  if(gap>0){
   rect(0,-2.6,gap,5.2,grad(-2.6,2.6,'#ffffff','#a2d6ff','#476198','#cdfaff'))
@@ -5937,30 +6019,153 @@ function drawSeal(p,gap){
   const shine=up*(.38+.62*smooth((t+.34)/.26))
   glow(-gap*.5,0,32,'#85ccff',shine,7)
   star(-gap,-2,(3+6*shine)*up,rim,.16)
-  const charge=smooth((t+.095)/.093)
+  const charge=smooth((t+.18)/.175)
   glow(-gap*.5,0,5,'#fffad1',charge,24)
- }else if(t<.46){
-  const power=1-smooth(t/.38),core=1-smooth((t-.022)/.12)
-  c.globalCompositeOperation='lighter'
-  // A thin jet along the meeting faces of the fittings spreads into a flare.
-  shape([0,-88*core,1.3*core,0,0,86*core,-1.3*core,0],alpha('#fffce3',core))
-  glow(0,0,6,'#ffcb66',core,84)
-  for(let i=0;i<24;i++){
-   const a=i*2.4,life=clamp(t/(.22+.061*(i%5)))
-   const reach=35+11*(i%8),r=reach*ease(life)
-   const s=r-(3+i%9)*(1-life)
-   const dx=cos(a),dy=sin(a),fall=life*life*18
-   line([s*dx,s*dy+fall,r*dx,r*dy+fall],alpha(i%3?'#ffab4d':'#fff4ce',1-life),.4+.45*(1-life))
+  if(charge){
+   for(let i=0;i<12;i++){
+    const a=i*2.4,r=(23+17*cos(i*13))*(1-charge)+4
+    line([r*cos(a),r*sin(a),(r+4)*cos(a),(r+4)*sin(a)],alpha('#fff6c3',.84*sin(PI*charge)),.9)
+   }
+   glow(0,0,4,'#ffe1a3',charge,52)
   }
-  glow(0,0,71,'#ff4a16',power*.84)
-  glow(0,0,35,'#ffb85d',core)
-  c.rotate(-.31)
-  glow(0,0,199,'#ffc067',power,4+4*core)
-  shape([-168*power,0,0,-1.5*power,168*power,0,0,1.5*power],alpha('#fffadc',power))
-  star(0,0,40*power+22*core,'#fff9d3',.22)
-  star(0,0,28*power,'#ffd491',1.74)
-  ring(0,0,6+53*ease(t/.27),alpha('#ffd889',core),.7)
+ }else if(!p.seal.ink&&t<.56){
+  c.rotate(-a-p.angle)
+  sealBurst(t)
  }
+ c.restore()
+}
+// The opening flash sits on the join between the guard and the mouth.
+// Carry it out of the ink frames as a broad wave, then let the sparks coast.
+function sealBurst(t){
+ const v=max(0,t-2*sealBeat),hot=1-smooth((v-.027)/.125),power=1-smooth(v/.32)
+ const front=ease(v/.215)
+ c.save()
+ c.globalCompositeOperation='lighter'
+ glow(0,0,262,'#ff4923',power*.88,133)
+ glow(0,0,127,'#ffad40',hot*.85,98)
+ for(let j=0;j<35;j++){
+  const a=TAU*j/35+.18*sin(j*43)
+  const radius=(56+42*(1+cos(j*9.8)))*(1+front*.99)
+  const base=front*radius*.92,w=(j%5?2.3:6.2)*(1-.75*front)
+  c.save();c.rotate(a)
+  shape([base,-w,radius,0,base,w],alpha(j%4?'#ffae45':'#ffffdb',hot*(j%3?.62:.92)))
+  c.restore()
+ }
+ // The blast crosses the screen along the horizontal plane of the guard.
+ const extent=268+238*front
+ glow(0,0,extent,'#ffb946',power,6+hot*13)
+ shape([-extent,0,-16,-2*power,0,-7*hot,19,-2*power,extent,0,23,2*power,0,6*hot,-16,2*power],alpha('#fffbd8',power))
+ glow(0,0,66+hot*30,'#fff0b5',hot)
+ star(0,0,142*hot+36*power,rim,.11)
+ star(0,0,105*hot+26*power,'#ffe68c',1.48)
+ const wave=29+152*front
+ if(hot){
+  ring(0,0,wave,alpha('#ffe7ab',hot*.77),1.2+hot)
+  ring(0,0,wave*1.08,alpha('#ff7c35',hot*.67),.8)
+ }
+ for(let j=0;j<57;j++){
+  const a=j*2.4,life=clamp((v+.02)/(.175+.05*(j%7)))
+  if(life===1)continue
+  const r=(89+85*(1+sin(j*19)))*(1-(1-life)**2)
+  const tail=r-(4+14*hot)*(1-life),dx=cos(a),dy=sin(a),fall=life*life*48
+  line([dx*tail,dy*tail+fall,dx*r,dy*r+fall],alpha(j%3?'#ffd064':'#fffde0',1-life),.75+.85*(1-life))
+  if(j%6===0)star(dx*r,dy*r+fall,6*(1-life),rim,a)
+ }
+ c.restore()
+}
+// Two held drawings on the film clock. At 60 Hz each lasts three frames.
+// Keep the physics clock and the release of the cuts running underneath.
+const sealBeat=.05
+function sealImpactBeat(){
+ if(mode!=='return'||hero.sheath!==1||!hero.seal)return 0
+ const t=hero.seal.t
+ return t<0||t>=2*sealBeat?0:t<sealBeat?1:2
+}
+let sealMask,sealTake
+function drawSealImpact(beat){
+ const black='#090814',paper='#fff0d6',crimson='#ec1239',light=beat===2
+ const pose=landPose(clickAt),time=sceneTime-hero.seal.t
+ const [x,y]=sealPoint(pose)
+ // Ink the actual contact pose once, including the scarf, hands and guard.
+ if(!sealMask)sealMask=surface(1024,896)
+ if(sealTake!==cam.departure){
+  const saved=c
+  c=sealMask.getContext('2d')
+  c.clearRect(0,0,sealMask.width,sealMask.height)
+  c.save();c.setTransform(4,0,0,4,352,568)
+  pose.seal.ink=true
+  fighter({...pose,x:0,y:0},time)
+  c.restore()
+  c=saved
+  sealTake=cam.departure
+ }
+ c.save()
+ c.translate(offsetX,0)
+ const reach=hypot(viewW,viewH)/(scale*cam.z)*1.5
+ rect(x-reach,y-reach,reach*2,reach*2,light?paper:black)
+ if(light){
+  disk(x-11,y+1,79,crimson)
+  // Dry brush streaks on the roof flow back towards the point of contact.
+  for(let i=0;i<25;i++){
+   const d=x+sin(i*67)*193,h=i*i*.27
+   shape([d-170,h,d+97,h-.6,d+123,h+1,d-16,h+2+i%6],i%7?black:crimson)
+  }
+ }
+ c.save();c.translate(x,y)
+ for(let i=0;i<62;i++){
+  const a=TAU*i/62+.045*sin(i*24)
+  const inner=(light?126:91)+sin(i*13)*34
+  const thickness=reach*(i%6?.007:.032)
+  c.save();c.rotate(a)
+  shape([inner,0,reach,-thickness,reach,thickness*.65],light&&i%5?black:crimson)
+  if(light&&i%3)disk(inner-5,1,i%4*.55,black)
+  c.restore()
+ }
+ c.restore()
+ function printPose(color,dx,dy){
+  const g=sealMask.getContext('2d')
+  g.save();g.globalCompositeOperation='source-in';g.fillStyle=color
+  g.fillRect(0,0,sealMask.width,sealMask.height);g.restore()
+  c.drawImage(sealMask,pose.x-88+dx,pose.y-142+dy,256,224)
+ }
+ printPose(light?paper:crimson,-2,-1.6)
+ printPose(black,0,0)
+ // Keep the eye under the brim as a second point of light.
+ const {sx,sy}=joints(pose,time)
+ c.save();c.translate(pose.x,pose.y);c.rotate(pose.angle)
+ c.translate(sx-12,sy-13)
+ if(!light)shape([-50,10,0,-1,8,-1,0,1],crimson)
+ shape([-6,.5,6,-3,1,1,-4,1.5],rim)
+ c.restore()
+ c.translate(x,y)
+ c.rotate(pose.angle+pose.seal.a)
+ line([-37,-3.5,-4,-3.5,-4,-9,0,-9,0,9],paper,1.1)
+ line([0,-4,pose.seal.length,-4],light?crimson:paper,.8)
+ c.rotate(-PI/2)
+ if(light){
+  ring(0,0,31,paper,.8)
+  for(let i=0;i<19;i++){
+   c.save();c.rotate(i*2.4)
+   const r=20+i%7*4
+   shape([r,0,r+7+i%4*6,-.74,r+4,1.25],i%4?paper:black)
+   c.restore()
+  }
+ }
+ const width=light?3.4:.65
+ shape([-reach,0,0,-width,reach,0,0,width],light?black:crimson)
+ shape([-reach,0,0,-width*.45,reach,0,0,width*.45],rim)
+ const radius=light?66:29
+ glow(0,0,radius*1.5,light?'#ff9928':'#fa3122',.89)
+ for(let i=0;i<13;i++){
+  const a=i*2.4,r=radius*(1+.32*cos(i*35))
+  c.save();c.rotate(a)
+  shape([0,-2,r,0,0,2],i%3?paper:rim)
+  c.restore()
+ }
+ star(0,0,radius*1.36,rim,.12)
+ star(0,0,radius*1.07,rim,1.46)
+ disk(0,0,light?12:5,rim)
+ shape([0,-reach,-1.1,0,0,reach,1.1,0],rim)
  c.restore()
 }
 function closeUp(u){
@@ -7471,24 +7676,22 @@ function frameShot(x,y,z,r=0){
  const edge=min(.117,.158*viewW/viewH,.213*viewH/viewW)
  cam.r=clamp(r,-edge,edge)
 }
+function frameCutaway(){
+ const u=now-finAt,d=u-breakAt
+ if(u<.56){
+  const q=smooth(u/.47)
+  frameShot(mix(140,home()-117,q),mix(-266,-92,q),mix(1,2.17,q),.057)
+ }else{
+  const pull=smooth((u-clickAt)/.77)
+  const settle=ease((d-.12)/1.1)
+  frameShot(mix(26,compact()?55:204,settle),mix(-303,-236,settle),mix(2.05,1.055,pull)+.155*settle,-.092*(1-settle))
+ }
+}
 function directShot(){
  updateFilm()
  const detail=studyFrame()
  if(detail)return followDetail(detail)
- // The full-speed and half-speed edits use the continuous gameplay camera.
- if(mode==='return'&&review.speed!==1)return
- if(mode==='return'||mode==='impact'||mode==='fall'){
-  const u=now-finAt,d=u-breakAt
-  if(u<.56){
-   const q=smooth(u/.47)
-   frameShot(mix(140,home()-117,q),mix(-266,-92,q),mix(1,2.17,q),.057)
-  }else{
-   const pull=smooth((u-clickAt)/.77)
-   const settle=ease((d-.12)/1.1)
-   frameShot(mix(26,compact()?55:204,settle),mix(-303,-236,settle),mix(2.05,1.055,pull)+.155*settle,-.092*(1-settle))
-  }
-  return
- }
+ if(mode==='impact'||mode==='fall')return frameCutaway()
  if(mode!=='focus')return
  if(arriving())return frameEntrance(review.entrance,now-review.started)
  if(scanning()){
@@ -7933,10 +8136,11 @@ function puff(x,y,n,m=1){
 }
 function particles(){
  dusts=dusts.filter(p=>sceneTime-p.t<p.d)
+ const hazeAlpha=mode==='return'&&hero.seal?1-.8*hero.seal.knee:1
  for(let p of dusts){
   let v=(sceneTime-p.t)/p.d,x=p.x+p.vx*(1-(1-v)**3)*.38,y=p.y+p.vy*v,a=p.r*(.29+v)
-  glow(x,y,a*1.9,'#c4d3fd',.3*(1-v),a*1.4)
-  disk(x,y,a*.72,alpha('#c7d4f9',.23*(1-v)**2))
+  glow(x,y,a*1.9,'#c4d3fd',.3*(1-v)*hazeAlpha,a*1.4)
+  disk(x,y,a*.72,alpha('#c7d4f9',.23*(1-v)**2*hazeAlpha))
  }
  fx=fx.filter(p=>sceneTime-p.t<p.d)
  for(let p of fx){
@@ -8325,7 +8529,9 @@ function render(){
  const entrance=arriving()
  const lowLanding=!entrance&&!freeAngle()&&hero.y>-102&&(mode==='focus'||mode==='return'&&u<.34)
  const detail=studyFrame()
- if(detail)detailBackdrop(detail,state)
+ const beat=sealImpactBeat()
+ if(beat)drawSealImpact(beat)
+ else if(detail)detailBackdrop(detail,state)
  else if(mode==='impact'&&!storm){
   rect(-3500,-2200,7500,4400,'#050409')
   c.save();c.translate(offsetX,0)
@@ -8426,14 +8632,14 @@ function render(){
   if(counter&&mode==='focus')drawCounter()
   for(let l of trails)sweep(l)
   for(let l of trails){spray(l);if(l.shellHits)shellDust(l)}
-  if(mode==='return'&&hero.seal&&review?.speed!==1)shadeSeal(hero)
+  if(mode==='return'&&hero.seal)shadeSeal(hero)
   if(!lowLanding&&!entrance)fighter(hero,sceneTime)
   particles()
   if(mode==='fall')stamp(post)
   if(freeAngle()&&aim)drawAim()
   c.restore()
  }
- ground(w,h,s)
+ if(!beat)ground(w,h,s)
  // At a low exit the samurai is in front of the wet roof. Keep the
  // rendered pose and next stroke anchored at the same point.
  if(detail||lowLanding){
@@ -8451,7 +8657,7 @@ function render(){
  c.drawImage(world,-w/2,-h/2)
  c.restore()
  rect(0,0,canvas.width,canvas.height,shade)
- if(!detail&&flash>.025&&mode!=='impact')rect(0,0,canvas.width,canvas.height,alpha('#fff1e9',flash))
+ if(!detail&&!beat&&flash>.025&&mode!=='impact')rect(0,0,canvas.width,canvas.height,alpha('#fff1e9',flash))
  hud.classList.toggle('portraitShot',!bout&&mode==='focus'&&cuts.length<2&&now-focusAt<1.47&&(!cuts.length||age<.25))
  if(!review&&!scanning()&&!harvesting()&&mode==='focus'&&cuts.length<2&&(!aim||!cuts.length)){
   const t=now-focusAt
@@ -8460,7 +8666,7 @@ function render(){
  }
  if(mode==='live')encounterTitle(now-started)
  if(!review&&!betweenPhases()&&!freeAngle()&&(mode==='live'||mode==='focus'))drawTarget(age)
- if(mode==='return'&&review?.speed===1)closeUp(u)
+ if(cutawayFinish())closeUp(u)
  if(mode==='barrage')barrageTitle()
  let letter=mode==='return'||mode==='impact'?1:mode==='barrage'?.4+.6*smooth((now-storm.start)/.3):mode==='fall'?1-smooth((post-1)/1.21):mode==='focus'?.4*ease((now-focusAt)/.27):0
  if(review)letter=compact()?1.95:1.34

@@ -1,6 +1,12 @@
 # KIRU / Alien Harvest · Agile Loops run 5
 
-**[Play v200, Light at the guard](Kiru.html)** · [Replay guide](README.md#cinematic-replay) · [Timeline](Kiru-History.html)
+**[Play v203, Two finishes](Kiru.html)** · [Replay guide](README.md#cinematic-replay) · [Timeline](Kiru-History.html)
+
+**Follow-up v203** gives the kneeling finish and the diagonal close-up equal odds when a hunt ends. Each hunt gets one independent draw, including Thousand Cuts. Full-speed and half-speed playback preserve the choice. Spotlight keeps its signature cutaway. The bounty scan in Through stays clear of both finishes.
+
+**Follow-up v202** brings the samurai down onto one knee. He raises the sword beside the brim of his hat, braces the scabbard with his lower hand and slides the blade straight down. Light breaks from the guard on the click, expands through the two impact frames and reflects off the rooftop. The camera stays wide enough to see the planted knee. Spotlight keeps its diagonal cutaway.
+
+**Follow-up v201** widens the sheath shot to keep the hat, boots and scabbard in frame. At the click the samurai holds his pose against black for 50 ms, then against a red sun for another 50 ms. The blade flare carries back into the rooftop scene. The impact plays during the existing release time. Spotlight keeps its diagonal close-up.
 
 **Follow-up v200** shortens the two Spotlight crossings from 1.04 and 0.72 seconds to 0.40 and 0.28 seconds. Every Spotlight finish keeps the diagonal close-up, including Thousand Cuts. During live play and ordinary playback the camera follows the landing and moves in as the samurai raises both hands. The guard meets the scabbard with a flash, and the camera pulls back before the cuts ignite. The live dash and the click keep their original timing.
 

@@ -137,7 +137,7 @@ function fighter(p,t,ghost=false){
  const coil=p.coil||0,side=p.side??1
  const {sx:shoulder,sy,twist,handX,handY,backX,backY,blade,gap,width}=joints(p,t)
  if(!ghost){
-  glow(4,1,113,'#ec1e4b',.31,88)
+  if(!p.seal?.ink)glow(4,1,113,'#ec1e4b',.31,88)
   for(let j=0;j<2;j++){
    let end=(59+12*j+13*sin(4*t+j))*(.39+.61*side)
    let lift=7*sin(6*t+j)+14*air+12*coil+18*(p.swing||0)+22*(1-side)
@@ -161,13 +161,14 @@ function fighter(p,t,ghost=false){
   line([shoulder+5,sy+8,6+twist*6,-14,13,-11],'#9c1236',3.2)
   line([shoulder+12,sy+7-5*twist,10,-15],'#ff826e',1.35)
  }
+ if(p.seal)sealCoat(p,shoulder,sy)
  line([-15,0,19,-6],k,8);line([-13,-2,15,-7],'#f38b80',1.5)
  let hx=shoulder-3*side,hy=sy-17
  c.save()
- const bow=p.seal?p.seal.up*(.08+.18*smooth((p.seal.t+.56)/.48)-.2*smooth((p.seal.t-.09)/.26)):0
+ const bow=p.seal?p.seal.knee*(.13+.1*smooth((p.seal.t+.1)/.1)-.12*smooth((p.seal.t-.05)/.27)):0
  c.translate(hx,hy);c.rotate(-angle*.74+.11*coil-.12*(p.swing||0)-bow)
  c.translate(-hx,-hy)
- if(coil){
+ if(coil&&!p.seal?.ink){
   c.save();c.translate(hx,hy)
   glow(0,3,80,'#ff0f35',coil*.7,7)
   line([-57,5,-6,2,24,2],alpha('#ff3f52',coil*.85),1.4)
@@ -201,8 +202,13 @@ function fighter(p,t,ghost=false){
  }
  // Keep the short glint readable when the elbow crosses the waist.
  if(p.seal){
-  sleevePose(shoulder+16,sy+5,backX,backY,true,false,-1)
-  sleevePose(shoulder-4,sy+6,handX,handY,false,false,-1)
+  // Project the forward elbow across the chest while the other hand
+  // braces the scabbard. Both wrists stay anchored to the shared axis.
+  const {up,knee}=p.seal
+  const brace=[mix(shoulder+27,35,knee),mix(sy+21,-7,knee)]
+  const lead=[mix(shoulder-7,-26,knee),mix(sy+27,handY*.5+9,up)]
+  sleevePose(shoulder+16,sy+5,backX,backY,true,false,-1,brace)
+  sleevePose(shoulder-4-10*knee,sy+6,handX,handY,false,false,-1,lead)
   drawSeal(p,gap)
   c.restore()
   return

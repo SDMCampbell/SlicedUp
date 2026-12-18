@@ -1,5 +1,5 @@
 {
-  "current_best": 200,
+  "current_best": 203,
   "versions": [
     {
       "version": 0,
@@ -5704,6 +5704,57 @@
         "stage": 1,
         "scene": "slash",
         "checks": "Checked 42 close-ups across both modes and all six aliens at 20–120 Hz on desktop and emulated phone. Verified hand alignment, click timing, framing, playback speed selection, Thousand Cuts, original dash positions and both clip edits. Checked the flash in portrait and landscape."
+      }
+    },
+    {
+      "version": 201,
+      "cycle": 30,
+      "title": "Red sun",
+      "direction": "motion",
+      "outcome": "kept",
+      "featured": true,
+      "date": "2026-12-17",
+      "hypothesis": "A wider shot can show the whole stance and let two contrasting drawings give the final click its weight.",
+      "note": "Kept the wider live sheath shot and removed the last zoom bump. The closed guard anchors two 50 ms impact frames, first on black and then against a red sun. The scene clock continues and Spotlight keeps its original cutaway.",
+      "tested": {
+        "against": 200,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Checked framing of the hat, boots and scabbard, hand alignment, frame contrast and the single click in Through and Omnislash. Verified timing at 20–144 Hz, full and half speed playback, Spotlight, Thousand Cuts and clip export on desktop and emulated phones."
+      }
+    },
+    {
+      "version": 202,
+      "cycle": 30,
+      "title": "Kneeling finish",
+      "direction": "motion",
+      "outcome": "kept",
+      "featured": true,
+      "date": "2026-12-17",
+      "hypothesis": "Planting one knee and bracing the scabbard upright should make the final downward stroke easier to read and give the flash a clear origin.",
+      "note": "Kept the kneel with the front foot planted and both hands aligned on the vertical sword. At the click, light expands from the guard through the two impact frames into a white-gold burst, flying sparks and a reflection on the roof. The Spotlight cutaway remains.",
+      "tested": {
+        "against": 201,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Checked the vertical grip, rear knee, scabbard clearance and framing. Sampled the burst before, during and after contact. Verified one click and both impact frames at 20–144 Hz, and reviewed the motion in desktop and emulated phone layouts."
+      }
+    },
+    {
+      "version": 203,
+      "cycle": 30,
+      "title": "Two finishes",
+      "direction": "motion",
+      "outcome": "kept",
+      "featured": true,
+      "date": "2026-12-18",
+      "hypothesis": "Using both sheath finishes in live play can vary the ending while keeping the familiar click and breakup timing.",
+      "note": "Each live hunt gets a single 50/50 draw between the kneeling burst and the diagonal cutaway. Normal playback preserves the ending and Spotlight keeps the close-up. Neither finish plays during the Through bounty scan.",
+      "tested": {
+        "against": 202,
+        "stage": 1,
+        "scene": "slash",
+        "checks": "Forced draws on either side of 0.5 in both modes on desktop and emulated phone. Verified a single click, auto-sheathing, full and half speed replays, Spotlight, Thousand Cuts and clip export."
       }
     }
   ],

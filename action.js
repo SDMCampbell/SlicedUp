@@ -127,10 +127,11 @@ function puff(x,y,n,m=1){
 }
 function particles(){
  dusts=dusts.filter(p=>sceneTime-p.t<p.d)
+ const hazeAlpha=mode==='return'&&hero.seal?1-.8*hero.seal.knee:1
  for(let p of dusts){
   let v=(sceneTime-p.t)/p.d,x=p.x+p.vx*(1-(1-v)**3)*.38,y=p.y+p.vy*v,a=p.r*(.29+v)
-  glow(x,y,a*1.9,'#c4d3fd',.3*(1-v),a*1.4)
-  disk(x,y,a*.72,alpha('#c7d4f9',.23*(1-v)**2))
+  glow(x,y,a*1.9,'#c4d3fd',.3*(1-v)*hazeAlpha,a*1.4)
+  disk(x,y,a*.72,alpha('#c7d4f9',.23*(1-v)**2*hazeAlpha))
  }
  fx=fx.filter(p=>sceneTime-p.t<p.d)
  for(let p of fx){
@@ -519,7 +520,9 @@ function render(){
  const entrance=arriving()
  const lowLanding=!entrance&&!freeAngle()&&hero.y>-102&&(mode==='focus'||mode==='return'&&u<.34)
  const detail=studyFrame()
- if(detail)detailBackdrop(detail,state)
+ const beat=sealImpactBeat()
+ if(beat)drawSealImpact(beat)
+ else if(detail)detailBackdrop(detail,state)
  else if(mode==='impact'&&!storm){
   rect(-3500,-2200,7500,4400,'#050409')
   c.save();c.translate(offsetX,0)
@@ -620,14 +623,14 @@ function render(){
   if(counter&&mode==='focus')drawCounter()
   for(let l of trails)sweep(l)
   for(let l of trails){spray(l);if(l.shellHits)shellDust(l)}
-  if(mode==='return'&&hero.seal&&review?.speed!==1)shadeSeal(hero)
+  if(mode==='return'&&hero.seal)shadeSeal(hero)
   if(!lowLanding&&!entrance)fighter(hero,sceneTime)
   particles()
   if(mode==='fall')stamp(post)
   if(freeAngle()&&aim)drawAim()
   c.restore()
  }
- ground(w,h,s)
+ if(!beat)ground(w,h,s)
  // At a low exit the samurai is in front of the wet roof. Keep the
  // rendered pose and next stroke anchored at the same point.
  if(detail||lowLanding){
@@ -645,7 +648,7 @@ function render(){
  c.drawImage(world,-w/2,-h/2)
  c.restore()
  rect(0,0,canvas.width,canvas.height,shade)
- if(!detail&&flash>.025&&mode!=='impact')rect(0,0,canvas.width,canvas.height,alpha('#fff1e9',flash))
+ if(!detail&&!beat&&flash>.025&&mode!=='impact')rect(0,0,canvas.width,canvas.height,alpha('#fff1e9',flash))
  hud.classList.toggle('portraitShot',!bout&&mode==='focus'&&cuts.length<2&&now-focusAt<1.47&&(!cuts.length||age<.25))
  if(!review&&!scanning()&&!harvesting()&&mode==='focus'&&cuts.length<2&&(!aim||!cuts.length)){
   const t=now-focusAt
@@ -654,7 +657,7 @@ function render(){
  }
  if(mode==='live')encounterTitle(now-started)
  if(!review&&!betweenPhases()&&!freeAngle()&&(mode==='live'||mode==='focus'))drawTarget(age)
- if(mode==='return'&&review?.speed===1)closeUp(u)
+ if(cutawayFinish())closeUp(u)
  if(mode==='barrage')barrageTitle()
  let letter=mode==='return'||mode==='impact'?1:mode==='barrage'?.4+.6*smooth((now-storm.start)/.3):mode==='fall'?1-smooth((post-1)/1.21):mode==='focus'?.4*ease((now-focusAt)/.27):0
  if(review)letter=compact()?1.95:1.34

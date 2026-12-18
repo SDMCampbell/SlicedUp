@@ -23,24 +23,22 @@ function frameShot(x,y,z,r=0){
  const edge=min(.117,.158*viewW/viewH,.213*viewH/viewW)
  cam.r=clamp(r,-edge,edge)
 }
+function frameCutaway(){
+ const u=now-finAt,d=u-breakAt
+ if(u<.56){
+  const q=smooth(u/.47)
+  frameShot(mix(140,home()-117,q),mix(-266,-92,q),mix(1,2.17,q),.057)
+ }else{
+  const pull=smooth((u-clickAt)/.77)
+  const settle=ease((d-.12)/1.1)
+  frameShot(mix(26,compact()?55:204,settle),mix(-303,-236,settle),mix(2.05,1.055,pull)+.155*settle,-.092*(1-settle))
+ }
+}
 function directShot(){
  updateFilm()
  const detail=studyFrame()
  if(detail)return followDetail(detail)
- // The full-speed and half-speed edits use the continuous gameplay camera.
- if(mode==='return'&&review.speed!==1)return
- if(mode==='return'||mode==='impact'||mode==='fall'){
-  const u=now-finAt,d=u-breakAt
-  if(u<.56){
-   const q=smooth(u/.47)
-   frameShot(mix(140,home()-117,q),mix(-266,-92,q),mix(1,2.17,q),.057)
-  }else{
-   const pull=smooth((u-clickAt)/.77)
-   const settle=ease((d-.12)/1.1)
-   frameShot(mix(26,compact()?55:204,settle),mix(-303,-236,settle),mix(2.05,1.055,pull)+.155*settle,-.092*(1-settle))
-  }
-  return
- }
+ if(mode==='impact'||mode==='fall')return frameCutaway()
  if(mode!=='focus')return
  if(arriving())return frameEntrance(review.entrance,now-review.started)
  if(scanning()){

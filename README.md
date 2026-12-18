@@ -65,7 +65,9 @@ A gold spark marks a close cut. To play with a keyboard, choose a mode with **Ta
 
 Cross three or more slashes to enclose each organ in its own piece. A triangle works for Riftmaw’s heart. Every edge of the piece must stay inside the alien’s silhouette. Trim any corners that stick out, and split pieces that contain multiple organs. The outline turns cyan when an organ is free.
 
-When every organ is free, the countdown shortens to 1.34 seconds. Press **Space**, right-click or tap **Sheathe** to finish early. The camera follows the landing and zooms in as the samurai raises the katana and scabbard in front of him. A flash escapes between the guard and the scabbard on the click. The camera pulls back for the breakup along your slash lines. Your cutouts appear on the results screen.
+When every organ is free, the countdown shortens to 1.34 seconds. Press **Space**, right-click or tap **Sheathe** to finish early. Your cutouts appear on the results screen.
+
+Each hunt has a **50/50 chance** of either finish, including Thousand Cuts. The samurai either drops to one knee and sheathes the sword vertically, or the camera cuts to a diagonal close-up of his hands. The kneeling finish holds his silhouette against black, then against a red sun for 100 ms in total. Light bursts from the guard and reflects off the roof. Both finishes trigger the breakup on the same beat.
 
 ## Thousand Cuts
 
@@ -85,7 +87,7 @@ Gold diamonds mark the cuts chosen for **Spotlight**. Short carvings get one fea
 
 During a close-up the camera follows the katana along your line. The samurai drives the blade deep into the alien, leaving about a fifth of the steel visible until he draws it free. The alien’s skin pulls apart behind the edge, fibres snap, and fluid comes off the blade as the samurai turns. The main close-up crosses the alien in 0.40 seconds and the optional second one takes 0.28 seconds.
 
-Spotlight replays and Spotlight clips always finish with the diagonal cutaway to the samurai’s hands as the sword clicks shut. Full-speed and half-speed playback keep the continuous camera move from live play.
+Spotlight replays and Spotlight clips always finish with the diagonal cutaway to the samurai’s hands as the sword clicks shut. Full-speed and half-speed playback and full-speed clips keep the finish from your hunt.
 
 The **1×** button switches the entire film to half speed. **Space** pauses and resumes, **H** toggles Spotlight, **R** restarts playback, and **Esc** or a tap on the picture returns to results.
 
@@ -168,13 +170,13 @@ Open index.html to run the source directly. Static hosting needs no build comman
 - counter.js manages timing, landing previews, interruptions, guard and Riftmaw’s claw and beam.
 - techniques.js defines the other five aliens’ attack patterns. Each pattern uses the same geometry for the on-screen warning and the hit test.
 - barrage.js choreographs Thousand Cuts and splits the complete alien image along the finisher's paths.
-- sheath.js coordinates the raised sword, scabbard, flash, camera move and Spotlight cutaway with the click.
+- sheath.js coordinates the kneeling pose, vertical blade, camera move, impact frames, light burst and Spotlight cutaway with the click.
 - sound.js synthesizes audio.
 
 Optional tools require Chrome and Playwright. Run them from this directory with Node. The game itself has no package dependencies.
 
 - `node tools/spotlight.cjs` checks the featured strokes across both modes and all six hunts at simulated display rates from 20 to 120 Hz, including blade alignment, audio cues, flourishes and payout.
-- `node tools/director.cjs` checks the sheath camera, hand alignment, closure timing and all four entrances from the roof and midair, then compares the original cuts, injuries, variants and rewards with both replay edits. It exercises keyboard, mouse and emulated touch controls, interrupts recording, and plays generated video and decodes game audio in memory.
+- `node tools/director.cjs` checks the kneel, vertical grip, scabbard clearance, framing, closure timing, impact frames, light burst and all four entrances from the roof and midair, then compares the original cuts, injuries, variants and rewards with both replay edits. It exercises keyboard, mouse and emulated touch controls, interrupts recording, and plays generated video and decodes game audio in memory.
 - `node tools/encounters.cjs` exercises the ten new attacks, interruptions, aim freeze, outcomes, all sixteen new bounties, replay and instant Omnislash on desktop and emulated phone.
 - `node tools/counter.cjs` checks the offline build for the fight, hidden targets, interruptions, guard loss, all three bounties, replay, both modes and the other five hunts.
 - `node tools/softbody.cjs` measures bending, sharp creases, compression and rebound across materials and refresh rates. It also checks support at both seams of a three-piece stack, floor contact, attached tissue and 15-cut fragment stability.

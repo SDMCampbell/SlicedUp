@@ -96,7 +96,7 @@ function hinge(ax,ay,bx,by,length,bend){
 function boots(p,t,ghost){
  const {air=0,low=0,run=0,pass=0,swing=0,settle=0,side=1,angle=0}=p
  const {tuck=0,open=0,guard=0,dive=0,invert=0}=p
- const stride=p.gait||0
+ const stride=p.gait||0,knee=p.seal?.knee||0
  c.save();c.rotate(-angle)
  for(const j of [1,-1]){
   const front=j<0,hip=j*7
@@ -115,7 +115,15 @@ function boots(p,t,ghost){
      :(7+14*pass+12*settle)*rest+9*tuck+51*open+9*stance+38*dive+58*invert
   x=mix(x,forward*side+j*13*(1-side),air)
   y=mix(y,height,air)
-  const [a,b]=hinge(hip,-1,x,y,34,front?1:.89)
+  let [a,b]=hinge(hip,-1,x,y,34,front?1:.89)
+  if(knee){
+   // Front shin stays upright. The other shin folds flat onto the roof.
+   const floor=p.seal.floor
+   x=mix(x,front?-39:48,knee)
+   y=floor-6
+   a=mix(a,front?-42:12,knee)
+   b=mix(b,front?floor-43:floor-10,knee)
+  }
   const shade=ghost?'#c41846':front?'#10132d':'#080a1d'
   const edge=ghost?'#ff5165':front?'#596080':'#33395c'
   c.lineJoin='round';c.lineCap='round'
@@ -124,9 +132,34 @@ function boots(p,t,ghost){
   line([hip-6,1,a-6,b-1],edge,2.5)
   line([a-5,b+1,x-5,y-1],edge,2.5)
   line([a-6,b,a+5,b+2],ghost?'#ff6266':'#bd244d',3.5)
+  if(knee){
+   c.save();c.globalAlpha*=knee
+   if(front){
+    // Broad folds over the lifted thigh taper into the shin guard.
+    shape([a-3,b-9,hip-3,-10,hip+7,-4,hip+5,9,a-2,b+10],'#131532','#090b1e',2)
+    line([a-3,b-8,hip-7,-8,hip+2,-5],'#575578',1.6)
+    shape([a+4,b+8,hip-5,0,hip-10,4],'#292b49')
+    c.save();c.translate(a,b);c.rotate(atan2(y-b,x-a))
+    const len=hypot(y-b,x-a)
+    for(let i=0;i<3;i++){
+     const d=8+i*len*.22
+     line([d,-6,d+3,6],i?'#313555':'#9b2145',2.4)
+    }
+    line([8,6,len-2,6],'#77799a',1.2)
+    c.restore()
+   }else{
+    shape([a-8,b+4,a+1,b-10,x+4,y-7,x+4,y+4],'#10132b','#08091f',1.3)
+    line([a+8,b-5,x-2,y-6],'#444f70',1.4)
+   }
+   shape([a-9,b-6,a+6,b-6,a+9,b-2,a+6,b+4,a-5,b+6,a-10,b+2],'#1c2141','#080a1e',1.4)
+   line([a-9,b-4,a-4,b-5,a+6,b-4],'#f6505c',1.9)
+   line([a-8,b-1,a+4,b-1],'#864251',1.35)
+   c.restore()
+  }
   c.save();c.translate(x,y);c.rotate(air*(front?-.22:-.9)+lift*run*.41-.56*(tuck+dive))
-  shape([-7,-6,6,-5,8,5,-16,6,-18,2,-7,0],shade)
-  line([-16,6,7,5],edge,2.2)
+  const rear=front?0:knee
+  shape([-7,-6,6,-5,8+10*rear,5,-16+9*rear,6,-18+11*rear,2,-7,0],shade)
+  line([-16+9*rear,6,7+11*rear,5],edge,2.2)
   line([-6,-4,5,-5],'#94889a',1.4)
   c.restore()
  }
@@ -137,8 +170,9 @@ const belt={x:-13,y:3,angle:-.22,length:110}
 function joints(p,t){
  const {air=0,low=0,side=1,pass=0,settle=0,sheath=1}=p
  const twist=air*sin(PI*(pass*1.3-.27))*(1-.73*settle)
- const sx=(-8-low*18-air*9+9*pass*air-10*twist)*side
- const sy=-37+2*sin(t*3)+low*10+air*3+twist*5
+ const knee=p.seal?.knee||0
+ const sx=mix((-8-low*18-air*9+9*pass*air-10*twist)*side,-3,knee)
+ const sy=-37+2*sin(t*3)+low*10+air*3+twist*5-knee
  const gap=belt.length*(1-sheath),width=.03+.97*side
  const pos=d=>[(belt.x+d*cos(belt.angle))*width,belt.y+d*sin(belt.angle)]
  if(p.seal){
@@ -161,15 +195,26 @@ function joints(p,t){
  const backY=mix(rear[1],handY-16*sin(blade),guard)
  return {sx,sy,twist,handX,handY,backX,backY,blade,gap,width}
 }
-function sleevePose(ax,ay,x,y,far,ghost,bend=-1){
- const [u,v]=hinge(ax,ay,x,y,24,bend)
+function sleevePose(ax,ay,x,y,far,ghost,bend=-1,elbow){
+ const [u,v]=elbow||hinge(ax,ay,x,y,24,bend)
  const outline=ghost?'#bb1137':'#0a0a1b',red=ghost?'#fa3550':far?'#8b1132':'#e61c42'
  c.save();c.lineCap='round';c.lineJoin='round'
  line([ax,ay,u,v,x,y],outline,14)
  line([ax,ay,u,v],red,11)
  line([ax-1,ay-4,u,v-3],far?'#a83746':'#ff8871',2.2)
  line([u,v,x,y],far?'#22142a':'#342542',8)
- for(let j=.24;j<.94;j+=.24){
+ if(elbow){
+  // Keep the bracer the same width as the arm changes its projected reach.
+  c.save();c.translate(u,v);c.rotate(atan2(y-v,x-u))
+  const d=hypot(x-u,y-v)
+  shape([0,-6,d-2,-5,d,5,1,7],grad(-6,7,'#4f526f','#1a203b','#0c0c21','#4f1936'),outline,1.4)
+  for(let j=0;j<4;j++){
+   const s=d*(.12+j*.205)
+   line([s,-5,s+2,5],j===3?'#f3b975':red,1.7)
+  }
+  line([0,-5,d-4,-4],far?'#ac4b54':'#ffc07b',1.1)
+  c.restore()
+ }else for(let j=.24;j<.94;j+=.24){
   const xx=mix(u,x,j),yy=mix(v,y,j)
   line([xx-(v-y)*.17,yy+(u-x)*.17,xx+(v-y)*.17,yy-(u-x)*.17],red,2)
  }
@@ -188,8 +233,9 @@ function scarf(p,t,sx,sy,ghost){
    const u=i/26
    const lag=p.windTime===undefined?(p.yaw??face):mix(p.tail,face,smooth((p.windTime+.12-u*.23)/.18))
    const flutter=sin(t*6.5-u*8+j*1.4)*(.22+u*.4+j*.03)
+   const gust=p.seal?clamp((p.seal.t-.12*u)/.27):0
    const lift=-.19+.25*j-.33*coil-.16*air+.13*swing+flutter
-     +.76*(p.tuck||0)*cos(PI*u)+.56*(p.invert||0)*u
+     +.76*(p.tuck||0)*cos(PI*u)+.56*(p.invert||0)*u-.39*sin(PI*gust)
    const turn=sin(PI*(lag+1)*.5)
    if(i){
     x+=reach*lag*cos(lift)
@@ -223,6 +269,6 @@ function landPose(u){
   tail:p.gust??p.face,windTime:u-.12,
   sheath:p.guard&&recover<1?guardSheath(p.guard*(1-recover)):
    1-mix(1-p.sheath,drawFraction,smooth(u/.025))*gapAt(u)/366}
- if(u>.34&&u<clickAt+.66)raiseSword(pose,u)
+ if(mode==='return'&&!cutawayFinish()&&u>.34&&u<clickAt+.66)raiseSword(pose,u)
  return pose
 }

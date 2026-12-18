@@ -255,6 +255,8 @@ function sheathe(){
  startReturn()
 }
 function startReturn(){
+ // Roll once at the final stroke. Spotlight always directs its own close-up.
+ cuts.at(-1).cutaway=review?review.speed===1||review.cuts.at(-1).cutaway:Math.random()<.5
  if(review&&review.cuts.at(-1).returnTime!==undefined)injuryTime=review.cuts.at(-1).returnTime
  else cuts.at(-1).returnTime=injuryTime
  mode='return';finAt=now;aim=null;buffered.length=0;autoAt=Infinity;focusFrom={...hero}
@@ -347,6 +349,7 @@ function advance(dt){
   if(u>=.53&&u-dt<.53)slideSound()
   if(u>=clickAt&&u-dt<clickAt){
    snapSound();shake=9;flash=.16
+   if(!cutawayFinish())rush(.17,.125,.085)
   }
   if(u>.36&&fragments){
    let batches=max(1,Math.ceil(dt*72))
@@ -421,7 +424,7 @@ function advance(dt){
 }
 function track(dt){
  if(mode==='barrage')return trackBarrage(dt)
- if(mode==='return')return frameSheath(now-finAt)
+ if(mode==='return')return cutawayFinish()?frameCutaway():frameSheath(now-finAt)
  let x=246,y=-278,z=1,r=0,k=4
  let l=cuts.at(-1),age=l?sceneTime-l.time:Infinity
  if(mode==='live'){
